@@ -39,6 +39,12 @@ SCENARIOS = ["Central", "Ralentissement", "Crise severe", "Crise + rho 0.24", "P
 STRATEGIES = {"Vague 1": [1], "Vagues 1-2": [1, 2], "Vagues 1-3": [1, 2, 3], "Vagues 1-4": [1, 2, 3, 4]}
 SCEN_FR = {"Central": "Central", "Ralentissement": "Ralentissement", "Crise severe": "Crise sévère",
            "Crise + rho 0.24": "Crise + $\\rho$ fort", "PD prudentes": "PD prudentes"}
+# Basel solvency, standard approach of Bank Al-Maghrib (circular 26/G/2006)
+RISK_WEIGHT = 1.00          # unrated corporate loans: 100 % (retail would be 75 %)
+RISK_WEIGHT_STRESS = 1.50   # sensitivity: exposures weighted 150 % (low-rated counterparties)
+OP_RWA_PER_INCOME = 12.5 * 0.15   # operational risk, basic indicator: 15 % of gross income, x 12.5 into RWA
+CAP_LEVELS = [("CET1", "cet1_capital", None), ("Tier 1", "tier1_capital", "min_tier1_pct"),
+              ("Total", "total_capital", "min_total_pct")]
 
 
 def load():
@@ -67,12 +73,37 @@ def ratios(b, dC, dD, dRN, new_defaults, net_loss):
             "Net income": RN}
 
 
+def delta_rwa(sel, rw):
+    """Extra risk-weighted assets of the new loans: credit (rw x EAD) + operational (on gross income EAD x m)."""
+    return rw * sel["EAD (MAD m)"].sum() + OP_RWA_PER_INCOME * (sel["EAD (MAD m)"] * sel["m"]).sum()
+
+
+def basel(boa, d_capital, d_rwa):
+    """Regulatory ratios after the expansion: the expansion's result (Pi - L) is added to (or taken from)
+    each level of capital, its risk-weighted assets are added to the total."""
+    rwa = boa["rwa_total"] + d_rwa
+    out = {f"{lab} ratio": (boa[k] + d_capital) / rwa for lab, k, _ in CAP_LEVELS}
+    out["Total buffer"] = boa["total_capital"] + d_capital - boa["min_total_pct"] / 100 * rwa
+    return out
+
+
+def max_expansion(boa, sel, loss_per_unit, rw, cap_key, min_key):
+    """Largest exposure per country (MAD m) that keeps the ratio at its minimum:
+    (K + k a) / (RWA + k b) = min  ->  k = (K - min RWA) / (min b - a), with a, b per MAD m per country."""
+    a = (sel["Pi"].sum() - loss_per_unit) / 1000
+    b = (rw * len(sel) + OP_RWA_PER_INCOME * sel["m"].sum())
+    mn = boa[min_key] / 100
+    den = mn * b - a
+    return np.inf if den <= 0 else (boa[cap_key] - mn * boa["rwa_total"]) / den
+
+
 def compute():
     r, sc, boa = load()
     b = balance_before(boa)
     dr = sc.pivot(index="Country", columns="Scenario", values="DR_i(m_s)")
     loss = sc.pivot(index="Country", columns="Scenario", values="L_i(m_s)")
-    before = ratios(b, 0.0, 0.0, 0.0, 0.0, 0.0)
+    before = {**ratios(b, 0.0, 0.0, 0.0, 0.0, 0.0), **basel(boa, 0.0, 0.0)}
+    cap = []
     rows, strat = [], []
     for name, waves in STRATEGIES.items():
         sel = r[r["Wave"].isin(waves)]
@@ -84,14 +115,25 @@ def compute():
                       "dC / C": dC / b["C"], "Pi": pi, "EL": sel["EL"].sum(), "EC": sel["EC"].sum(),
                       "Pi - EL": pi - sel["EL"].sum()})
         rows.append({"Strategy": name, "Scenario": "Avant", **before})
+        d_rwa = delta_rwa(sel, RISK_WEIGHT)
+        strat[-1]["dRWA"] = d_rwa
         for s in SCENARIOS:
             if s == "Central":
                 L, nd = sel["EL"].sum(), (sel["PD"] * ead).sum()
             else:
                 L, nd = loss.loc[sel.index, s].sum(), (dr.loc[sel.index, s] * ead).sum()
             rows.append({"Strategy": name, "Scenario": s,
-                         **ratios(b, dC, dD, pi - L, nd, L - pi), "Loss": L, "Pi": pi})
-    return pd.DataFrame(rows), pd.DataFrame(strat), b, boa
+                         **ratios(b, dC, dD, pi - L, nd, L - pi), **basel(boa, pi - L, d_rwa),
+                         "Loss": L, "Pi": pi})
+            # how far can this mix of countries grow before a regulatory minimum binds?
+            for rw in (RISK_WEIGHT, RISK_WEIGHT_STRESS):
+                for lab, k, mk in CAP_LEVELS:
+                    if mk is None:
+                        continue
+                    kmax = max_expansion(boa, sel, L, rw, k, mk)
+                    cap.append({"Strategy": name, "Scenario": s, "Risk weight": rw, "Minimum": lab,
+                                "Max EAD per country": kmax, "Max total expansion": kmax * len(sel)})
+    return pd.DataFrame(rows), pd.DataFrame(strat), b, boa, pd.DataFrame(cap)
 
 
 # Outputs ---------------------------------------------------------------------------------------------
@@ -103,7 +145,7 @@ def pct(x, dec=1):
     return fr(100 * x, dec) + "\\,\\%"
 
 
-def latex_tables(res, strat, b, boa):
+def latex_tables(res, strat, b, boa, cap):
     L = []
     # balance sheet before, from the published figures
     L.append("\\newcommand{\\TableauBilanAvant}{")
@@ -137,9 +179,37 @@ def latex_tables(res, strat, b, boa):
                  f"{pct(d.loc['Crise severe', 'TCS'])} & {pct(d.loc['Crise + rho 0.24', 'Equity left'])} \\\\")
     L.append("}")
     L.append("\\newcommand{\\ScenarioHeads}{" + " & ".join(["Avant"] + [SCEN_FR[s] for s in SCENARIOS]) + "}")
+    # Basel ratios, one table per level of capital: rows = strategies, columns = before + scenarios
+    for lab, key in [("Total", "Total ratio"), ("Tier", "Tier 1 ratio"), ("CET", "CET1 ratio")]:
+        L.append(f"\\newcommand{{\\TableauBale{lab}}}{{")
+        for name in STRATEGIES:
+            d = res[res.Strategy == name].set_index("Scenario")
+            L.append(f"{name} & " + " & ".join(pct(d.loc[c, key], 2) for c in ["Avant"] + SCENARIOS) + " \\\\")
+        L.append("}")
+    L.append("\\newcommand{\\TableauMarge}{")
+    for name in STRATEGIES:
+        d = res[res.Strategy == name].set_index("Scenario")
+        L.append(f"{name} & " + " & ".join(fr(d.loc[c, 'Total buffer']) for c in ["Avant"] + SCENARIOS) + " \\\\")
+    L.append("}")
+    # maximum expansion before the 12 % total ratio binds
+    L.append("\\newcommand{\\TableauCapacite}{")
+    for name in STRATEGIES:
+        n = int(strat.set_index("Strategy").loc[name, "Countries"])
+        vals = []
+        for rw in (RISK_WEIGHT, RISK_WEIGHT_STRESS):
+            for s in ["Central", "Crise severe", "Crise + rho 0.24"]:
+                v = cap[(cap.Strategy == name) & (cap.Scenario == s) & (cap["Risk weight"] == rw) &
+                        (cap.Minimum == "Total")]["Max total expansion"].iloc[0]
+                vals.append("illimité" if np.isinf(v) else fr(v))
+        L.append(f"{name} & {n} & " + " & ".join(vals) + " \\\\")
+    L.append("}")
     before = res[(res.Scenario == "Avant")].iloc[0]
     for k, v in {"ROEavant": pct(before["ROE"]), "ROAavant": pct(before["ROA"], 2),
-                 "LDRavant": pct(before["LDR"]), "TCSavant": pct(before["TCS"])}.items():
+                 "LDRavant": pct(before["LDR"]), "TCSavant": pct(before["TCS"]),
+                 "CETavant": pct(before["CET1 ratio"], 2), "TierAvant": pct(before["Tier 1 ratio"], 2),
+                 "TotalAvant": pct(before["Total ratio"], 2), "MargeAvant": fr(before["Total buffer"]),
+                 "RWAavant": fr(boa["rwa_total"]), "FPtotal": fr(boa["total_capital"]),
+                 "FPtier": fr(boa["tier1_capital"]), "FPcet": fr(boa["cet1_capital"])}.items():
         L.append(f"\\newcommand{{\\{k}}}{{{v}}}")
     (OUT / "bilan_tables.tex").write_text("\n".join(L) + "\n", encoding="utf-8")
 
@@ -173,7 +243,7 @@ def plot(res):
 
 
 def main():
-    res, strat, b, boa = compute()
+    res, strat, b, boa, cap = compute()
     notes = pd.DataFrame({"Notes": [
         f"Balance sheet before: BoA consolidated figures {YEAR} (Rapport de Gestion {YEAR}; press presentation for the "
         "non-performing loan ratio 10.8 %). RN and CP are group-share figures, so ROE before = 12.0 %.",
@@ -182,23 +252,36 @@ def main():
         "Pi is the return before credit losses and before tax; the pipeline adds it to net income as is.",
         "Central: expected losses EL and new defaults PD x EAD. Scenarios: losses L(m_s) and defaults DR(m_s) x EAD from the copula.",
         "Strategies are the cumulative expansion waves of step 7.",
+        "Basel: capital and RWA from the 2025 consolidated statements (note 8.12); minimums Tier 1 9 %, total 12 % (Bank "
+        f"Al-Maghrib). New RWA = {RISK_WEIGHT:.0%} x EAD + 1.875 x EAD x m (operational risk); the expansion's result "
+        f"Pi - L is added to every level of capital. Sensitivity: risk weight {RISK_WEIGHT_STRESS:.0%}.",
+        "Capacity: largest total expansion, with the same country mix, that keeps the total ratio at 12 %.",
     ]})
+    cols = ["LDR", "ROE", "ROA", "TCS", "Equity left", "Net income", "CET1 ratio", "Tier 1 ratio", "Total ratio",
+            "Total buffer"]
     with pd.ExcelWriter(OUT / "bilan_resultats.xlsx") as xw:
         notes.to_excel(xw, sheet_name="Notes", index=False)
         strat.to_excel(xw, sheet_name="Strategies", index=False)
         for name in STRATEGIES:
-            d = res[res.Strategy == name].set_index("Scenario")[["LDR", "ROE", "ROA", "TCS", "Equity left", "Net income"]]
-            d.T.to_excel(xw, sheet_name=name)
+            res[res.Strategy == name].set_index("Scenario")[cols].T.to_excel(xw, sheet_name=name)
+        cap.to_excel(xw, sheet_name="Capacity", index=False)
     res.to_csv(OUT / "bilan_ratios.csv", index=False)
-    latex_tables(res, strat, b, boa)
+    cap.to_csv(OUT / "bilan_capacite.csv", index=False)
+    latex_tables(res, strat, b, boa, cap)
     plot(res)
 
     pd.set_option("display.width", 220)
     print("Balance sheet before (MAD m):", {k: round(v) for k, v in b.items()})
     print(strat.round(3).to_string(index=False))
     for name in STRATEGIES:
-        d = res[res.Strategy == name].set_index("Scenario")[["LDR", "ROE", "ROA", "TCS", "Equity left", "Net income"]]
+        d = res[res.Strategy == name].set_index("Scenario")[cols]
         print(f"\n== {name}"); print(d.T.round(4).to_string())
+    print("\nCapacity (total ratio 12 %), MAD m of total expansion:")
+    print(cap[cap.Minimum == "Total"].pivot_table(index=["Strategy", "Risk weight"], columns="Scenario",
+                                                  values="Max total expansion")[SCENARIOS].round(0).to_string())
+    print("\nCapacity (Tier 1 9 %):")
+    print(cap[cap.Minimum == "Tier 1"].pivot_table(index=["Strategy", "Risk weight"], columns="Scenario",
+                                                   values="Max total expansion")[SCENARIOS].round(0).to_string())
 
 
 if __name__ == "__main__":

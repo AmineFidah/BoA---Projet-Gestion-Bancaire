@@ -52,8 +52,12 @@ a un ROE de \ROEavant, un ROA de \ROAavant, un LDR de \LDRavant{} et un taux de 
 \TCSavant. Une expansion limitée aux vagues 1 et 2 relève le ROE en cas central et le maintient près de
 11\,\% en crise sévère. Jusqu'à la vague 3, le ROE central reste inchangé mais tombe à 8,6\,\% en crise
 sévère. L'expansion dans les 22 pays fait baisser le ROE central à 10,4\,\% et le rend négatif dans les
-crises les plus dures, sans menacer la solvabilité : la banque garde au moins 86\,\% de ses fonds propres
-dans tous les scénarios.
+crises les plus dures. La contrainte qui limite vraiment l'expansion est le \textbf{ratio de solvabilité
+réglementaire} : BoA n'a que \MargeAvant{} MDH de fonds propres au-delà du minimum de 12\,\% exigé par Bank
+Al-Maghrib (ratio de \TotalAvant). Avec 1\,000 MDH par pays, l'expansion dans les vagues 1 et 2 le respecte
+dans tous les scénarios ; jusqu'à la vague 3, il est tout juste respecté en crise sévère ; avec les 22 pays,
+il est franchi dès le cas central. Au-delà d'environ 11 à 15 milliards de dirhams d'expansion, selon les pays
+et la crise retenus, BoA devra lever des fonds propres.
 \end{abstract}
 
 \tableofcontents
@@ -248,9 +252,141 @@ Stratégie & central & crise sévère & crise + $\rho$ fort & & crise sévère &
     supposés financés sans dépôts locaux ; il reste sous 100\,\%.
   \item \textbf{Qualité du portefeuille :} en cas central, le TCS baisse légèrement, car les nouveaux crédits
     sont sains au départ ; en crise, il monte jusqu'à 13\,\% avec les 22 pays.
-  \item \textbf{Solvabilité :} dans aucune stratégie ni aucun scénario la perte nette n'approche les fonds
-    propres ; au pire, BoA garde 86,5\,\% de ses fonds propres.
+  \item \textbf{Solvabilité comptable :} dans aucune stratégie ni aucun scénario la perte nette n'approche les
+    fonds propres ; au pire, BoA garde 86,5\,\% de ses fonds propres. La solvabilité \emph{réglementaire},
+    elle, est beaucoup plus contraignante (section~\ref{sec:bale}).
 \end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Solvabilité réglementaire (Bâle)}\label{sec:bale}
+
+\subsection{Pourquoi ce test}
+Garder des fonds propres positifs ne suffit pas : Bank Al-Maghrib impose des \textbf{ratios minimaux} entre les
+fonds propres et les \textbf{actifs pondérés par les risques} (RWA, \emph{Risk-Weighted Assets}). Chaque crédit
+nouveau augmente les actifs pondérés, donc les fonds propres exigés. Une banque qui passe sous ces minimums
+doit lever des fonds propres, réduire ses crédits ou cesser de distribuer des dividendes.
+
+\subsection{Les fonds propres de BoA et les minimums}
+\begin{donnees}[Données : BoA, états financiers consolidés 2025, note 8.12]
+\begin{tabular}{p{7.2cm}rrr}
+& MDH & ratio & minimum \\
+\midrule
+Fonds propres de base (CET1) & \FPcet & \CETavant & -- \\
+Fonds propres de catégorie 1 (Tier 1) & \FPtier & \TierAvant & 9\,\% \\
+Fonds propres totaux & \FPtotal & \TotalAvant & 12\,\% \\
+Actifs pondérés (crédit, marché, opérationnel) & \RWAavant & & \\
+\end{tabular}
+
+\smallskip\footnotesize
+Minimums : ratio des fonds propres de base (Tier 1) de 9\,\% et ratio global de 12\,\%, sur base sociale et
+consolidée (note 8.12). BoA applique l'approche standard de Bank Al-Maghrib.
+\end{donnees}
+\textbf{La marge est étroite :} le ratio global dépasse le minimum de moins d'un point. BoA ne dispose que de
+\MargeAvant{} MDH de fonds propres au-delà de ce qu'exige le minimum de 12\,\%.
+
+\subsection{Les formules}
+\begin{formule}{Ratios de solvabilité après expansion}
+\[
+\text{ratio} = \frac{\text{fonds propres} + \sum_i \big(\Pi_i - L_i\big)}{\text{RWA} + \Delta\text{RWA}},
+\qquad
+\Delta\text{RWA} = w \sum_i \EAD_i + 12{,}5 \times 15\,\% \times \sum_i \EAD_i\, m_i .
+\]
+\end{formule}
+\begin{itemize}
+  \item \textbf{Numérateur :} le résultat de l'expansion (rendement moins pertes, attendues ou de crise) s'ajoute
+    aux fonds propres, ou s'en retranche s'il est négatif.
+  \item \textbf{Risque de crédit :} chaque dirham prêté est pondéré par $w = 100\,\%$, la pondération de
+    l'approche standard pour une entreprise non notée ; on teste aussi $w = 150\,\%$.
+  \item \textbf{Risque opérationnel :} approche de base, 15\,\% des revenus, multipliés par 12,5 pour être exprimés
+    en actifs pondérés ; les revenus nouveaux sont approchés par $\EAD_i\, m_i$.
+\end{itemize}
+
+\subsection{Résultats}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\textbf{Ratio global de solvabilité (minimum 12\,\%)}\\[2pt]
+\begin{tabular}{lrrrrrr}
+\toprule
+Stratégie & \ScenarioHeads \\
+\midrule
+\TableauBaleTotal
+\bottomrule
+\end{tabular}
+
+\bigskip
+\textbf{Ratio Tier 1 (minimum 9\,\%)}\\[2pt]
+\begin{tabular}{lrrrrrr}
+\toprule
+Stratégie & \ScenarioHeads \\
+\midrule
+\TableauBaleTier
+\bottomrule
+\end{tabular}
+
+\bigskip
+\textbf{Ratio CET1}\\[2pt]
+\begin{tabular}{lrrrrrr}
+\toprule
+Stratégie & \ScenarioHeads \\
+\midrule
+\TableauBaleCET
+\bottomrule
+\end{tabular}
+
+\bigskip
+\textbf{Fonds propres au-delà du minimum de 12\,\% (MDH ; négatif = minimum franchi)}\\[2pt]
+\begin{tabular}{lrrrrrr}
+\toprule
+Stratégie & \ScenarioHeads \\
+\midrule
+\TableauMarge
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Lecture.}
+\begin{itemize}
+  \item \textbf{Vague 1 et vagues 1--2 :} le ratio global reste au-dessus de 12\,\% dans tous les scénarios.
+  \item \textbf{Vagues 1--3 :} respecté en cas central ; en crise sévère, il ne reste que quelques dizaines de MDH
+    de marge ; avec une corrélation doublée ou des PD prudentes, le minimum est franchi.
+  \item \textbf{Vagues 1--4 :} le minimum de 12\,\% est franchi \emph{dès le cas central} ; en crise, il manque
+    entre 1,5 et 4,4 milliards de dirhams de fonds propres.
+  \item \textbf{Le Tier 1} reste au-dessus de 9\,\% partout : ce n'est pas lui qui limite l'expansion. Le ratio
+    CET1 tombe sous 8\,\% avec les 22 pays dans les crises les plus dures.
+\end{itemize}
+
+\subsection{Jusqu'où peut-on s'étendre ? La capacité d'expansion}
+Le ratio est une fonction simple du volume d'expansion. Pour un même ensemble de pays, avec $k$ MDH prêtés
+par pays :
+\[
+\frac{\text{FP} + k\,a}{\text{RWA} + k\,b} = 12\,\%
+\quad\Longrightarrow\quad
+k_{\max} = \frac{\text{FP} - 12\,\%\ \text{RWA}}{12\,\%\ b - a},
+\]
+où $a$ est le résultat de l'expansion et $b$ ses actifs pondérés, pour 1 MDH prêté dans chaque pays.
+L'expansion totale maximale vaut $k_{\max}$ fois le nombre de pays.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{pondération 100\,\%} & \multicolumn{3}{c}{pondération 150\,\%} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Pays visés & nombre & central & crise sévère & crise + $\rho$ fort & central & crise sévère & crise + $\rho$ fort \\
+\midrule
+\TableauCapacite
+\bottomrule
+\end{tabular}
+\end{center}
+Expansion totale maximale, en MDH, qui maintient le ratio global à 12\,\%. Le Tier 1 permettrait des volumes
+trois à quatre fois plus grands : la contrainte est le ratio global.
+
+\paragraph{Lecture.} Sans nouveaux fonds propres, BoA peut prêter environ \textbf{24 milliards de dirhams} de plus
+dans les pays de la vague 1 si l'on ne regarde que l'année moyenne, mais seulement \textbf{15 milliards} pour
+rester au-dessus de 12\,\% en crise sévère, et \textbf{12 milliards} si la crise est plus synchronisée. Plus
+l'expansion inclut de pays risqués, plus la capacité baisse : environ 11 milliards en crise sévère pour les
+22 pays. Avec une pondération de 150\,\%, toutes les capacités baissent d'environ un tiers.
 
 \begin{conclusion}{Conclusion pour le comité : jusqu'où s'étendre}
 \begin{enumerate}[leftmargin=*]
@@ -259,11 +395,15 @@ Stratégie & central & crise sévère & crise + $\rho$ fort & & crise sévère &
   \item \textbf{Jusqu'à la vague 3 (13 pays), l'expansion est neutre en année moyenne} : le ROE central reste à
     12\,\%, mais une crise sévère le ramène à 8,6\,\%. C'est l'expansion la plus large qui ne dilue pas la
     rentabilité moyenne.
-  \item \textbf{L'expansion dans les 22 pays reste supportable mais coûteuse} : ROE central à 10,4\,\%, perte du
-    groupe dans les crises les plus dures, jusqu'à 13,5\,\% des fonds propres consommés. La banque reste solvable.
+  \item \textbf{L'expansion dans les 22 pays est coûteuse} : ROE central à 10,4\,\%, perte du groupe dans les
+    crises les plus dures, et \textbf{ratio de solvabilité sous le minimum de 12\,\% dès le cas central}.
+  \item \textbf{La vraie limite est le capital réglementaire} : sans nouveaux fonds propres, l'expansion ne peut
+    pas dépasser environ 11 à 15 milliards de dirhams pour rester au-dessus de 12\,\% en crise sévère.
 \end{enumerate}
 Si l'objectif est l'expansion, BoA peut aller \textbf{jusqu'à la vague 3 sans perdre de rentabilité en
-moyenne}, puis entrer dans la vague 4 avec de petits volumes et des protections (étape 7).
+moyenne et en restant au-dessus du minimum réglementaire}. Pour aller plus loin, notamment dans la vague 4,
+il faut \textbf{lever des fonds propres} (de l'ordre de 3 à 4,5 milliards de dirhams pour les 22 pays à
+1\,000 MDH chacun), en plus des protections prévues à l'étape 7.
 \end{conclusion}
 
 % ---------------------------------------------------------------------------
@@ -276,6 +416,9 @@ Contrôle (pipeline, section 9) & Valeur publiée & Recalculée \\
 ROE avant expansion & RNPG / capitaux propres & \ROEavant \\
 TCS avant expansion & taux de contentieux 10,8\,\% & \TCSavant \\
 LDR avant expansion & crédits 235 / dépôts 275 MMDH & \LDRavant \\
+Ratio CET1 avant expansion & 9,6\,\% (note 8.12) & \CETavant \\
+Ratio Tier 1 avant expansion & 11,55\,\% (note 8.12) & \TierAvant \\
+Ratio global avant expansion & 12,86\,\% (note 8.12) & \TotalAvant \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -298,8 +441,14 @@ pas l'ordre des stratégies.
     en crise, les crédits déjà accordés par BoA subiraient aussi des pertes.
   \item \textbf{Dépôts locaux :} $\Delta D = 0$ donne la hausse de LDR la plus forte ; avec des dépôts
     collectés localement, le LDR monterait moins.
-  \item \textbf{Ratios réglementaires :} le ratio de solvabilité de Bâle (fonds propres / actifs pondérés) n'est
-    pas recalculé ; il faudrait les actifs pondérés des nouveaux crédits.
+  \item \textbf{Pondération des nouveaux crédits :} 100\,\% (entreprises non notées) est une hypothèse ; la
+    pondération réelle dépend du type de client (particuliers 75\,\%, entreprises mal notées 150\,\%) et des
+    garanties. Le test à 150\,\% en montre l'effet.
+  \item \textbf{Capital et résultat :} le résultat de l'expansion est ajouté aux fonds propres avant impôt et sans
+    distribution de dividendes ; les pertes du portefeuille existant en crise ne sont pas comptées, ce qui rend
+    les ratios de crise optimistes de ce côté.
+  \item \textbf{Projections de BoA :} la banque prévoit elle-même un ratio global de 12,6\,\% fin 2026 (note 8.12),
+    sans cette expansion ; la marge disponible pourrait donc se réduire encore.
   \item \textbf{Pas de canal de change.}
 \end{itemize}
 
@@ -314,6 +463,7 @@ Fichier & Contenu \\
 \texttt{Bilan/01\_bilan.py} & le calcul : bilan, ratios, stratégies, tableaux et figure de ce document \\
 \texttt{Bilan/bilan\_resultats.xlsx} & feuilles Notes, Strategies, et une feuille de ratios par stratégie \\
 \texttt{Bilan/bilan\_ratios.csv} & tous les ratios, pour chaque stratégie et chaque scénario \\
+\texttt{Bilan/bilan\_capacite.csv} & expansion maximale sous les minimums Tier 1 et global \\
 \texttt{Raroc/data/boa\_group.csv} & chiffres consolidés de BoA et leurs sources \\
 \bottomrule
 \end{tabular}
