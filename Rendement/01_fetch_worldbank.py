@@ -10,6 +10,8 @@
 #   Rendement/data/gfdd_raw.csv        one row per country-year-indicator, as returned by the API
 #   Rendement/data/gfdd_panel.csv      one row per country-year, both indicators side by side
 #   Rendement/data/gfdd_coverage.csv   years available, last year and last value by country
+#   Rendement/data/imf_fsibsis_annual_raw.csv, imf_fsibsis_quarterly_raw.csv
+#                                      IMF bank income statements, used by 02_complete_2025.py
 #
 # Run from the repo root:  python Rendement/01_fetch_worldbank.py
 
@@ -56,7 +58,21 @@ def fetch(indicator):
     return meta["lastupdated"], out
 
 
+def fetch_imf():
+    """IMF Financial Soundness Indicators, income statement and balance sheet of deposit takers
+    (dataflow FSIBSIS, api.imf.org SDMX 2.1), annual and quarterly (year-to-date), local currency."""
+    items = "NINTINC_XDC+TA_XDC+ATA_XDC+GINC_XDC+NNINTEXP_XDC+INTINC_XDC+INTEXP_XDC"
+    for freq, name in [("A", "imf_fsibsis_annual_raw.csv"), ("Q", "imf_fsibsis_quarterly_raw.csv")]:
+        url = (f"https://api.imf.org/external/sdmx/2.1/data/IMF.STA,FSIBSIS/"
+               f"{'+'.join(COUNTRIES)}..{items}.{freq}?startPeriod=2010")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0",
+                                                   "Accept": "application/vnd.sdmx.data+csv;version=1.0.0"})
+        with urllib.request.urlopen(req, timeout=300) as r:
+            (OUT / name).write_bytes(r.read())
+
+
 def main():
+    fetch_imf()
     raw, updated = [], {}
     for ind in INDICATORS:
         updated[ind], rows = fetch(ind)
