@@ -1,0 +1,723 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[english]{babel}
+\babelprovide[import=fr,main]{french}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+
+% --- Notations ---
+\newcommand{\LGD}{\mathrm{LGD}}
+\DeclareMathOperator{\PD}{PD}
+\DeclareMathOperator{\RMSE}{RMSE}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\VIX}{\mathrm{VIX}}
+\newcommand{\f}[1]{\texttt{#1}}
+
+% --- Boîtes ---
+\tcbset{
+  resbox/.style={colback=blue!4,colframe=blue!50!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+  warnbox/.style={colback=orange!8,colframe=orange!70!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+  codebox/.style={colback=black!3,colframe=black!45,boxrule=0.5pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+}
+\newtcolorbox{resultat}[1][]{resbox,title={#1}}
+\newtcolorbox{attention}[1][]{warnbox,title={#1}}
+\newtcolorbox{code}[1][Où dans le code]{codebox,title={#1},fonttitle=\bfseries}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{\textbf{Modèle de régression de l'intensité de défaut}\\[2pt]
+\large Version alignée sur le code et les données du dossier \f{BoA}\\
+\normalsize Modèle final : Égypte corrigée, deux axes (Marchenko--Pastur), $\lambda$ obligataire en convention B, Ouganda exclu}
+\author{Projet «\,Gestion bancaire\,»}
+\date{1\textsuperscript{er} novembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Ce document décrit le modèle de régression de $\log\lambda$ tel qu'il est calculé par les scripts Python du dossier \f{regression\_check/}, et rattache chaque formule au fichier qui la calcule. Par rapport au script R d'origine (\f{pca\_training\_data.R}), quatre choses changent : la dette publique et le taux de créances en souffrance de l'Égypte, qui étaient remplacés par la moyenne de la colonne, sont remplacés par les valeurs publiées (FMI, Banque mondiale, Banque centrale d'Égypte) ; l'ACP garde deux axes, le nombre fixé par le critère de Marchenko--Pastur ; les intensités générées du Kenya et de l'Ouganda sont obtenues par la formule obligataire avec recouvrement payé au défaut (convention B de \f{lambda\_eurobond\_accurate.pdf}) ; l'Ouganda est retiré de l'estimation, parce que son $\lambda$ généré contredit ses fondamentaux et renversait à lui seul le signe d'un coefficient (section~7.4). Le modèle final porte sur 39 couples pays-année : Afrique du Sud et Égypte (CDS), Kenya (généré). Les scripts reproduisent aussi l'exécution R d'origine et la comparent aux fichiers existants : 33 contrôles sur 34 concordent. Le seul écart restant concerne les intensités générées du Kenya et de l'Ouganda (section~3.3). Résultat principal : $R^2=0{,}708$, les deux axes ont le signe attendu, et le modèle réduit l'erreur de prédiction d'un pays absent de l'estimation de 44{,}1\,\% par rapport à un modèle sans variable. Limite : il repose sur trois pays, dont un généré. Le tableau final est dans \f{regression\_check/results/model\_summary\_final.xlsx}.
+\end{abstract}
+
+\tableofcontents
+
+%==================================================================
+\section{Ce qui change}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}P{2.4cm}P{3.0cm}P{3.6cm}L@{}}
+\toprule
+Point & Ancien document (\f{regression\_lambda\_} \f{CDS.pdf}) & Script R (\f{pca\_training\_data.R}, \f{model\_summary.xlsx}) & Ce document (\f{regression\_check/})\\
+\midrule
+Échantillon & CDS seuls : 25 couples & 52 couples : 24 CDS observés, 2 CDS interpolés, 26 générés & \textbf{39 couples} : 24 CDS observés, 2 interpolés, 13 générés (Kenya) ; \textbf{Ouganda exclu} (§7.4)\\
+Nombre d'axes $K$ & $K\le3$ (Kaiser) ; §8 recommande $K\le2$ & $K=3$ & $\mathbf{K=2}$, critère de Marchenko--Pastur (§5)\\
+Dette et NPL de l'Égypte & FMI WEO, FSI & moyenne de la colonne sur les 16 années (46{,}61 et 8{,}24) & \textbf{valeurs publiées} : FMI WEO, Banque mondiale, Banque centrale d'Égypte (§4.1)\\
+Données générées (Kenya, Ouganda) & inflation US anticipée \f{T5YIE} & valeurs lues dans \f{lambda\_panel.xlsx} & $s^{\mathrm{gen}}$ repris de \f{lambda\_panel.xlsx} ; entrées recontrôlées avec les fichiers FMI et \f{DGS5} ; non reproductibles faute de deux séries (§3.3)\\
+Gouvernance (WGI) & estimations \f{.EST} & rangs centiles 0--100 & inchangé, à documenter (§4.3)\\
+Conversion spread $\to\lambda$ & $s/\LGD$ & $s/\LGD$ (CDS) ; générées : recouvrement payé à l'échéance (convention A, forme fermée) & CDS : $s/\LGD$ inchangé ; générées : \textbf{recouvrement payé au défaut (convention B)}, résolution numérique (§3.4)\\
+Erreurs groupées, validation, prédictions & décrites & chiffres dans \f{model\_summary.xlsx}, sans script & calculés par les scripts \f{04} à \f{06}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{attention}[Fichiers d'origine non mis à jour]
+\f{pca\_training\_data.R}, \f{training\_data\_PC.csv}, \f{pc\_scores\_all.csv} et \f{model\_summary.xlsx} correspondent encore à l'ancienne spécification ($K=3$, Égypte remplie par la moyenne). Ils ne sont pas modifiés ; les scripts Python les reproduisent exactement (partie (a) des étapes 3 à 5) pour garder un point de comparaison. Les chiffres de ce document viennent de la partie (b), sauf mention contraire.
+\end{attention}
+
+%==================================================================
+\section{Chaîne de calcul}
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}cP{3.3cm}LP{3.0cm}P{3.2cm}@{}}
+\toprule
+& Entrée & Opération & Sortie & Script / contrôle\\
+\midrule
+1 & \f{CDS\_year\_end\_} \f{spreads.xlsx} & niveau annuel $\sqrt{s^{\min}s^{\max}}$, $\lambda=s/\LGD$, interpolation Égypte & \f{lambda\_panel.xlsx} & Excel ; \f{01\_lambda.py} : concorde\\
+2 & \f{local\_yield\_} \f{conversion.xlsx}, \f{imf-dm-export-*.xls}, \f{DGS5.csv} & $z\to s^{\mathrm{gen}}=\alpha+\beta z$ (Excel) ; $s^{\mathrm{gen}}\to\lambda$ par la convention B (Python) & \f{lambda\_panel.xlsx} (A), \f{results/01\_} \f{generated\_} \f{conventions.csv} (B) & \f{01\_lambda.py} : entrées concordent, $s^{\mathrm{gen}}$ non\\
+3 & \f{Donnees\_} \f{completes1.xlsx} + \f{inputs/egypt\_} \f{debt\_npl.csv} & dette et NPL de l'Égypte remplacés & \f{results/02\_} \f{macro\_corrected.csv} & \f{02\_macro.py}\\
+4 & idem & ACP normée des 9 variables (400 lignes), $K=2$ & \f{results/03\_pc\_} \f{scores\_all.csv} & \f{03\_pca.py}\\
+5 & scores + \f{lambda\_panel.xlsx} & jointure pays-année, $\log\lambda$, MCO, erreurs groupées, validation hors pays & \f{results/04\_*.csv} & \f{04\_regression.py}\\
+6 & idem & prédictions 2025, borne haute & \f{results/05\_} \f{predictions\_} \f{2025.csv} & \f{05\_predictions.py}\\
+7 & idem & variantes (un choix modifié à la fois) & \f{results/06\_} \f{sensitivity.csv} & \f{06\_sensitivity.py}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{code}
+\f{python3 regression\_check/run\_all.py}, depuis n'importe quel emplacement : le dossier \f{regression\_check/} est autonome. Il contient des copies des fichiers lus (\f{data/}, liste et empreintes MD5 dans \f{data/MANIFEST.md} ; sorties de l'exécution R dans \f{data/reference\_R/}) et \f{inputs/} ; rien n'est lu ni écrit hors du dossier. Les scripts écrivent dans \f{results/}, dont \f{report.txt} (toutes les sorties) et \f{all\_checks.csv} (les 34 comparaisons avec les fichiers existants).
+\end{code}
+
+%==================================================================
+\section{Variable à expliquer : $\lambda_{it}$}
+
+\subsection{Pourquoi $\lambda=s/\LGD$ pour un CDS}
+Avec une intensité constante $\lambda$, la survie vaut $P(\tau>t)=e^{-\lambda t}$. L'acheteur de protection paie $s$ par an tant que l'émetteur survit ; le vendeur paie $\LGD$ au défaut, qui survient au taux $\lambda$. Les deux jambes sont pondérées par le même facteur d'actualisation et de survie $\int_0^T e^{-(r+\lambda)t}\,dt$, donc
+\[
+\underbrace{s\int_0^T e^{-(r+\lambda)t}dt}_{\text{jambe prime}}=\underbrace{\LGD\cdot\lambda\int_0^T e^{-(r+\lambda)t}dt}_{\text{jambe protection}}
+\quad\Longrightarrow\quad s=\lambda\,\LGD .
+\]
+Exact pour une prime versée en continu, $\lambda$ et $\LGD$ constants. Hypothèse de travail : $\LGD=60\,\%$ (cellule de \f{lambda\_panel.xlsx}, feuille \emph{Notes}).
+
+\subsection{Afrique du Sud et Égypte : niveau annuel du CDS}
+Pour chaque année complète, avec $s^{\min}$ et $s^{\max}$ du tableau «\,Yearly Range\,» (feuille \emph{Year-end data} de \f{CDS\_year\_end\_spreads.xlsx}) :
+\[
+\tilde s_{it}=\sqrt{s^{\min}_{it}\,s^{\max}_{it}},\qquad \lambda_{it}=\frac{\tilde s_{it}}{\LGD}.
+\]
+La première année de chaque série est écartée (Afrique du Sud 2008, Égypte 2015 : séries commencées en octobre et en décembre), ainsi que 2026 (partielle). Égypte 2020 (s'arrête le 29 septembre) et 2021 (absente) sont interpolées en logarithme entre 2019 et 2022 :
+\[
+\ln\tilde s_t=\ln\tilde s_{2019}+\tfrac{t-2019}{3}\big(\ln\tilde s_{2022}-\ln\tilde s_{2019}\big)\ \Rightarrow\ \tilde s_{2020}=453{,}46\ \text{pb},\quad \tilde s_{2021}=620{,}92\ \text{pb}.
+\]
+\textbf{Contrôle :} les 27 valeurs recalculées depuis les minimums et maximums sont identiques à celles de \f{lambda\_panel.xlsx}.
+
+\begin{attention}[Feuille \emph{Notes} de \f{CDS\_year\_end\_spreads.xlsx} périmée]
+Elle indique encore de retenir la dernière cotation de l'année, et un VIX de fin décembre. Le modèle utilise le point milieu géométrique (via \f{lambda\_panel.xlsx}) et le VIX moyen de l'année. La feuille \emph{Panel (usable)} du même classeur contient les $\lambda$ de fin d'année, qui ne sont pas ceux de la régression.
+\end{attention}
+
+\subsection{Kenya et Ouganda : intensités générées}
+Formules annoncées (\f{lambda\_panel.xlsx}, \emph{Notes}) :
+\[
+z_{it}=y^{\mathrm{loc}}_{it}-r^{\mathrm{USD}}_t-\big(\bar\pi^{\mathrm{loc}}_{it}-\bar\pi^{\mathrm{US}}_t\big),\qquad
+s^{\mathrm{gen}}_{it}=\alpha+\beta z_{it},\quad \alpha=0{,}826\ \text{pt},\ \beta=0{,}441,
+\]
+puis $\lambda$ par une formule obligataire (section~3.4), pour les années d'au moins 150 cotations (2013--2025).
+
+\paragraph{Ce qui se vérifie avec les fichiers ajoutés le 1\textsuperscript{er} novembre.} Les deux exports FMI d'inflation (\f{PCPIPCH}, fichiers \f{imf-dm-export-} \f{20261031*.xls}) et le taux du Trésor américain à 5 ans (\f{DGS5.csv}) permettent de recalculer les entrées du classeur \f{local\_yield\_} \f{conversion.xlsx} :
+\begin{itemize}
+  \item \textbf{$\bar\pi^{\mathrm{loc}}$} (moyenne de l'inflation FMI sur $t+1,\dots,t+5$) : identique pour les 61 lignes ;
+  \item \textbf{$\bar\pi^{\mathrm{US}}$ du classeur} (même moyenne pour «\,Advanced economies\,») : identique ;
+  \item \textbf{$r^{\mathrm{USD}}$} : la moyenne annuelle de \f{DGS5} diffère de moins de 0,09 point de la moyenne du classeur, prise aux seules dates de cotation locale ;
+  \item \textbf{$z$} : la colonne du classeur est bien $y-r-(\bar\pi^{\mathrm{loc}}-\bar\pi^{\mathrm{US}})$ ;
+  \item \textbf{filtre de similarité} : les moyennes et écarts-types d'inflation 2010--2025 de l'ancien document sont retrouvés (à l'arrondi près) :
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Pays & Inflation moyenne 2010--2025 (\%) & Écart-type (pts)\\
+\midrule
+Afrique du Sud & 4{,}99 & 1{,}06\\
+Kenya & 6{,}64 & 2{,}48\\
+Ouganda & 5{,}63 & 4{,}50\\
+Égypte & 14{,}05 & 8{,}08\\
+Nigeria & 15{,}49 & 6{,}76\\
+Zambie & 11{,}15 & 4{,}53\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Ce qui ne se vérifie toujours pas.} Avec ce $z$, $0{,}826+0{,}441\,z$ ne redonne pas le $s^{\mathrm{gen}}$ de \f{lambda\_panel.xlsx} (écart jusqu'à 1,19 point), alors que la formule exacte appliquée à ce $s^{\mathrm{gen}}$ redonne bien ses $\lambda$. Le $z$ effectivement utilisé, $z^{\mathrm{utilisé}}=(s^{\mathrm{gen}}-\alpha)/\beta$, s'écarte de celui du classeur d'un montant identique pour les deux pays chaque année :
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+& \multicolumn{2}{c}{$z^{\mathrm{utilisé}}-z^{\mathrm{classeur}}$ (pts)} & $\bar\pi^{\mathrm{US}}$ classeur & $\bar\pi^{\mathrm{US}}$ implicite\\
+Année & Kenya & Ouganda & (FMI, \%) & du panel (\%)\\
+\midrule
+2013 & 0{,}722 & 0{,}720 & 1{,}20 & 1{,}92\\
+2014 & 0{,}505 & 0{,}497 & 1{,}22 & 1{,}72\\
+2015 & 0{,}069 & 0{,}064 & 1{,}30 & 1{,}37\\
+2016 & \ensuremath{-}0{,}357 & \ensuremath{-}0{,}349 & 1{,}78 & 1{,}43\\
+2017 & \ensuremath{-}1{,}163 & \ensuremath{-}1{,}165 & 2{,}90 & 1{,}74\\
+2018 & \ensuremath{-}1{,}457 & \ensuremath{-}1{,}460 & 3{,}42 & 1{,}96\\
+2019 & \ensuremath{-}2{,}056 & \ensuremath{-}2{,}067 & 3{,}66 & 1{,}60\\
+2020 & \ensuremath{-}2{,}689 & \ensuremath{-}2{,}701 & 4{,}02 & 1{,}32\\
+2021 & \ensuremath{-}1{,}488 & \ensuremath{-}1{,}489 & 4{,}02 & 2{,}53\\
+2022 & \ensuremath{-}0{,}333 & \ensuremath{-}0{,}335 & 3{,}10 & 2{,}77\\
+2023 & \ensuremath{-}0{,}353 & \ensuremath{-}0{,}354 & 2{,}60 & 2{,}25\\
+2024 & \ensuremath{-}0{,}216 & \ensuremath{-}0{,}213 & 2{,}46 & 2{,}25\\
+2025 & 0{,}052 & 0{,}048 & 2{,}36 & 2{,}41\\
+\bottomrule
+\end{tabular}
+\end{center}
+Une variable commune aux deux pays diffère donc. Les nouveaux fichiers excluent le taux américain (\f{DGS5} concorde avec le classeur) et l'inflation locale (FMI concorde) ; reste l'inflation américaine anticipée. Dans $z$, elle entre avec le signe $+$, donc la dernière colonne ($\bar\pi^{\mathrm{US}}$ du classeur $+$ décalage) est la série qu'a dû utiliser le panel : de 1,3 à 2,8\,\%, creux en 2020, pic en 2022, le profil d'un point mort d'inflation à 5 ans comme \f{T5YIE}.
+
+\begin{attention}[Ce qui manque encore]
+Deux séries absentes du dossier : (1) l'inflation américaine anticipée réellement utilisée (\f{T5YIE} de FRED, probablement) ; (2) les rendements locaux à 5 ans de l'Afrique du Sud, sans lesquels on ne peut pas réestimer $\alpha$ et $\beta$. Tant qu'elles manquent, les 26 spreads générés $s^{\mathrm{gen}}$ (la moitié de l'échantillon) sont repris tels quels de \f{lambda\_panel.xlsx}, puis convertis en $\lambda$ par la convention B (section~3.4).
+\end{attention}
+
+\subsection{Kenya et Ouganda : de $s^{\mathrm{gen}}$ à $\lambda$, convention B}
+Source : \f{Docs/lambda\_eurobond\_accurate.pdf}. Cadre : intensité $\lambda$ constante, taux sans risque $r$ constant, zéro-coupon de nominal 1 et d'échéance $T=5$, recouvrement $R=1-\LGD=0{,}4$ du nominal en cas de défaut. Les deux conventions diffèrent par la date à laquelle le recouvrement est payé.
+
+\paragraph{Convention A (recouvrement à l'échéance $T$, utilisée par \f{lambda\_panel.xlsx}).} Le porteur reçoit $R$ en $T$ dans tous les cas, plus $1-R$ s'il n'y a pas eu défaut :
+\[
+P_A=e^{-rT}\big[R+(1-R)e^{-\lambda T}\big]\quad\Longrightarrow\quad
+e^{-zT}=R+(1-R)e^{-\lambda T},\qquad \lambda_A=-\frac1T\ln\!\left[\frac{e^{-zT}-R}{1-R}\right],
+\]
+avec $P=e^{-yT}$ et $z=y-r$. Forme fermée, qui ne dépend que de l'écart $z$.
+
+\paragraph{Convention B (recouvrement payé à la date de défaut $\tau$, retenue ici).} Le recouvrement est actualisé à la date aléatoire $\tau$, de densité $\lambda e^{-\lambda s}$ :
+\[
+P_B(\lambda)=\underbrace{e^{-rT}e^{-\lambda T}}_{\text{survie}}+\underbrace{R\int_0^T e^{-rs}\lambda e^{-\lambda s}ds}_{\text{recouvrement}}
+=e^{-(r+\lambda)T}+\frac{R\lambda}{r+\lambda}\Big(1-e^{-(r+\lambda)T}\Big).
+\]
+On cherche $\lambda_B$ tel que $P_B(\lambda_B)=e^{-yT}$, avec $y=r+s^{\mathrm{gen}}$ :
+\begin{itemize}
+  \item \textbf{pas de forme fermée} ($\lambda$ est dans l'exponentielle et dans la fraction) : résolution par dichotomie sur $[0\,;5]$ (\f{lib.lambda\_bond\_B}, précision $10^{-14}$, sans \f{scipy}) ;
+  \item \textbf{unicité} : si $R<e^{-rT}$, tout scénario de défaut vaut moins que la survie ($Re^{-r\tau}<e^{-rT}$), donc $P_B$ décroît strictement en $\lambda$ ; vérifié par le code ($r\le4{,}2\,\%$ ici, $e^{-rT}\ge0{,}81>0{,}4$) ;
+  \item \textbf{existence} : $R<e^{-yT}<e^{-rT}$ ; sinon le pays est en détresse et $\lambda$ n'est pas défini (aucun cas ici) ;
+  \item \textbf{entrée nouvelle} : $r$ séparément de $s^{\mathrm{gen}}$. On prend le rendement du Trésor américain à 5 ans moyen aux dates de cotation locale (colonne de \f{local\_yield\_conversion.xlsx}, à moins de 0,09 point de \f{DGS5}) : de 0{,}5\,\% à 4{,}1\,\% selon l'année.
+\end{itemize}
+
+\paragraph{Pourquoi B donne un $\lambda$ plus élevé.} Payé plus tôt, le recouvrement vaut plus en valeur actuelle ; pour le même prix, il faut donc plus de défauts. Au premier ordre, $s\approx\lambda\,\LGD_{\mathrm{eff}}$ avec
+\[
+\LGD_{\mathrm{eff}}=1-R\,\frac{e^{rT}-1}{rT}<\LGD,
+\]
+qui vaut ici de 0{,}556 à 0{,}594 selon $r$. L'écart avec A dépend donc de $r$ : sur les 26 lignes, $\lambda_B/\lambda_A$ va de 1{,}012 à 1{,}121, et sa corrélation avec $r$ est de 0{,}99 (Kenya 2020, $r=0{,}56\,\%$ : 1{,}012 ; Kenya 2024, $r=4{,}13\,\%$ : 1{,}121). En moyenne, $\log\lambda$ augmente de 0{,}054.
+
+\textbf{Contrôles :} le code redonne exactement le tableau numérique de la note ($r=4\,\%$ : 1,70 / 5,28 / 11,31\,\% en A et 1,83 / 5,78 / 12,66\,\% en B pour 100 / 300 / 600 pb), $\LGD_{\mathrm{eff}}=0{,}557$, et $P_B(\lambda_B)=e^{-yT}$ à $10^{-14}$ près sur les 26 lignes.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$\lambda$ moyen 2013--2025 & Convention A (ancien) & \textbf{Convention B (retenue)} & $s^{\mathrm{gen}}/\LGD$\\
+\midrule
+Kenya & 6{,}65\,\% & 7{,}02\,\% & 6{,}18\,\%\\
+Ouganda & 10{,}68\,\% & 11{,}29\,\% & 9{,}49\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{attention}[Deux remarques sur la note \f{lambda\_eurobond\_accurate.pdf}]
+\textbf{1. Côté CDS, rien à changer.} La note (§6.4) présente $\lambda=s/\LGD$ comme une approximation pour les petits $\lambda$. Pour un CDS à prime continue, avec $\lambda$, $r$ et $\LGD$ constants et la protection payée au défaut, c'est exact : la jambe prime et la jambe protection ont le même facteur $\int_0^Te^{-(r+\lambda)t}dt$ (section~3.1). La relation $s=\lambda\LGD_{\mathrm{eff}}$ concerne une \emph{obligation}, dont le nominal est remboursé en $T$ ; un CDS n'a pas ce remboursement. Les 26 lignes CDS gardent donc $s/\LGD$, qui est déjà le modèle «\,recouvrement au défaut\,».
+
+\textbf{2. $s^{\mathrm{gen}}$ est calibré sur des CDS.} $\alpha$ et $\beta$ sont estimés en régressant le \emph{niveau du CDS} sud-africain sur $z$ : $s^{\mathrm{gen}}$ est donc un spread «\,équivalent CDS\,», et la conversion strictement cohérente serait $s^{\mathrm{gen}}/\LGD$ (dernière colonne). Les conventions A et B traitent $s^{\mathrm{gen}}$ comme un spread obligataire. La convention B est retenue comme demandé ; la variante I (section~9) montre l'effet de $s^{\mathrm{gen}}/\LGD$.
+
+Enfin, la note (§6.1) prévoit que la correction ne fait que décaler la constante. Ce n'est vrai que si tous les $\lambda$ bougent ensemble : ici, seules les 26 lignes générées bougent, et d'autant plus que $r$ est élevé ; les coefficients changent donc un peu (section~9, C contre D).
+\end{attention}
+
+\subsection{Le panel de la régression}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Pays & Source & Années & Lignes & Plage de $\lambda$\\
+\midrule
+Afrique du Sud & CDS & 2010--2025 & 16 & 2,43 à 4,79\,\%\\
+Égypte & CDS (dont 2020--2021 interpolées) & 2016--2025 & 10 & 5,24 à 17,36\,\%\\
+Kenya & généré (convention B) & 2013--2025 & 13 & 4{,}92 à 11{,}93\,\%\\
+\textit{Ouganda (exclu)} & \textit{généré (convention B)} & \textit{2013--2025} & \textit{(13)} & \textit{ 9{,}63 à 13{,}79\,\% }\\
+\midrule
+Total utilisé & & & 39 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+L'Afrique du Sud 2009 figure dans \f{lambda\_panel.xlsx}, mais les données macro commencent en 2010 : la jointure la retire. L'Ouganda est retiré par \f{lib.EXCLUDE} (section~7.4) ; ses valeurs restent calculées et servent de comparaison.
+
+%==================================================================
+\section{Variables explicatives}
+
+Fichier \f{Data/Donnees\_completes1.xlsx}, feuille \emph{Donnees} : 25 pays $\times$ 16 années (2010--2025) $=400$ lignes, sans valeur manquante, puis correction de l'Égypte (section~4.1).
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}P{4.2cm}P{1.8cm}cL@{}}
+\toprule
+Variable (colonne du fichier) & Nom court & Signe attendu sur $\lambda$ & Source\\
+\midrule
+Public debt (\% of GDP) & \f{Debt} & $+$ & FMI WEO\\
+Inflation (avg consumer prices) & \f{Inflation} & $+$ & FMI WEO\\
+Real GDP growth & \f{GDPgrowth} & $-$ & FMI WEO\\
+Current account balance (\% GDP) & \f{CurrAcc} & $-$ & FMI WEO\\
+Government effectiveness & \f{GovEff} & $-$ & WGI, rang centile (0--100)\\
+Political stability & \f{PolStab} & $-$ & WGI, rang centile\\
+Rule of law & \f{RuleLaw} & $-$ & WGI, rang centile\\
+Non-performing loans rate & \f{NPL} & $+$ & FMI FSI / Banque mondiale\\
+Total reserves (months of imports) & \f{Reserves} & $-$ & Banque mondiale WDI\\
+\midrule
+VIX (annuel) & \f{VIX} & $+$ & CBOE via FRED ; même valeur pour tous les pays une année donnée ; hors ACP\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Égypte : remplacement de la dette et du NPL}
+Dans \f{Donnees\_completes1.xlsx}, la dette et le NPL de l'Égypte valent 46{,}61 et 8{,}24 les 16 années : ce sont les moyennes de la colonne sur les autres lignes, c'est-à-dire des séries entièrement manquantes remplies par une constante. Après centrage-réduction, une telle valeur vaut exactement 0 : l'Égypte, pays de calibration, était placée dans la moyenne sur ces deux variables.
+
+On les remplace par les valeurs publiées (\f{regression\_check/inputs/egypt\_debt\_npl.csv}, sources détaillées dans \f{inputs/SOURCES.md}) :
+\begin{itemize}
+  \item \textbf{Dette publique, \% du PIB :} FMI, World Economic Outlook, \f{GGXWDG\_NGDP} (API DataMapper). C'est la source du reste de la colonne : l'Afrique du Sud 2010 vaut 31,19 dans le fichier et 31,2 au FMI. Pour l'Égypte, le FMI suit l'exercice budgétaire (juillet--juin) : «\,2024\,» correspond à 2023/24.
+  \item \textbf{NPL, \% des crédits bruts :} Banque mondiale (Global Financial Development, \f{GFDD.SI.02}) pour 2011--2015 ; Banque centrale d'Égypte (indicateurs de solidité financière, valeur de fin décembre) pour 2016--2025 ; Oxford Business Group pour la fin 2010.
+\end{itemize}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}cccccl@{}}
+\toprule
+& \multicolumn{2}{c}{Dette (\% du PIB)} & \multicolumn{2}{c}{NPL (\%)} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Année & moyenne & publiée & moyenne & publié & Source NPL\\
+\midrule
+2010 & 46{,}6 & 69{,}6 & 8{,}24 & 13{,}6 & OBG\\
+2011 & 46{,}6 & 72{,}8 & 8{,}24 & 10{,}9 & BM (GFDD)\\
+2012 & 46{,}6 & 69{,}9 & 8{,}24 & 9{,}8 & BM (GFDD)\\
+2013 & 46{,}6 & 79{,}8 & 8{,}24 & 9{,}3 & BM (GFDD)\\
+2014 & 46{,}6 & 80{,}9 & 8{,}24 & 8{,}5 & BM (GFDD)\\
+2015 & 46{,}6 & 83{,}8 & 8{,}24 & 7{,}2 & BM (GFDD)\\
+2016 & 46{,}6 & 91{,}6 & 8{,}24 & 5{,}8 & BCE (déc.)\\
+2017 & 46{,}6 & 97{,}8 & 8{,}24 & 4{,}9 & BCE (déc.)\\
+2018 & 46{,}6 & 87{,}9 & 8{,}24 & 3{,}9 & BCE (déc.)\\
+2019 & 46{,}6 & 80{,}1 & 8{,}24 & 4{,}2 & BCE (déc.)\\
+2020 & 46{,}6 & 86{,}2 & 8{,}24 & 3{,}6 & BCE (déc.)\\
+2021 & 46{,}6 & 89{,}9 & 8{,}24 & 3{,}5 & BCE (déc.)\\
+2022 & 46{,}6 & 88{,}5 & 8{,}24 & 3{,}4 & BCE (déc.)\\
+2023 & 46{,}6 & 95{,}9 & 8{,}24 & 3{,}0 & BCE (déc.)\\
+2024 & 46{,}6 & 90{,}9 & 8{,}24 & 2{,}3 & BCE (déc.)\\
+2025 & 46{,}6 & 86{,}8 & 8{,}24 & 1{,}9 & BCE (déc.)\\
+\bottomrule
+\end{tabular}
+\end{center}
+La dette de l'Égypte (69{,}6 à 97{,}8\,\%) est parmi les plus élevées du panel ; son NPL baisse de 13{,}6 à 1{,}9\,\% après le nettoyage des bilans des banques publiques. Pourquoi des valeurs publiées plutôt qu'une imputation statistique (régression ou ACP itérative sur les autres variables) : la série existe, et aucune imputation ne peut retrouver une dette de 90\,\% du PIB à partir de la croissance, de l'inflation ou de la gouvernance.
+
+\subsection{Séries encore remplies par la moyenne}
+14 séries restent remplies par la moyenne de la colonne, toutes pour des pays sans $\lambda$ : NPL de Bénin, Burkina Faso, Côte d'Ivoire, Mali, Sénégal, Tunisie (6) ; réserves de Bénin, Burkina Faso, Côte d'Ivoire, Mali, Sénégal (5) (zone CFA, réserves gérées en commun) ; dette de RD Congo, Éthiopie, Tanzanie (3). Elles n'entrent pas dans l'estimation, mais elles déplacent ces pays vers le centre de l'ACP, donc vers la moyenne des prédictions.
+
+\subsection{Échelle de la gouvernance}
+Les WGI publient une estimation (\f{.EST}, environ $-2{,}5$ à $2{,}5$) et un rang centile (0 à 100) ; le fichier contient des rangs centiles (de 15,9 à 87,6). L'ACP centre et réduit chaque variable, donc l'échelle n'importe pas, mais le rang n'est pas une fonction linéaire de l'estimation : c'est un choix à documenter.
+
+%==================================================================
+\section{Analyse en composantes principales}
+
+\subsection{Calcul}
+Code : \f{03\_pca.py} (même convention que \f{FactoMineR::PCA(scale.unit = TRUE)} ; la partie (a) reproduit exactement les scores R). Sur les $n=400$ lignes et $p=9$ variables :
+\[
+z_{ij}=\frac{x_{ij}-\bar x_j}{\sigma_j},\quad \sigma_j^2=\frac1n\sum_i(x_{ij}-\bar x_j)^2,\qquad
+C=\frac1n Z^\top Z,\qquad C\,v_k=\mu_k v_k,\qquad \PC_{k,i}=z_i^\top v_k .
+\]
+Propriétés : $\Var(\PC_k)=\mu_k$ ; les scores sont non corrélés sur les 400 lignes ; la corrélation entre la variable $j$ et l'axe $k$ vaut $v_{jk}\sqrt{\mu_k}$. Le signe d'un axe est arbitraire ; il est aligné sur celui de l'exécution R pour garder la même lecture.
+
+\subsection{Nombre d'axes : Marchenko--Pastur}
+Si les 9 variables étaient indépendantes, la matrice de corrélation estimée sur $n$ observations aurait quand même des valeurs propres différentes de 1, à cause du bruit d'échantillonnage. Pour $n\to\infty$ avec $p/n$ fixé, leur distribution tend vers la loi de Marchenko--Pastur, dont la borne supérieure est
+\[
+\mu_+=\Big(1+\sqrt{p/n}\Big)^2=\Big(1+\sqrt{9/400}\Big)^2=1{,}3225 .
+\]
+Un axe dont la valeur propre dépasse $\mu_+$ porte une structure que le bruit seul ne produirait pas ; on garde ces axes-là.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Axe & $\mu_k$ & \% variance & \% cumulé & Kaiser ($\mu>1$) & Marchenko--Pastur ($\mu>1{,}3225$)\\
+\midrule
+Dim 1 & 2{,}8463 & 31{,}6 & 31{,}6 & oui & \textbf{oui}\\
+Dim 2 & 1{,}4750 & 16{,}4 & 48{,}0 & oui & \textbf{oui}\\
+Dim 3 & 1{,}2581 & 14{,}0 & 62{,}0 & oui & non\\
+Dim 4 & 0{,}9703 & 10{,}8 & 72{,}8 & non & non\\
+Dim 5 & 0{,}9574 & 10{,}6 & 83{,}4 & non & non\\
+Dim 6 & 0{,}6558 & 7{,}3 & 90{,}7 & non & non\\
+Dim 7 & 0{,}4645 & 5{,}2 & 95{,}9 & non & non\\
+Dim 8 & 0{,}2944 & 3{,}3 & 99{,}1 & non & non\\
+Dim 9 & 0{,}0783 & 0{,}9 & 100{,}0 & non & non\\
+\bottomrule
+\end{tabular}
+\end{center}
+Deux axes dépassent le seuil (2{,}8463 et 1{,}4750) ; le troisième (1{,}2581) est en dessous. On garde donc $K=2$ axes, qui résument 48{,}0\,\% de la variance. Le critère de Kaiser en aurait gardé 3. Le script vérifie à chaque exécution que Marchenko--Pastur donne toujours 2.
+
+\subsection{Lecture des axes}
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc|cc|cc|cc@{}}
+\toprule
+& & & \multicolumn{2}{c|}{Corrélation avec l'axe} & \multicolumn{2}{c|}{Vecteur propre $v_k$} & \multicolumn{2}{c}{Corr., données d'origine}\\
+Variable & Moyenne & $\sigma_j$ & PC1 & PC2 & PC1 & PC2 & PC1 & PC2\\
+\midrule
+Debt & 48{,}13 & 21{,}78 & \ensuremath{-}0{,}110 & \textbf{0{,}765} & \ensuremath{-}0{,}065 & 0{,}630 & \ensuremath{-}0{,}093 & 0{,}771\\
+Inflation & 6{,}94 & 7{,}13 & \ensuremath{-}0{,}269 & 0{,}344 & \ensuremath{-}0{,}159 & 0{,}283 & \ensuremath{-}0{,}271 & 0{,}268\\
+GDPgrowth & 4{,}45 & 3{,}16 & 0{,}099 & \textbf{\ensuremath{-}0{,}691} & 0{,}059 & \ensuremath{-}0{,}569 & 0{,}099 & \ensuremath{-}0{,}679\\
+CurrAcc & \ensuremath{-}2{,}78 & 7{,}73 & \ensuremath{-}0{,}229 & 0{,}114 & \ensuremath{-}0{,}136 & 0{,}094 & \ensuremath{-}0{,}231 & 0{,}131\\
+GovEff & 43{,}19 & 10{,}43 & \textbf{0{,}925} & 0{,}124 & 0{,}548 & 0{,}102 & 0{,}924 & 0{,}110\\
+PolStab & 54{,}13 & 14{,}00 & \textbf{0{,}816} & 0{,}166 & 0{,}484 & 0{,}136 & 0{,}815 & 0{,}205\\
+RuleLaw & 49{,}10 & 8{,}31 & \textbf{0{,}935} & 0{,}114 & 0{,}554 & 0{,}094 & 0{,}935 & 0{,}115\\
+NPL & 8{,}15 & 4{,}26 & \ensuremath{-}0{,}341 & \textbf{0{,}449} & \ensuremath{-}0{,}202 & 0{,}369 & \ensuremath{-}0{,}354 & 0{,}533\\
+Reserves & 4{,}16 & 1{,}69 & 0{,}434 & 0{,}155 & 0{,}257 & 0{,}128 & 0{,}433 & 0{,}125\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{PC1, qualité des institutions :} GovEff, RuleLaw, PolStab. Signe attendu de $b_1$ : $-$.
+  \item \textbf{PC2, tension budgétaire et bancaire :} $+$dette, $-$croissance, $+$NPL, $+$inflation. Signe attendu de $b_2$ : $+$.
+\end{itemize}
+La correction de l'Égypte ne change presque pas les axes (dernières colonnes), mais elle déplace l'Égypte : son score sur PC2 passe de [\ensuremath{-}0{,}45\,;\,1{,}11] à [0{,}32\,;\,2{,}12] sur 2010--2025 (moyenne sur les années d'entraînement 2016--2025 : 0{,}24 $\to$ 1{,}17 ; détail dans \f{03\_egypt\_scores\_} \f{change.csv}). L'Égypte devient, en moyenne, le pays de calibration le plus «\,tendu\,» sur PC2 (Afrique du Sud 0{,}67, Kenya 0{,}27 ; Ouganda, exclu, \ensuremath{-}0{,}80), ce qui correspond à sa dette.
+
+\subsection{Les axes sur l'échantillon d'entraînement}
+Sur les 39 lignes de la régression, la corrélation entre PC1 et PC2 est de \ensuremath{-}0{,}165, celle entre PC2 et le VIX de 0{,}229. Mais l'étendue de PC1 reste très inégale : l'Afrique du Sud occupe [1{,}28\,;\,2{,}21], l'Égypte et le Kenya [\ensuremath{-}0{,}79\,;\,0{,}36], sans recouvrement. Dans les données d'entraînement, PC1 sépare d'abord l'Afrique du Sud des autres pays (section~7). Sur PC2, l'Égypte occupe [0{,}32\,;\,2{,}12] ; l'Ouganda (exclu) occupait [\ensuremath{-}1{,}60\,;\,0{,}48].
+
+%==================================================================
+\section{La régression}
+
+\subsection{Spécification}
+\[
+\log\lambda_{it}=a+b_1\PC_{1,it}+b_2\PC_{2,it}+c\,\VIX_t+\varepsilon_{it},\qquad
+y=X\beta+\varepsilon,\quad \hat\beta=(X^\top X)^{-1}X^\top y .
+\]
+$X$ est la matrice $39\times4$ (constante, PC1, PC2, VIX). Il n'y a pas d'effet fixe pays : un pays n'entre que par ses scores, ce qui permet de prédire un pays absent de l'échantillon. En contrepartie, tout risque propre à un pays et non capté par les 9 variables reste dans $\varepsilon$, et rend les résidus d'un même pays corrélés. Résidu moyen par pays : Égypte \ensuremath{+}0{,}060 ; Kenya \ensuremath{-}0{,}026 ; Afrique du Sud \ensuremath{-}0{,}017.
+
+\begin{code}
+\f{04\_regression.py}, partie (b) (Égypte corrigée, $K=2$, convention B, Ouganda exclu) $\to$ \f{results/04\_coefficients.csv}, \f{04\_fit\_stats.csv}, \f{04\_training\_fit.csv}. La partie (a) refait la régression R d'origine ($K=3$) et la compare à \f{model\_summary.xlsx}. Le classeur final \f{results/model\_summary\_final.xlsx} (\f{07\_excel.py}) recalcule ces coefficients avec \f{LINEST}.
+\end{code}
+
+\subsection{Un exemple calculé à la main : Afrique du Sud 2025}
+Avec $\PC_1=1{,}5971$, $\PC_2=0{,}8497$, $\VIX=18{,}93$ :
+\[
+\widehat{\log\lambda}=\ensuremath{-}2{,}8108\ \ensuremath{-}0{,}6245\ \ensuremath{+}0{,}0692\ \ensuremath{+}0{,}1390=\ensuremath{-}3{,}2271,\qquad
+\hat\lambda=e^{\ensuremath{-}3{,}2271}=3{,}97\,\%,
+\]
+contre $\lambda=3{,}21\,\%$ tiré du CDS ; résidu \ensuremath{-}0{,}212.
+
+\subsection{Résultats}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& & \multicolumn{4}{c}{Erreurs MCO classiques} & Effet sur $\lambda$ & \multicolumn{3}{c}{Erreurs groupées par pays}\\
+\cmidrule(lr){3-6}\cmidrule(lr){8-10}
+Terme & $\hat\beta$ & e.t. & $t$ & $p$ ($t_{ 35 }$) & IC 95\,\% & de $+1$ & e.t. & $t$ & $p$\\
+\midrule
+Constante $a$ & \ensuremath{-}2{,}8108 & 0{,}1771 & \ensuremath{-}15{,}87 & 0{,}0000 & [\ensuremath{-}3{,}170 ; \ensuremath{-}2{,}451] & -- & n.d. & n.d. & n.d.\\
+PC1 ($b_1$) & \ensuremath{-}0{,}3910 & 0{,}0448 & \ensuremath{-}8{,}73 & 0{,}0000 & [\ensuremath{-}0{,}482 ; \ensuremath{-}0{,}300] & \ensuremath{-}32{,}4\,\% & n.d. & n.d. & n.d.\\
+PC2 ($b_2$) & 0{,}0814 & 0{,}0644 & 1{,}26 & 0{,}2144 & [\ensuremath{-}0{,}049 ; 0{,}212] & \ensuremath{+}8{,}5\,\% & n.d. & n.d. & n.d.\\
+VIX ($c$) & 0{,}0073 & 0{,}0096 & 0{,}76 & 0{,}4516 & [\ensuremath{-}0{,}012 ; 0{,}027] & \ensuremath{+}0{,}7\,\% & n.d. & n.d. & n.d.\\
+\bottomrule
+\end{tabular}
+\end{center}
+$n=39$, 35 degrés de liberté, $\hat\sigma=0{,}2780$, $R^2=0{,}708$, $R^2$ ajusté $0{,}683$, $F(3,35)=28{,}33$. VIF : PC1 1{,}04 ; PC2 1{,}09 ; VIX 1{,}06. «\,n.d.\,» : non déterminé (voir ci-dessous).
+
+\paragraph{Comment lire chaque colonne.}
+\begin{itemize}
+  \item \textbf{Effet de $+1$ :} $e^{\hat b}-1$. Un point de PC1 change $\lambda$ de \ensuremath{-}32{,}4\,\%. L'écart-type de PC1 sur le panel est $\sqrt{\mu_1}=1{,}69$ : un pays un écart-type au-dessus voit son $\lambda$ divisé par environ 1{,}93.
+  \item \textbf{Erreurs MCO classiques :} $\widehat{\Var}(\hat\beta)=\hat\sigma^2(X^\top X)^{-1}$. Elles supposent les 39 résidus indépendants, ce qui est faux (années d'un même pays) : elles surestiment la précision.
+  \item \textbf{Erreurs groupées (CR1), non retenues :} avec $G$ grappes (pays),
+  \[\widehat{\Var}(\hat\beta)=c\,(X^\top X)^{-1}\Big[\sum_{g=1}^{G} X_g^\top\hat\varepsilon_g\hat\varepsilon_g^\top X_g\Big](X^\top X)^{-1},\qquad c=\frac{G}{G-1}\,\frac{n-1}{n-k}.\]
+  La matrice centrale est une somme de $G$ matrices de rang 1, donc de rang au plus $G$. Avec $G=3$ pays et 4 coefficients, elle est singulière : certaines combinaisons de coefficients ont une variance estimée nulle, et les $t$ obtenus (jusqu'à 35) sont des artefacts. Ces erreurs ne sont donc pas rapportées ; la validation hors pays (section~7) est le contrôle honnête. Avec l'Ouganda ($G=4$), elles étaient calculables mais déjà très imprécises.
+\end{itemize}
+
+\begin{resultat}[Ce que disent les coefficients]
+\begin{itemize}
+  \item \textbf{PC1 (institutions)} : signe attendu, très significatif ($p<0{,}001$) ; un point de PC1 change $\lambda$ de \ensuremath{-}32{,}4\,\%.
+  \item \textbf{PC2 (tension budgétaire)} : signe attendu (positif) une fois l'Ouganda retiré (\ensuremath{+}8{,}5\,\% de $\lambda$ par point), mais non significatif ($p=0{,}214$).
+  \item \textbf{VIX} : signe attendu (\ensuremath{+}0{,}7\,\% de $\lambda$ par point ; de 15 à 30 : \ensuremath{+}12\,\%), non significatif ($p=0{,}452$).
+\end{itemize}
+\end{resultat}
+
+%==================================================================
+\section{Validation hors pays}
+
+\subsection{Procédure}
+Pour chaque pays $i$ : on estime le modèle sans les années de $i$, on prédit ses années, et on recommence pour les 3 pays. La référence est le modèle sans variable, qui prédit pour $i$ la moyenne des $\log\lambda$ des deux autres pays. L'ACP n'est pas refaite : elle est non supervisée et porte sur les 25 pays.
+\[
+\RMSE_{\mathrm{LOCO}}=\sqrt{\frac1{ 39 }\sum_{i,t}\big(y_{it}-\hat y^{(-i)}_{it}\big)^2}.
+\]
+
+\subsection{Résultats}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{RMSE de $\log\lambda$} & \multicolumn{2}{c}{$\lambda$ moyen} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Pays retiré & Années & modèle & référence & observé & prédit & Prédit / observé\\
+\midrule
+Égypte & 10 & 0{,}445 & 0{,}751 & 9{,}60\,\% & 8{,}16\,\% & 0{,}85\\
+Kenya & 13 & 0{,}229 & 0{,}395 & 7{,}02\,\% & 7{,}23\,\% & 1{,}03\\
+Afrique du Sud & 16 & 0{,}441 & 0{,}822 & 3{,}52\,\% & 5{,}26\,\% & 1{,}50\\
+\midrule
+Ensemble & 39 & \textbf{ 0{,}385 } & \textbf{ 0{,}688 } & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Le modèle réduit l'erreur hors pays de 44{,}1\,\% (0{,}385 contre 0{,}688) et fait mieux que la référence pour chacun des trois pays ; l'exécution R d'origine la réduisait de 24\,\%, la version avec l'Ouganda de 12\,\% (section~9). Une erreur de 0{,}385 en logarithme correspond à un facteur typique de $e^{0{,}385}=1{,}47$ sur $\lambda$.
+
+\subsection{Stabilité des coefficients}
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Pays retiré & $a$ & $b_1$ (PC1) & $b_2$ (PC2) & $c$ (VIX)\\
+\midrule
+Aucun (modèle complet) & \ensuremath{-}2{,}811 & \ensuremath{-}0{,}391 & 0{,}081 & 0{,}0073\\
+Égypte & \ensuremath{-}2{,}602 & \ensuremath{-}0{,}376 & 0{,}096 & \ensuremath{-}0{,}0066\\
+Kenya & \ensuremath{-}2{,}943 & \ensuremath{-}0{,}402 & 0{,}078 & 0{,}0160\\
+Afrique du Sud & \ensuremath{-}2{,}849 & \ensuremath{-}0{,}198 & 0{,}132 & 0{,}0094\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+  \item \textbf{$b_1$ garde son signe quel que soit le pays retiré.} Sans l'Afrique du Sud, il passe à \ensuremath{-}0{,}198 : l'Égypte et le Kenya couvrent une étendue étroite de PC1 ([\ensuremath{-}0{,}79\,;\,0{,}36]), et l'ampleur de l'effet institutions repose en partie sur l'Afrique du Sud. C'est pourquoi l'Afrique du Sud, prédite sans elle-même, ressort à 5{,}3\,\% au lieu de 3{,}5\,\%.
+  \item \textbf{$b_2$ reste positif dans les trois cas} (0{,}096 sans l'Égypte, 0{,}078 sans le Kenya, 0{,}132 sans l'Afrique du Sud).
+  \item \textbf{Égypte prédite sans elle-même : 8{,}2\,\% au lieu de 9{,}6\,\%} ; \textbf{Kenya : 7{,}2\,\% au lieu de 7{,}0\,\%.}
+\end{itemize}
+
+\subsection{Pourquoi l'Ouganda a été retiré}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+& & & \multicolumn{4}{c}{Moyennes des années d'entraînement} & \multicolumn{2}{c}{$\lambda$ moyen} & $\log\lambda$ net\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+Pays & PC1 & PC2 & Dette & Inflation & Croissance & NPL & observé & prédit sans lui & de PC1, VIX\\
+\midrule
+Afrique du Sud & 1{,}87 & 0{,}67 & 52{,}5 & 5{,}0 & 1{,}3 & 4{,}3 & 3{,}5\,\% & 7{,}3\,\% & \ensuremath{-}2{,}71\\
+Égypte & \ensuremath{-}0{,}24 & 1{,}17 & 89{,}6 & 16{,}5 & 4{,}3 & 3{,}6 & 9{,}6\,\% & 8{,}1\,\% & \ensuremath{-}2{,}70\\
+Kenya & 0{,}00 & 0{,}27 & 56{,}6 & 6{,}1 & 4{,}6 & 9{,}6 & 7{,}0\,\% & 9{,}4\,\% & \ensuremath{-}2{,}85\\
+Ouganda & 0{,}14 & \ensuremath{-}0{,}80 & 39{,}1 & 4{,}1 & 5{,}1 & 5{,}5 & 11{,}3\,\% & 6{,}2\,\% & \ensuremath{-}2{,}29\\
+\bottomrule
+\end{tabular}
+\end{center}
+Tableau calculé avec le modèle estimé \emph{avec} l'Ouganda (variante D de la section~9). «\,Prédit sans lui\,» : modèle estimé sur les trois autres pays (validation hors pays). «\,$\log\lambda$ net de PC1, VIX\,» : $\log\lambda-\hat b_1\PC_1-\hat c\,\VIX$, moyenne par pays ; c'est ce qui reste à expliquer par PC2.
+
+\paragraph{Le mécanisme, en quatre points.}
+\begin{enumerate}
+  \item \textbf{Les fondamentaux de l'Ouganda sont les meilleurs de l'échantillon sur PC2.} Dette de 39\,\% du PIB (Égypte 90\,\%), inflation de 4{,}1\,\%, croissance de 5{,}1\,\% : son PC2 moyen (\ensuremath{-}0{,}80) est le plus bas des quatre pays.
+  \item \textbf{Son $\lambda$ est pourtant le plus élevé} (11{,}3\,\%, au-dessus de l'Égypte à 9{,}6\,\%), alors que les trois autres pays, qui respectent la relation attendue, prédisent 6{,}2\,\% pour un pays aux fondamentaux de l'Ouganda.
+  \item \textbf{Avec 4 pays, l'Ouganda fixe à lui seul la pente de PC2.} La seule information sur PC2 vient des écarts entre pays. Dans la dernière colonne, la pente de $\log\lambda$ (net de PC1 et du VIX) sur PC2, à travers les moyennes des pays, vaut \ensuremath{+}0{,}157 sans l'Ouganda, et \ensuremath{-}0{,}219 avec lui. Placé à l'extrémité basse de PC2 avec la valeur la plus haute, l'Ouganda a un effet de levier qui renverse le signe.
+  \item \textbf{La valeur élevée vient de la méthode de génération, pas d'un risque observé.} Le $\lambda$ de l'Ouganda est construit à partir de son écart de rendement réel local $z$, de 9{,}2 à 15{,}2 points (moyenne 11{,}7 ; Kenya 7{,}2), alors que la droite $s^{\mathrm{gen}}=\alpha+\beta z$ a été estimée sur l'Afrique du Sud, dont le $z$ moyen est d'environ 2,9 points (ancien document). Pour l'Ouganda, on extrapole donc cette droite très au-delà des valeurs qui ont servi à l'estimer. Or un rendement local élevé reflète aussi des facteurs sans lien avec le défaut : marché étroit, prime de taux réel, politique monétaire restrictive. L'ancien document classait déjà l'Ouganda comme la série générée la moins fiable.
+\end{enumerate}
+La convention B accentue un peu le problème : elle relève les $\lambda$ générés, dont ceux de l'Ouganda (tableau de la section~3.4). \textbf{Décision :} l'Ouganda est retiré de l'estimation (\f{lib.EXCLUDE}). Son $\lambda$ 2025 est désormais prédit comme celui de n'importe quel pays sans CDS : 6{,}4\,\%, contre 10{,}6\,\% pour sa valeur générée.
+
+%==================================================================
+\section{Prédiction pour les pays sans $\lambda$}
+
+\subsection{Formules}
+Pour un pays $j$ en 2025, avec $x_0=(1,\PC_{1,j},\PC_{2,j},\VIX_{2025})$, $\VIX_{2025}=18{,}93$ :
+\[
+\hat\lambda_j=\exp(x_0^\top\hat\beta),\qquad \PD_j=1-e^{-\hat\lambda_j}.
+\]
+\paragraph{Borne haute.} L'erreur de prédiction d'une nouvelle observation est $y_0-x_0^\top\hat\beta=\varepsilon_0-x_0^\top(\hat\beta-\beta)$. Les deux termes sont indépendants ($\varepsilon_0$ est nouveau), avec $\Var(\varepsilon_0)=\sigma^2$ et $\Var(x_0^\top\hat\beta)=\sigma^2x_0^\top(X^\top X)^{-1}x_0$. D'où
+\[
+\Var(y_0-x_0^\top\hat\beta)=\sigma^2(1+h_0),\quad h_0=x_0^\top(X^\top X)^{-1}x_0,\qquad
+\lambda_j^{\mathrm{haut}}=\exp\!\Big(x_0^\top\hat\beta+1{,}645\,\hat\sigma\sqrt{1+h_0}\Big).
+\]
+$h_0$ mesure l'éloignement de $x_0$ par rapport au nuage d'entraînement : au plus 0{,}358 sur les 39 lignes d'entraînement, 0{,}732 pour la RD Congo.
+
+\paragraph{Trois précisions.}
+\begin{itemize}
+  \item \textbf{Médiane, pas moyenne :} si $\varepsilon$ est normal, $\exp(x_0^\top\hat\beta)$ est la médiane de $\lambda$ ; la moyenne vaut $\exp(x_0^\top\hat\beta+\hat\sigma^2/2)$, soit $\times$1{,}039.
+  \item \textbf{Quantile :} 1,645 est le quantile normal à 95\,\% ; celui de Student à 35 degrés de liberté donne une borne plus haute d'au plus 1{,}6\,\%.
+  \item \textbf{La borne ignore la corrélation intra-pays :} $\hat\sigma$ et $(X^\top X)^{-1}$ supposent 39 observations indépendantes alors qu'il y a 3 pays. La vraie incertitude est plus grande, surtout hors de l'étendue d'entraînement.
+\end{itemize}
+
+\subsection{Résultats 2025}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Pays & PC1 & PC2 & $\hat\lambda$ & PD 1 an & $h_0$ & $\lambda^{\mathrm{haut}}$ & $\lambda$ observé & $\hat\lambda$ script R & PC1 hors étendue\\
+\midrule
+Botswana & 3{,}13 & 0{,}37 & 2{,}09\,\% & 2{,}07\,\% & 0{,}174 & 3{,}43\,\% & -- & 2{,}18\,\% & oui\\
+Namibie & 2{,}91 & 0{,}06 & 2{,}23\,\% & 2{,}20\,\% & 0{,}154 & 3{,}64\,\% & -- & 2{,}19\,\% & oui\\
+Rwanda & 2{,}30 & \ensuremath{-}0{,}59 & 2{,}68\,\% & 2{,}65\,\% & 0{,}152 & 4{,}38\,\% & -- & 3{,}05\,\% & oui\\
+Sénégal & 1{,}61 & \ensuremath{-}0{,}35 & 3{,}58\,\% & 3{,}52\,\% & 0{,}092 & 5{,}78\,\% & -- & 4{,}37\,\% & \\
+Afrique du Sud & 1{,}60 & 0{,}85 & 3{,}97\,\% & 3{,}89\,\% & 0{,}050 & 6{,}34\,\% & 3{,}21\,\% & 4{,}12\,\% & \\
+Bénin & 0{,}84 & \ensuremath{-}0{,}84 & 4{,}65\,\% & 4{,}54\,\% & 0{,}150 & 7{,}59\,\% & -- & 6{,}31\,\% & \\
+Tanzanie & 0{,}70 & \ensuremath{-}0{,}87 & 4{,}90\,\% & 4{,}78\,\% & 0{,}157 & 8{,}01\,\% & -- & 7{,}07\,\% & \\
+Zambie & 0{,}66 & \ensuremath{-}0{,}02 & 5{,}34\,\% & 5{,}20\,\% & 0{,}054 & 8{,}54\,\% & -- & 6{,}23\,\% & \\
+Ghana & 0{,}83 & 1{,}36 & 5{,}58\,\% & 5{,}43\,\% & 0{,}051 & 8{,}92\,\% & -- & 4{,}89\,\% & \\
+Côte d'Ivoire & 0{,}39 & \ensuremath{-}0{,}61 & 5{,}65\,\% & 5{,}50\,\% & 0{,}126 & 9{,}19\,\% & -- & 7{,}81\,\% & \\
+Kenya & 0{,}36 & \ensuremath{-}0{,}13 & 5{,}95\,\% & 5{,}78\,\% & 0{,}070 & 9{,}55\,\% & 4{,}95\,\% & 7{,}35\,\% & \\
+Tunisie & 0{,}37 & 0{,}27 & 6{,}12\,\% & 5{,}93\,\% & 0{,}041 & 9{,}76\,\% & -- & 6{,}86\,\% & \\
+Ouganda (exclu) & 0{,}07 & \ensuremath{-}0{,}63 & 6{,}38\,\% & 6{,}18\,\% & 0{,}142 & 10{,}40\,\% & 10{,}64\,\% & 8{,}60\,\% & \\
+Gabon & 0{,}02 & \ensuremath{-}0{,}03 & 6{,}86\,\% & 6{,}63\,\% & 0{,}073 & 11{,}01\,\% & -- & 8{,}38\,\% & \\
+Égypte & 0{,}04 & 1{,}13 & 7{,}46\,\% & 7{,}19\,\% & 0{,}044 & 11{,}91\,\% & 7{,}82\,\% & 7{,}98\,\% & \\
+Djibouti & \ensuremath{-}0{,}61 & \ensuremath{-}0{,}27 & 8{,}57\,\% & 8{,}22\,\% & 0{,}138 & 13{,}97\,\% & -- & 13{,}18\,\% & \\
+Madagascar & \ensuremath{-}0{,}77 & 0{,}08 & 9{,}42\,\% & 8{,}99\,\% & 0{,}116 & 15{,}27\,\% & -- & 11{,}46\,\% & \\
+Angola & \ensuremath{-}0{,}95 & 0{,}74 & 10{,}66\,\% & 10{,}11\,\% & 0{,}097 & 17{,}20\,\% & -- & 12{,}11\,\% & oui\\
+Burkina Faso & \ensuremath{-}1{,}41 & \ensuremath{-}0{,}71 & 11{,}31\,\% & 10{,}69\,\% & 0{,}288 & 19{,}00\,\% & -- & 18{,}26\,\% & oui\\
+Éthiopie & \ensuremath{-}1{,}45 & \ensuremath{-}0{,}81 & 11{,}41\,\% & 10{,}78\,\% & 0{,}313 & 19{,}27\,\% & -- & 17{,}04\,\% & oui\\
+Congo & \ensuremath{-}1{,}31 & \ensuremath{-}0{,}11 & 11{,}44\,\% & 10{,}81\,\% & 0{,}189 & 18{,}85\,\% & -- & 15{,}30\,\% & oui\\
+Cameroun & \ensuremath{-}1{,}60 & \ensuremath{-}0{,}38 & 12{,}53\,\% & 11{,}78\,\% & 0{,}260 & 20{,}94\,\% & -- & 17{,}69\,\% & oui\\
+Nigeria & \ensuremath{-}1{,}61 & 0{,}64 & 13{,}68\,\% & 12{,}79\,\% & 0{,}168 & 22{,}43\,\% & -- & 17{,}69\,\% & oui\\
+Mali & \ensuremath{-}2{,}71 & \ensuremath{-}0{,}88 & 18{,}59\,\% & 16{,}97\,\% & 0{,}537 & 32{,}78\,\% & -- & 31{,}56\,\% & oui\\
+RD Congo & \ensuremath{-}3{,}22 & \ensuremath{-}1{,}24 & 22{,}01\,\% & 19{,}75\,\% & 0{,}732 & 40{,}18\,\% & -- & 40{,}62\,\% & oui\\
+\bottomrule
+\end{tabular}
+\end{center}
+«\,$\hat\lambda$ script R\,» : prédiction de l'exécution d'origine ($K=3$, Égypte remplie, convention A). «\,PC1 hors étendue\,» : PC1 en dehors de [\ensuremath{-}0{,}79\,;\,2{,}21], l'étendue des 39 lignes d'entraînement ; c'est le cas de 11 des 22 pays hors échantillon d'estimation, pour lesquels la prédiction est une extrapolation. Pour l'Ouganda (exclu), la colonne «\,$\lambda$ observé\,» donne sa valeur générée, à titre de comparaison. Les plus grands changements par rapport au script R : Égypte 7{,}98\,\% $\to$ 7{,}46\,\% (observé 7{,}82\,\%), Nigeria 17{,}7\,\% $\to$ 13{,}7\,\%, Djibouti 13{,}2\,\% $\to$ 8{,}6\,\% (PC3 extrême, qui ne joue plus), Ouganda 8{,}6\,\% $\to$ 6{,}4\,\%. Les pays les plus fragiles baissent nettement : leur prédiction est une extrapolation, et la pente estimée sur trois pays est moins forte. Les années de défaut ou de restructuration de la Zambie (2020--2023) et du Ghana (2022--2024) rendent la lecture $\lambda\approx s/\LGD$ discutable pour ces deux pays.
+
+%==================================================================
+\section{Sensibilité : un choix modifié à la fois}
+
+\f{06\_sensitivity.py}. L'ACP est recalculée quand les données macro changent (origine ou Égypte corrigée). «\,A\,» ou «\,B\,» : convention des $\lambda$ générés ; «\,avec Ou.\,» : Ouganda inclus. A à D retracent le chemin du script R au modèle avec l'Ouganda ; F à K modifient un seul choix du modèle final E. Dernière colonne : $b_1$ estimé sans l'Afrique du Sud.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+& & & & & & & & \multicolumn{2}{c}{RMSE hors pays} & $b_1$ sans\\
+Variante & $n$ & Pays & $b_1$ & $b_2$ & $b_3$ & $c$ & $\hat\sigma$ & modèle & réf. & AdS\\
+\midrule
+A : script R ($K=3$, origine, A, avec Ou.) & 52 & 4 & \ensuremath{-}0{,}424 & \ensuremath{-}0{,}152 & 0{,}098 & 0{,}0101 & 0{,}311 & 0{,}509 & 0{,}670 & \ensuremath{-}0{,}173\\
+B : $K=2$, origine, A, avec Ou. & 52 & 4 & \ensuremath{-}0{,}398 & \ensuremath{-}0{,}140 & -- & 0{,}0109 & 0{,}311 & 0{,}482 & 0{,}670 & \ensuremath{-}0{,}160\\
+C : $K=2$, corrigé, A, avec Ou. & 52 & 4 & \ensuremath{-}0{,}426 & \ensuremath{-}0{,}106 & -- & 0{,}0091 & 0{,}318 & 0{,}619 & 0{,}670 & \ensuremath{-}0{,}046\\
+D : $K=2$, corrigé, B, avec Ou. & 52 & 4 & \ensuremath{-}0{,}442 & \ensuremath{-}0{,}123 & -- & 0{,}0091 & 0{,}318 & 0{,}608 & 0{,}693 & \ensuremath{-}0{,}074\\
+\textbf{E : modèle final (sans Ouganda)} & 39 & 3 & \ensuremath{-}0{,}391 & 0{,}081 & -- & 0{,}0073 & 0{,}278 & 0{,}385 & 0{,}688 & \ensuremath{-}0{,}198\\
+F : E avec $K=3$ & 39 & 3 & \ensuremath{-}0{,}297 & 0{,}082 & \ensuremath{-}0{,}214 & 0{,}0132 & 0{,}260 & 0{,}576 & 0{,}688 & 0{,}099\\
+G : E sans VIX & 39 & 3 & \ensuremath{-}0{,}388 & 0{,}093 & -- & -- & 0{,}276 & 0{,}460 & 0{,}688 & \ensuremath{-}0{,}106\\
+H : E en convention A & 39 & 3 & \ensuremath{-}0{,}377 & 0{,}095 & -- & 0{,}0073 & 0{,}278 & 0{,}360 & 0{,}671 & \ensuremath{-}0{,}221\\
+I : E, générés $=s/\LGD$ & 39 & 3 & \ensuremath{-}0{,}358 & 0{,}116 & -- & 0{,}0070 & 0{,}280 & 0{,}356 & 0{,}651 & \ensuremath{-}0{,}229\\
+J : E sans Ég. 2020--21 & 37 & 3 & \ensuremath{-}0{,}385 & 0{,}081 & -- & 0{,}0069 & 0{,}281 & 0{,}371 & 0{,}691 & \ensuremath{-}0{,}218\\
+K : E, CDS seuls & 26 & 2 & \ensuremath{-}0{,}402 & 0{,}078 & -- & 0{,}0160 & 0{,}309 & 0{,}754 & 0{,}988 & \ensuremath{-}0{,}067\\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$\hat\lambda_{2025}$ & Botswana & Afr. du Sud & Kenya & Égypte & Ouganda & Nigeria & Mali & RD Congo\\
+\midrule
+A : script R ($K=3$, origine, A, avec Ou.) & 2{,}2\,\% & 4{,}1\,\% & 7{,}4\,\% & 8{,}0\,\% & 8{,}6\,\% & 17{,}7\,\% & 31{,}6\,\% & 40{,}6\,\%\\
+B : $K=2$, origine, A, avec Ou. & 2{,}2\,\% & 3{,}8\,\% & 7{,}2\,\% & 8{,}2\,\% & 8{,}6\,\% & 14{,}6\,\% & 27{,}1\,\% & 35{,}2\,\%\\
+C : $K=2$, corrigé, A, avec Ou. & 2{,}1\,\% & 3{,}9\,\% & 7{,}4\,\% & 7{,}4\,\% & 8{,}8\,\% & 15{,}8\,\% & 29{,}6\,\% & 38{,}2\,\%\\
+D : $K=2$, corrigé, B, avec Ou. & 2{,}1\,\% & 3{,}9\,\% & 7{,}7\,\% & 7{,}6\,\% & 9{,}2\,\% & 16{,}7\,\% & 32{,}7\,\% & 42{,}8\,\%\\
+\textbf{E : modèle final (sans Ouganda)} & 2{,}1\,\% & 4{,}0\,\% & 5{,}9\,\% & 7{,}5\,\% & 6{,}4\,\% & 13{,}7\,\% & 18{,}6\,\% & 22{,}0\,\%\\
+F : E avec $K=3$ & 2{,}2\,\% & 3{,}3\,\% & 5{,}4\,\% & 8{,}9\,\% & 6{,}0\,\% & 8{,}2\,\% & 11{,}4\,\% & 13{,}9\,\%\\
+G : E sans VIX & 2{,}1\,\% & 4{,}0\,\% & 5{,}9\,\% & 7{,}4\,\% & 6{,}2\,\% & 13{,}5\,\% & 18{,}0\,\% & 21{,}1\,\%\\
+H : E en convention A & 2{,}1\,\% & 4{,}0\,\% & 5{,}8\,\% & 7{,}3\,\% & 6{,}1\,\% & 13{,}0\,\% & 17{,}1\,\% & 20{,}0\,\%\\
+I : E, générés $=s/\LGD$ & 2{,}2\,\% & 3{,}9\,\% & 5{,}5\,\% & 7{,}1\,\% & 5{,}7\,\% & 12{,}2\,\% & 15{,}1\,\% & 17{,}4\,\%\\
+J : E sans Ég. 2020--21 & 2{,}1\,\% & 4{,}0\,\% & 5{,}9\,\% & 7{,}4\,\% & 6{,}3\,\% & 13{,}4\,\% & 18{,}1\,\% & 21{,}3\,\%\\
+K : E, CDS seuls & 2{,}1\,\% & 4{,}0\,\% & 6{,}1\,\% & 7{,}7\,\% & 6{,}6\,\% & 14{,}3\,\% & 19{,}8\,\% & 23{,}6\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{resultat}[Lecture]
+\begin{itemize}
+  \item \textbf{Retirer l'Ouganda} (D $\to$ E) est le changement qui compte : $b_2$ passe de \ensuremath{-}0{,}123 à 0{,}081, l'erreur hors pays de 0{,}608 à 0{,}385 (réduction de 12\,\% $\to$ 44\,\% par rapport à la référence), et $b_1$ reste net sans l'Afrique du Sud (\ensuremath{-}0{,}198 contre \ensuremath{-}0{,}074).
+  \item \textbf{$K=2$ reste le bon choix :} 0{,}385 contre 0{,}576 avec $K=3$ (F). Le troisième axe, sous le seuil de Marchenko--Pastur, dégrade la prédiction hors pays.
+  \item \textbf{La convention} change peu le modèle final : erreur hors pays 0{,}385 en B, 0{,}360 en A (H), 0{,}356 avec $s^{\mathrm{gen}}/\LGD$ (I). Elle déplace surtout le niveau des pays fragiles (Mali : 18{,}6\,\% en B, 17{,}1\,\% en A, 15{,}1\,\% avec $s/\LGD$).
+  \item \textbf{Le VIX} aide un peu hors pays (0{,}385 avec, 0{,}460 sans), bien que non significatif.
+  \item Retirer les années interpolées de l'Égypte (J) change peu. Les CDS seuls (K, 2 pays) donnent le même signe pour $b_1$ et $b_2$ : comparaison utile, pas un modèle.
+  \item \textbf{Pays fragiles :} Mali 32{,}7\,\% avec l'Ouganda, 18{,}6\,\% sans ; RD Congo 42{,}8\,\% $\to$ 22{,}0\,\%. Ce sont des extrapolations (PC1 hors étendue) : la borne haute $\lambda^{\mathrm{haut}}$ de la section~8 est la valeur prudente à utiliser pour eux.
+\end{itemize}
+\end{resultat}
+
+%==================================================================
+\section{Décisions prises et données à compléter}
+
+\begin{enumerate}
+  \item \textbf{Ouganda : retiré} (décision du 1\textsuperscript{er} novembre 2026). Le modèle repose désormais sur 3 pays ; ajouter un pays avec CDS ou spread d'Eurobond observé est la meilleure façon de le renforcer.
+  \item \textbf{Rendre les valeurs générées reproductibles} (13 lignes du Kenya sur 39) : ajouter au dossier \f{T5YIE} (FRED) et les rendements locaux à 5 ans de l'Afrique du Sud, puis recalculer $\alpha$, $\beta$ et \f{local\_yield\_conversion.xlsx}.
+  \item \textbf{Mettre à jour la chaîne R} si elle reste la référence du projet : \f{pca\_training\_data.R} (\f{ncp = 2}, formule sans PC3), \f{Donnees\_completes1.xlsx} (Égypte), \f{lambda\_panel.xlsx} (convention B, Ouganda), puis \f{training\_data\_PC.csv} et \f{pc\_scores\_all.csv}. Le tableau final remplaçant \f{model\_summary.xlsx} est \f{regression\_check/results/model\_summary\_final.xlsx}.
+  \item \textbf{Conversion des $\lambda$ générés : convention B} ; comme $s^{\mathrm{gen}}$ est calibré sur des CDS, $s^{\mathrm{gen}}/\LGD$ (variante I) serait la conversion cohérente. Pour basculer, il suffit de changer \f{CONVENTION} dans \f{lib.py} (A, B ou CDS).
+  \item \textbf{Séries encore imputées} (14, pays sans $\lambda$) : les remplacer si ces pays sont dans l'univers de la banque.
+  \item \textbf{Gouvernance} : choisir explicitement rang centile ou estimation WGI.
+  \item \textbf{Égypte 2022} : cotation CDS peut-être figée (minimum de l'année égal à la dernière cotation) ; recouper avec une seconde source.
+  \item \textbf{Feuille \emph{Notes}} de \f{CDS\_year\_end\_spreads.xlsx} à mettre à jour (point milieu géométrique, VIX moyen annuel).
+\end{enumerate}
+
+%==================================================================
+\section{Contrôles de reproduction}
+
+Chaque comparaison avec un fichier existant est inscrite dans \f{results/all\_checks.csv}. Les contrôles portant sur la régression, l'ACP et les prédictions concernent l'exécution R d'origine (données non corrigées, $K=3$) : ils montrent que les scripts Python calculent exactement ce que faisait R, avant les changements de ce document (Égypte, $K=2$, convention B, Ouganda exclu).
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}LP{4.8cm}cc@{}}
+\toprule
+Contrôle & Comparé à & Valeurs & Résultat\\
+\midrule
+Niveau annuel CDS $\sqrt{s^{\min}s^{\max}}$ & \f{lambda\_panel.xlsx} & 27 & concorde\\
+$\lambda=s/\LGD$ (CDS) & \f{lambda\_panel.xlsx} & 27 & concorde\\
+$\lambda$ par la formule exacte du $s^{\mathrm{gen}}$ du panel & \f{lambda\_panel.xlsx} & 26 & concorde\\
+$s^{\mathrm{gen}}=0{,}826+0{,}441\,z$, $z$ du classeur & \f{lambda\_panel.xlsx} & 26 & \textbf{écart (1{,}19 pt)}\\
+Inflation locale anticipée = moyenne FMI $t+1..t+5$ & \f{local\_yield\_conversion.xlsx} & 61 & concorde\\
+Proxy d'inflation US = FMI «\,Advanced economies\,» & \f{local\_yield\_conversion.xlsx} & 61 & concorde\\
+Taux US 5 ans : moyenne annuelle \f{DGS5} (tol. 0,1 pt) & \f{local\_yield\_conversion.xlsx} & 51 & concorde\\
+$z=y-r-(\bar\pi^{\mathrm{loc}}-\bar\pi^{\mathrm{US}})$ dans le classeur & \f{local\_yield\_conversion.xlsx} & 61 & concorde\\
+Filtre de similarité : inflation moyenne & ancien document & 6 & concorde\\
+Filtre de similarité : écart-type de l'inflation & ancien document & 6 & concorde\\
+Convention A : tableau de la note (100, 300, 600 pb) & \f{lambda\_eurobond\_accurate.pdf} & 3 & concorde\\
+Convention B : tableau de la note (100, 300, 600 pb) & \f{lambda\_eurobond\_accurate.pdf} & 3 & concorde\\
+$\LGD_{\mathrm{eff}}=0{,}557$ ($r=4\,\%$) & \f{lambda\_eurobond\_accurate.pdf} & 1 & concorde\\
+Convention B : $P_B(\hat\lambda)=e^{-yT}$ (26 lignes) & définition (éq. 4.1) & 26 & concorde\\
+Scores PC1--PC3 (données d'origine) & \f{pc\_scores\_all.csv} (R) & 400 & concorde\\
+Valeurs propres (données d'origine) & \f{model\_summary.xlsx} & 9 & concorde\\
+Corrélations variables-axes (données d'origine) & \f{model\_summary.xlsx} & 9 & concorde\\
+Lignes d'entraînement & \f{training\_data\_PC.csv} (R) & 52 & concorde\\
+Coefficients ($K=3$, données d'origine) & \f{model\_summary.xlsx} & 5 & concorde\\
+Erreurs MCO & \f{model\_summary.xlsx} & 5 & concorde\\
+Valeurs $p$ & \f{model\_summary.xlsx} & 5 & concorde\\
+IC 95\,\% & \f{model\_summary.xlsx} & 10 & concorde\\
+Erreurs groupées CR1 & \f{model\_summary.xlsx} & 5 & concorde\\
+$\hat\sigma$, $R^2$, $R^2$ ajusté & \f{model\_summary.xlsx} & 3 & concorde\\
+VIF & \f{model\_summary.xlsx} & 4 & concorde\\
+Validation hors pays : RMSE par pays & \f{model\_summary.xlsx} & 4 & concorde\\
+Validation hors pays : $\lambda$ moyen prédit & \f{model\_summary.xlsx} & 4 & concorde\\
+Validation hors pays : RMSE global et référence & \f{model\_summary.xlsx} & 2 & concorde\\
+Valeurs ajustées (52 lignes) & \f{model\_summary.xlsx} & 52 & concorde\\
+Prédictions hors pays (52 lignes) & \f{model\_summary.xlsx} & 52 & concorde\\
+Prédictions 2025 : $\hat\lambda$ & \f{model\_summary.xlsx} & 25 & concorde\\
+Prédictions 2025 : PD & \f{model\_summary.xlsx} & 25 & concorde\\
+Prédictions 2025 : $h_0$ & \f{model\_summary.xlsx} & 25 & concorde\\
+Prédictions 2025 : $\lambda^{\mathrm{haut}}$ & \f{model\_summary.xlsx} & 25 & concorde\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

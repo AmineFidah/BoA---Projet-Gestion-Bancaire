@@ -1,0 +1,14 @@
+check,source,n_values,max_abs_diff,tolerance,result
+"training rows (PC1-3, VIX, log lambda), same order",data/reference_R/training_data_PC.csv (R),52,7.445177085951826e-08,1e-06,MATCH
+estimates,data/reference_R/model_summary.xlsx 'Model summary',5,2.1649348980190553e-15,0.0001,MATCH
+OLS standard errors,data/reference_R/model_summary.xlsx 'Model summary',5,3.7470027081099033e-16,0.0001,MATCH
+p values (OLS),data/reference_R/model_summary.xlsx 'Model summary',5,9.381384558082573e-15,0.0001,MATCH
+95% CI bounds,data/reference_R/model_summary.xlsx 'Model summary',10,2.3314683517128287e-15,0.0001,MATCH
+clustered standard errors (CR1),data/reference_R/model_summary.xlsx 'Model summary',5,2.067790383364354e-15,0.0001,MATCH
+"sigma, R2, adj R2",data/reference_R/model_summary.xlsx 'Model summary',3,4.3776996470956675e-05,0.0001,MATCH
+VIF,data/reference_R/model_summary.xlsx 'Model summary',4,0.0036942996989206556,0.01,MATCH
+LOCO RMSE by country,data/reference_R/model_summary.xlsx 'Model summary',4,6.994405055138486e-15,0.0001,MATCH
+LOCO mean predicted lambda,data/reference_R/model_summary.xlsx 'Model summary',4,4.163336342344337e-16,0.0001,MATCH
+"LOCO pooled RMSE, benchmark RMSE",data/reference_R/model_summary.xlsx 'Model summary',2,2.220446049250313e-15,0.0001,MATCH
+fitted log lambda (52 rows),model_summary.xlsx 'Training fit',52,1.199040866595169e-14,0.0001,MATCH
+LOCO predicted lambda (52 rows),model_summary.xlsx 'Training fit',52,9.992007221626409e-16,0.0001,MATCH

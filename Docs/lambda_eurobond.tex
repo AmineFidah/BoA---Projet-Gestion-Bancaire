@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\LGD}{LGD}
+\DeclareMathOperator{\PD}{PD}
+
+\tcbset{
+  resbox/.style={colback=blue!4,colframe=blue!50!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+  warnbox/.style={colback=orange!8,colframe=orange!70!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+}
+\newtcolorbox{resultat}[1][]{resbox,title={#1}}
+\newtcolorbox{attention}[1][]{warnbox,title={#1}}
+
+\title{\textbf{Default intensity $\lambda$ from a sovereign Eurobond}\\[2pt]
+\large Pricing formula, two recovery conventions, inversion, and impact on the BoA pipeline}
+\author{Study notes, complement to brick~2 of ``$\lambda$ sans CDS''}
+\date{1 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent When a country has a hard-currency sovereign bond but no liquid CDS, its default intensity $\lambda$ can be read from the bond's credit spread instead. This note derives the bond price from first principles under two conventions for when the recovery is paid (at maturity, or at the default time), shows how to invert each for $\lambda$, compares the numbers, and lists what changes in the code. The main result: the recovery-at-maturity convention gives a closed-form inversion but understates $\lambda$ for risky countries; the recovery-at-default convention needs a one-dimensional root-finding but is the market-consistent choice.
+\end{abstract}
+
+%==================================================================
+\section{Setting and assumptions}
+
+\begin{enumerate}
+  \item The risk-free rate $r$ is constant (the Treasury or Bund yield of the same maturity). Expectations are taken under the pricing measure $\Q$.
+  \item The default time $\tau$ is the first jump of a Poisson process with constant intensity $\lambda$, so $\tau$ is independent of interest rates (trivially, since $r$ is constant).
+  \item The bond is a zero-coupon with face value $1$ and maturity $T$.
+  \item The recovery is $R=1-\LGD$, as a fraction of face value, if $\tau\le T$.
+\end{enumerate}
+Two conventions for the timing of the recovery are treated: payment at $T$ (Section~3) and payment at $\tau$ (Section~4).
+
+%==================================================================
+\section{Survival probability}
+
+By definition of the intensity, $\Q(\tau\in[t,t+dt]\mid\tau>t)=\lambda\,dt$. Let $S(t)=\Q(\tau>t)$. Then
+\[
+S(t+dt)=S(t)\,(1-\lambda\,dt)\ \Longrightarrow\ S'(t)=-\lambda S(t),\quad S(0)=1,
+\]
+hence
+\[
+\boxed{S(t)=e^{-\lambda t}},\qquad \Q(\tau\le T)=1-e^{-\lambda T}.
+\]
+So $\tau\sim\mathrm{Exp}(\lambda)$ with density $\lambda e^{-\lambda s}$, and the one-year default probability is $\PD=1-e^{-\lambda}$.
+
+%==================================================================
+\section{Convention A: recovery paid at maturity $T$}
+
+\subsection{Price}
+The payoff at $T$ is
+\[
+X=\mathbf 1_{\{\tau>T\}}\cdot1+\mathbf 1_{\{\tau\le T\}}\cdot R=R+(1-R)\,\mathbf 1_{\{\tau>T\}},
+\]
+using $\mathbf 1_{\{\tau\le T\}}=1-\mathbf 1_{\{\tau>T\}}$. The holder always gets $R$, plus the extra $1-R$ only if the issuer survives. Risk-neutral valuation gives
+\[
+P=\E^{\Q}\!\left[e^{-rT}X\right]=e^{-rT}\Big[R+(1-R)\,\Q(\tau>T)\Big],
+\]
+\begin{resultat}[Price, recovery at $T$]
+\[
+P_A(\lambda)=e^{-rT}\Big[R+(1-R)\,e^{-\lambda T}\Big].
+\]
+\end{resultat}
+\textbf{Checks.} $\lambda=0$ gives $e^{-rT}$ (risk-free zero); $\lambda\to\infty$ gives $Re^{-rT}$; $R=1$ gives $e^{-rT}$ (no loss, no spread).
+
+\subsection{Inversion}
+With market yield $y$, $P=e^{-yT}$, and credit spread $z=y-r$:
+\[
+e^{-zT}=R+(1-R)e^{-\lambda T}\ \Longrightarrow\
+\boxed{\lambda=-\frac1T\ln\!\left[\frac{e^{-zT}-R}{1-R}\right]}
+\]
+For small $z$, $\ln[1-zT/(1-R)]\approx -zT/\LGD$, so
+\[
+\lambda\approx\frac{z}{\LGD},
+\]
+the credit triangle of the CDS brick. A solution exists only if $e^{-zT}>R$, i.e.\ $z<-\ln R/T$ ($\approx18.3\%$ for $T=5$, $R=0.4$). Beyond this the price is below recovery value: the country is in or near default and $\lambda$ is meaningless.
+
+%==================================================================
+\section{Convention B: recovery paid at the default time $\tau$}
+
+\subsection{Price}
+Now the payoff has two pieces: $1$ at $T$ on survival, and $R$ at $\tau$ on default. The recovery leg must be discounted to the random date $\tau$, not to $T$:
+\[
+P=\E^{\Q}\!\left[e^{-rT}\mathbf 1_{\{\tau>T\}}+R\,e^{-r\tau}\,\mathbf 1_{\{\tau\le T\}}\right].
+\]
+The first term is $e^{-rT}e^{-\lambda T}$. For the second, use the density of $\tau$:
+\[
+\E\!\left[R\,e^{-r\tau}\mathbf 1_{\{\tau\le T\}}\right]
+=R\int_0^T e^{-rs}\,\lambda e^{-\lambda s}\,ds
+=\frac{R\lambda}{r+\lambda}\Big(1-e^{-(r+\lambda)T}\Big).
+\]
+\begin{resultat}[Price, recovery at $\tau$]
+\[
+P_B(\lambda)=e^{-(r+\lambda)T}+\frac{R\lambda}{r+\lambda}\Big(1-e^{-(r+\lambda)T}\Big).
+\]
+\end{resultat}
+
+\subsection{Inversion}
+There is no closed form: $\lambda$ appears both in the exponential and in the fraction. One solves $P_B(\lambda)=e^{-yT}$ numerically.
+\begin{itemize}
+  \item \textbf{Limits.} $P_B(0)=e^{-rT}$ and $P_B(\lambda)\to R$ as $\lambda\to\infty$ (the recovery is then paid almost immediately and is barely discounted).
+  \item \textbf{Monotonicity.} If $R<e^{-rT}$ (true for realistic values), every default scenario is worth less in present value than survival, whatever the value of $\tau$: $Re^{-r\tau}<e^{-rT}$ for all $\tau\in[0,T]$. Then $P_B$ is strictly decreasing in $\lambda$, and the root is unique.
+  \item \textbf{Existence.} A solution exists if and only if $R<P_{\text{market}}<e^{-rT}$. The upper bound is $y>r$; the lower bound replaces the condition $e^{-zT}>R$ of Convention~A and has the same meaning (distressed country, drop it).
+\end{itemize}
+
+\subsection{Small-spread limit}
+Differentiate at $\lambda=0$ (with $r$ fixed):
+\[
+P_B'(0)=-Te^{-rT}+\frac{R\,(1-e^{-rT})}{r}.
+\]
+Since $\ln P=-yT$, $\;dy/d\lambda=-P_B'(0)/(T e^{-rT})$, so
+\[
+z\approx\lambda\,\LGD_{\mathrm{eff}},\qquad
+\boxed{\LGD_{\mathrm{eff}}=1-R\,\frac{e^{rT}-1}{rT}}
+\]
+As $r\to0$, $\LGD_{\mathrm{eff}}\to1-R=\LGD$, and the credit triangle is recovered. For $r>0$ the effective loss factor is smaller than $\LGD$, because the recovery is received earlier than $T$. With $r=4\%$, $T=5$, $R=0.4$: $\LGD_{\mathrm{eff}}=0.557$ instead of $0.6$.
+
+\begin{attention}[Correction to a previous statement]
+It was said earlier that the small-$\lambda$ limit of Convention~B is again $\lambda\approx z/\LGD$. That holds only for $r\to0$. For $r>0$ the correct factor is $\LGD_{\mathrm{eff}}$ above, as the table in Section~5 confirms.
+\end{attention}
+
+%==================================================================
+\section{Numerical comparison}
+
+Parameters: $T=5$, $R=0.4$ ($\LGD=60\%$), $r=4\%$, $y=r+z$.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$z$ (bp) & $\lambda$, A (at $T$) & $\lambda$, B (at $\tau$) & $z/\LGD$ & $z/\LGD_{\mathrm{eff}}$\\
+\midrule
+100 & $1.70\,\%$  & $1.83\,\%$  & $1.67\,\%$  & $1.79\,\%$\\
+300 & $5.28\,\%$  & $5.78\,\%$  & $5.00\,\%$  & $5.38\,\%$\\
+600 & $11.31\,\%$ & $12.66\,\%$ & $10.00\,\%$ & $10.77\,\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Paying the recovery earlier makes it worth more in present value, so the same spread implies a higher $\lambda$. The gap between A and B is about $10\%$ in relative terms at 300~bp and grows with the spread. The factor $z/\LGD_{\mathrm{eff}}$ tracks B closely for small spreads.
+
+%==================================================================
+\section{Impact on the pipeline}
+
+\subsection{What stays the same}
+\begin{itemize}
+  \item \textbf{$R$ is not a new input.} Both the CDS brick ($\lambda=s/\LGD$) and the bond brick already use $\LGD=60\%$, constant across countries and years.
+  \item \textbf{The regression is essentially untouched.} It works on $\log\lambda$, and the Convention~B correction is a shift of about $0.1$ in log, mostly absorbed by the intercept. The PCA, the VIX coefficient, the leave-one-country-out test and $\lambda^{\mathrm{haut}}$ are unchanged.
+  \item \textbf{The country ranking is unchanged} in the small-spread approximation: a constant $R$ shifts $\log\lambda$ by the same amount for every country. It changes the level of PDs and expected losses, not their order.
+\end{itemize}
+
+\subsection{What changes}
+\begin{enumerate}
+  \item \textbf{Inputs.} The yield $y$ and the risk-free rate $r$ are needed separately (the closed form of Convention~A only needed $z=y-r$). If $z$ is already computed against the Treasury or Bund, $r$ is already in the data.
+  \item \textbf{Solver.} Replace the closed form by a bracketing root-finder on the monotone function $P_B(\lambda)-P_{\text{market}}$.
+  \item \textbf{Distress flag.} The no-solution condition becomes $P_{\text{market}}\le R$.
+\end{enumerate}
+
+\begin{center}
+\begin{minipage}{0.92\textwidth}
+\small
+\begin{verbatim}
+import numpy as np
+from scipy.optimize import brentq
+
+def lam_from_bond(y, r, T=5.0, R=0.4):
+    P = np.exp(-y * T)
+    f = lambda l: (np.exp(-(r + l) * T)
+                   + R * l * (1 - np.exp(-(r + l) * T)) / (r + l) - P)
+    if P <= R:          # price below recovery: country distressed, no lambda
+        return np.nan
+    return brentq(f, 1e-9, 5.0)
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+\subsection{Sensitivity to $R$}
+$R$ matters through the level, since $\lambda\approx z/(1-R)$ to first order. Moving $\LGD$ from $60\%$ to $50\%$ raises $\lambda$ by $20\%$; moving it to $70\%$ lowers it by about $14\%$. This was already true before the change. A robustness run at $\LGD\in\{50\%,60\%,70\%\}$ is recommended for the pitch.
+
+\subsection{Consistency with the CDS side}
+The CDS formula $\lambda=s/\LGD$ is itself the small-$\lambda$ approximation of a recovery-at-default model. If the bond side uses the exact Convention~B, the gap $\kappa$ estimated between $\lambda_{\mathrm{CDS}}$ and $\lambda_{\mathrm{bond}}$ will partly reflect this approximation and not only the liquidity basis. Either say so explicitly, or invert the CDS exactly as well, which is the same one-line root-finding change.
+
+%==================================================================
+\section{Assumptions and points of rigor deferred}
+\begin{itemize}
+  \item $\lambda$ is constant over the life of the bond; real term structures of default intensity are not flat.
+  \item $\lambda$ is risk-neutral: it embeds a risk premium and overstates the real-world default frequency.
+  \item $R$ is a constant $40\%$ for all countries; sovereign recoveries vary widely in practice.
+  \item Coupon bonds are replaced by a zero-coupon of the same maturity; for a coupon bond, bootstrap or use the zero-coupon-equivalent yield.
+  \item The bond spread includes a liquidity premium (the basis with the CDS).
+  \item Convention~B assumes recovery is paid at the default date; in practice, bondholders receive recovery after a restructuring, often years later. Convention~A is crude, and the truth is in between.
+\end{itemize}
+
+\section{Control questions}
+\begin{enumerate}
+  \item Why does discounting the recovery to $\tau$ rather than $T$ raise the implied $\lambda$ for a given spread?
+  \item Show that $P_B(\lambda)\to R$ as $\lambda\to\infty$. Why is it not $Re^{-rT}$ as in Convention~A?
+  \item Under which condition on $R$, $r$, $T$ is $P_B$ monotone in $\lambda$?
+  \item Derive $\LGD_{\mathrm{eff}}$ and check that it tends to $1-R$ when $r\to0$.
+  \item For $z=300$~bp, $T=3$, $r=4\%$, compute $\lambda$ under both conventions.
+\end{enumerate}
+
+\end{document}

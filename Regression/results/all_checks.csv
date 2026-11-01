@@ -1,0 +1,35 @@
+check,source,n_values,max_abs_diff,tolerance,result
+"CDS annual level sqrt(min*max), pp",lambda_panel.xlsx Panel 'Spread (pp)',27,3.7303493627405266e-14,1e-06,MATCH
+CDS lambda = s/LGD,lambda_panel.xlsx Panel 'lambda',27,5.689893001203927e-16,1e-09,MATCH
+lambda = exact bond formula of the panel's s_gen,lambda_panel.xlsx Panel 'lambda',26,4.579669976578771e-16,1e-09,MATCH
+s_gen = 0.826 + 0.441 z (z from local_yield_conversion.xlsx),lambda_panel.xlsx Panel 'Spread (pp)',26,1.1912568547824955,0.01,DIFFERS
+expected local inflation = mean IMF inflation t+1..t+5,local_yield_conversion.xlsx Panel,61,3.552713678800501e-15,1e-09,MATCH
+US inflation proxy = mean IMF 'Advanced economies' t+1..t+5,local_yield_conversion.xlsx Panel,61,8.881784197001252e-16,1e-09,MATCH
+US 5y Treasury: full-year DGS5 mean vs mean on local quote dates (full years),local_yield_conversion.xlsx Panel,51,0.0894668354430401,0.1,MATCH
+z additive = y - r - (pi_loc - pi_US) inside the workbook,local_yield_conversion.xlsx Panel,61,4.973799150320701e-14,1e-06,MATCH
+similarity screen: mean inflation 2010-2025 (doc rounds to 0.1),regression_lambda_CDS.pdf section 5 step 4,6,0.0500000000000007,0.051,MATCH
+similarity screen: sd of inflation 2010-2025 (doc rounds to 0.1),regression_lambda_CDS.pdf section 5 step 4,6,0.0414042320129934,0.051,MATCH
+"pdf table, convention A: lambda for z = 100/300/600 bp (%)",lambda_eurobond_accurate.pdf section 5,3,0.0,1e-09,MATCH
+"pdf table, convention B: lambda for z = 100/300/600 bp (%)",lambda_eurobond_accurate.pdf section 5,3,0.0,1e-09,MATCH
+"pdf: LGD_eff(r = 4%, T = 5, R = 0.4)",lambda_eurobond_accurate.pdf section 4.3,1,0.0,1e-09,MATCH
+convention B: P_B(lambda_B) = exp(-yT) on the 26 generated rows,definition (pdf eq. 4.1),26,7.327471962526033e-15,1e-12,MATCH
+"PC1-PC3 scores, 400 country-years",data/reference_R/pc_scores_all.csv (R),400,1.628195438474478e-07,1e-06,MATCH
+eigenvalues,data/reference_R/model_summary.xlsx 'PCA axes',9,4.218847493575595e-15,0.001,MATCH
+variable-axis correlations,data/reference_R/model_summary.xlsx 'PCA axes',9,9.992007221626409e-16,0.001,MATCH
+"training rows (PC1-3, VIX, log lambda), same order",data/reference_R/training_data_PC.csv (R),52,7.445177085951826e-08,1e-06,MATCH
+estimates,data/reference_R/model_summary.xlsx 'Model summary',5,2.1649348980190556e-15,0.0001,MATCH
+OLS standard errors,data/reference_R/model_summary.xlsx 'Model summary',5,3.747002708109903e-16,0.0001,MATCH
+p values (OLS),data/reference_R/model_summary.xlsx 'Model summary',5,9.381384558082571e-15,0.0001,MATCH
+95% CI bounds,data/reference_R/model_summary.xlsx 'Model summary',10,2.3314683517128287e-15,0.0001,MATCH
+clustered standard errors (CR1),data/reference_R/model_summary.xlsx 'Model summary',5,2.067790383364354e-15,0.0001,MATCH
+"sigma, R2, adj R2",data/reference_R/model_summary.xlsx 'Model summary',3,4.377699647095668e-05,0.0001,MATCH
+VIF,data/reference_R/model_summary.xlsx 'Model summary',4,0.0036942996989206,0.01,MATCH
+LOCO RMSE by country,data/reference_R/model_summary.xlsx 'Model summary',4,6.994405055138486e-15,0.0001,MATCH
+LOCO mean predicted lambda,data/reference_R/model_summary.xlsx 'Model summary',4,4.163336342344337e-16,0.0001,MATCH
+"LOCO pooled RMSE, benchmark RMSE",data/reference_R/model_summary.xlsx 'Model summary',2,2.220446049250313e-15,0.0001,MATCH
+fitted log lambda (52 rows),model_summary.xlsx 'Training fit',52,1.199040866595169e-14,0.0001,MATCH
+LOCO predicted lambda (52 rows),model_summary.xlsx 'Training fit',52,9.992007221626409e-16,0.0001,MATCH
+"predicted lambda, 25 countries",data/reference_R/model_summary.xlsx 'Predictions 2025',25,7.771561172376097e-16,0.0001,MATCH
+1-year PD,data/reference_R/model_summary.xlsx 'Predictions 2025',25,7.2164496600635185e-16,0.0001,MATCH
+leverage h0,data/reference_R/model_summary.xlsx 'Predictions 2025',25,8.881784197001252e-16,0.0001,MATCH
+lambda high (q = 1.645),data/reference_R/model_summary.xlsx 'Predictions 2025',25,8.217199341187253e-06,0.0001,MATCH
