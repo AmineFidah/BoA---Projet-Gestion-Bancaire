@@ -9,6 +9,7 @@
 # Outputs:
 #   Copule/copule_resultats.xlsx            inputs, capital, scenarios, grid, validation
 #   Copule/copule_pertes.png                L(m) with VaR/ES, and EC_i by country
+#   Copule/copule_tables.tex                tables used by Docs/copule_etape5.tex
 #
 # Run from the repo root:  python Copule/copule_etape5.py
 
@@ -173,7 +174,53 @@ def scenarios(inp, cap):
     return long, total
 
 
-# 8. Outputs ----------------------------------------------------------------------
+# 8. Monte Carlo check of the grid results --------------------------------------
+def mc_factor(inp, n_years=1_000_000, seed=1):
+    """Version 1: draw M only, keep the Vasicek formula. Same model, random instead of grid."""
+    rng = np.random.default_rng(seed)
+    M = rng.standard_normal(n_years)
+    L = np.zeros(n_years)
+    for ead, pd_ in zip(inp["EAD (MAD m)"], inp["PD"]):
+        L += loss(ead, pd_, M, RHO)
+    return summarize_mc(L, f"MC 1: M only, {n_years:,} years")
+
+
+def mc_borrowers(inp, n_borrowers, n_years=50_000, seed=2, chunk=250):
+    """Version 2: draw M and every borrower's own shock, count defaults. No Vasicek formula."""
+    # same M draws whatever the number of borrowers, so the runs differ only by granularity
+    rng_m, rng_eps = np.random.default_rng(seed), np.random.default_rng(seed + 1)
+    thresholds = norm.ppf(inp["PD"].values)                  # Phi^-1(PD_i)
+    ead = inp["EAD (MAD m)"].values
+    L = np.empty(n_years)
+    for start in range(0, n_years, chunk):
+        n = min(chunk, n_years - start)
+        M = rng_m.standard_normal(n)
+        eps = rng_eps.standard_normal((n, len(ead), n_borrowers))
+        X = -np.sqrt(RHO) * M[:, None, None] + np.sqrt(1.0 - RHO) * eps
+        dr = (X < thresholds[None, :, None]).mean(axis=2)   # share of borrowers in default
+        L[start:start + n] = (ead * LGD * dr).sum(axis=1)
+    return summarize_mc(L, f"MC 2: {n_borrowers:,} borrowers per country, {n_years:,} years")
+
+
+def summarize_mc(L, label):
+    n = len(L)
+    var = np.quantile(L, ALPHA)
+    tail = np.sort(L)[-int(round(n * (1 - ALPHA))):]
+    return {"Method": label, "EL": L.mean(), "EL std. error": L.std(ddof=1) / np.sqrt(n),
+            "VaR 99%": var, "ES 99%": tail.mean(), "ES std. error": tail.std(ddof=1) / np.sqrt(len(tail))}
+
+
+def monte_carlo(inp, totals):
+    rows = [{"Method": "Grid (exact)", "EL": totals["EL total"], "VaR 99%": totals["VaR 99%"],
+             "ES 99%": totals["ES 99%"]},
+            mc_factor(inp), mc_borrowers(inp, 100), mc_borrowers(inp, 1000)]
+    mc = pd.DataFrame(rows).set_index("Method")
+    for col in ["EL", "VaR 99%", "ES 99%"]:
+        mc[f"{col} gap vs grid"] = mc[col] / totals[col if col != "EL" else "EL total"] - 1
+    return mc
+
+
+# 9. Outputs ----------------------------------------------------------------------
 def notes():
     return pd.DataFrame({"Notes": [
         "Step 5.1 of pipeline_BoA_3.pdf: one-factor Gaussian copula (Vasicek) for defaults. The FX channel (5.2) is not included.",
@@ -184,7 +231,64 @@ def notes():
         "EC_i is computed once, rho = 0.12, then kept fixed in every scenario.",
         "Integrals: trapezoid rule on m in [-8, 8], step 0.001; tail integral on [Phi^-1(0.99), 8].",
         "Central scenario: L_i = EL_i, as in pipeline section 7.2.",
+        "Monte Carlo sheet: MC 1 draws M only (same formula); MC 2 draws every borrower's shock and counts defaults "
+        "(no Vasicek formula). Both should match the grid; MC 2 converges as the number of borrowers grows.",
     ]})
+
+
+def fr(x, dec=0):
+    """French number format for LaTeX: thin space thousands, decimal comma."""
+    s = f"{x:,.{dec}f}".replace(",", "\\,").replace(".", "{,}")
+    return s
+
+
+def latex_tables(inp, cap, totals, total, mc):
+    """Tables \\input by Docs/copule_etape5.tex, so the PDF always shows the script's numbers."""
+    names = {"Côte d'Ivoire": "Côte d'Ivoire", "Senegal": "Sénégal", "Benin": "Bénin",
+             "Burkina Faso": "Burkina Faso", "Mali": "Mali", "Cameroon": "Cameroun", "Gabon": "Gabon",
+             "Congo, Rep.": "Congo", "Djibouti": "Djibouti", "Kenya": "Kenya", "Ethiopia": "Éthiopie",
+             "Rwanda": "Rwanda", "Uganda": "Ouganda", "Tanzania": "Tanzanie", "Madagascar": "Madagascar",
+             "Congo, Dem. Rep.": "RDC", "Ghana": "Ghana", "Nigeria": "Nigeria", "Zambia": "Zambie",
+             "Angola": "Angola", "South Africa": "Afrique du Sud", "Tunisia": "Tunisie"}
+    lines = []
+    # per-country table, sorted by EC / EAD
+    t = cap.join(inp[["PD", "PD high", "lambda source"]]).sort_values("EC / EAD")
+    lines.append("\\newcommand{\\TableauPays}{")
+    for c, r in t.iterrows():
+        star = "$^{*}$" if r["lambda source"] == "observed 2025" else ""
+        lines.append(f"{names[c]}{star} & {fr(100 * r['PD'], 1)} & {fr(100 * r['PD high'], 1)} & "
+                     f"{fr(r['EL'])} & {fr(r['L_i(VaR point)'])} & {fr(r['C_i (ES contrib.)'])} & "
+                     f"{fr(r['EC_i = C_i - EL_i'])} & {fr(100 * r['EC / EAD'], 1)} \\\\")
+    lines.append("\\midrule")
+    lines.append(f"\\textbf{{Total}} & & & {fr(cap['EL'].sum())} & {fr(cap['L_i(VaR point)'].sum())} & "
+                 f"{fr(cap['C_i (ES contrib.)'].sum())} & {fr(cap['EC_i = C_i - EL_i'].sum())} & "
+                 f"{fr(100 * cap['EC_i = C_i - EL_i'].sum() / inp['EAD (MAD m)'].sum(), 1)} \\\\")
+    lines.append("}")
+    # scenario table
+    lines.append("\\newcommand{\\TableauScenarios}{")
+    for s, r in total.iterrows():
+        label = {"Crise severe": "Crise sévère", "Crise + rho 0.24": "Crise + $\\rho$ fort"}.get(s, s)
+        lines.append(f"{label} & "
+                     f"{fr(r['m_s'], 2)} & {fr(r['rho'], 2)} & {fr(r['L(m_s) total'])} & "
+                     f"{fr(r['L(m_s) total'] - cap['EL'].sum())} & "
+                     f"{fr(100 * (r['L(m_s) total'] - cap['EL'].sum()) / r['EC total'])}\\,\\% \\\\")
+    lines.append("}")
+    # Monte Carlo table
+    lines.append("\\newcommand{\\TableauMC}{")
+    labels = ["Grille (exact)", "MC 1 : M seul, $10^6$ années",
+              "MC 2 : 100 emprunteurs par pays, 50\\,000 années",
+              "MC 2 : 1\\,000 emprunteurs par pays, 50\\,000 années"]
+    for lab, (_, r) in zip(labels, mc.iterrows()):
+        gaps = ["" if pd.isna(r[f"{c} gap vs grid"]) or lab.startswith("Grille")
+                else f" ({'+' if r[f'{c} gap vs grid'] >= 0 else '$-$'}{fr(abs(100 * r[f'{c} gap vs grid']), 1)}\\,\\%)"
+                for c in ["EL", "VaR 99%", "ES 99%"]]
+        lines.append(f"{lab} & {fr(r['EL'])}{gaps[0]} & {fr(r['VaR 99%'])}{gaps[1]} & {fr(r['ES 99%'])}{gaps[2]} \\\\")
+    lines.append("}")
+    # single numbers used in the text
+    for key, cmd in [("EL total", "ELtot"), ("VaR 99%", "VaRtot"), ("ES 99%", "EStot"),
+                     ("EC total = ES - EL", "ECtot")]:
+        lines.append(f"\\newcommand{{\\{cmd}}}{{{fr(totals[key])}}}")
+    (OUT / "copule_tables.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def plot(grid, cap, totals):
@@ -217,6 +321,7 @@ def main():
     inp = build_inputs()
     cap, totals, grid, checks = capital(inp)
     long, total = scenarios(inp, cap)
+    mc = monte_carlo(inp, totals)
     wide = long.pivot(index="Country", columns="Scenario", values="L_i(m_s)")[[s[0] for s in SCENARIOS]]
     wide = wide.loc[inp.index]
 
@@ -230,13 +335,16 @@ def main():
         total.to_excel(xw, sheet_name="Scenario totals")
         grid.to_excel(xw, sheet_name="Grid L(m)")
         checks.to_excel(xw, sheet_name="Validation")
+        mc.to_excel(xw, sheet_name="Monte Carlo")
     plot(grid, cap, totals)
+    latex_tables(inp, cap, totals, total, mc)
 
     pd.set_option("display.width", 200)
     print(inp[["lambda source", "PD", "PD high"]].round(4))
     print(cap.round(2))
     print(pd.Series(totals).round(2))
     print(total.round(1))
+    print(mc.round(4).to_string())
     print("max |E[DR] - PD| =", f"{checks['DR gap'].abs().max():.2e}",
           "| sum C_i - ES =", f"{cap['C_i (ES contrib.)'].sum() - totals['ES 99%']:.2e}")
 
