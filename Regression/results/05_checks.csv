@@ -1,0 +1,5 @@
+check,source,n_values,max_abs_diff,tolerance,result
+"predicted lambda, 25 countries",data/reference_R/model_summary.xlsx 'Predictions 2025',25,7.771561172376096e-16,0.0001,MATCH
+1-year PD,data/reference_R/model_summary.xlsx 'Predictions 2025',25,7.216449660063518e-16,0.0001,MATCH
+leverage h0,data/reference_R/model_summary.xlsx 'Predictions 2025',25,8.881784197001252e-16,0.0001,MATCH
+lambda high (q = 1.645),data/reference_R/model_summary.xlsx 'Predictions 2025',25,8.217199341187253e-06,0.0001,MATCH

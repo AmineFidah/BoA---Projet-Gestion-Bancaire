@@ -1,0 +1,395 @@
+====================================================================== 
+STEP 1 - dependent variable lambda
+======================================================================
+
+(a) CDS countries: {'Egypt': 10, 'South Africa': 17}
+  [MATCH] CDS annual level sqrt(min*max), pp: max |diff| = 3.73e-14 (tol 1e-06) vs lambda_panel.xlsx Panel 'Spread (pp)'
+  [MATCH] CDS lambda = s/LGD: max |diff| = 5.69e-16 (tol 1e-09) vs lambda_panel.xlsx Panel 'lambda'
+  Egypt interpolated levels (bp): [453.46, 620.92]
+
+(b) Generated countries: {'Kenya': 13, 'Uganda': 13}
+  [MATCH] lambda = exact bond formula of the panel's s_gen: max |diff| = 4.58e-16 (tol 1e-09) vs lambda_panel.xlsx Panel 'lambda'
+  [DIFFERS] s_gen = 0.826 + 0.441 z (z from local_yield_conversion.xlsx): max |diff| = 1.19 (tol 0.01) vs lambda_panel.xlsx Panel 'Spread (pp)'
+
+  Shift z_used - z_workbook by year (same for both countries -> a different US inflation series):
+Country  Kenya  Uganda  gap Kenya-Uganda  piUS_proxy (IMF adv. econ.)  piUS implied by panel
+Year                                                                                        
+2013     0.722   0.720             0.002                         1.20                  1.921
+2014     0.505   0.497             0.009                         1.22                  1.721
+2015     0.069   0.064             0.005                         1.30                  1.367
+2016    -0.357  -0.349            -0.008                         1.78                  1.427
+2017    -1.163  -1.165             0.002                         2.90                  1.736
+2018    -1.457  -1.460             0.003                         3.42                  1.961
+2019    -2.056  -2.067             0.012                         3.66                  1.598
+2020    -2.689  -2.701             0.012                         4.02                  1.325
+2021    -1.488  -1.489             0.001                         4.02                  2.531
+2022    -0.333  -0.335             0.002                         3.10                  2.766
+2023    -0.353  -0.354             0.000                         2.60                  2.247
+2024    -0.216  -0.213            -0.004                         2.46                  2.246
+2025     0.052   0.048             0.004                         2.36                  2.410
+  -> results/01_generated_z_shift.csv
+
+  Generated rows: exact-formula lambda / (s/LGD) = 1.048 to 1.158 (mean 1.098)
+
+(c) Retry with data/imf-dm-export-*.xls and data/DGS5.csv
+  [MATCH] expected local inflation = mean IMF inflation t+1..t+5: max |diff| = 3.55e-15 (tol 1e-09) vs local_yield_conversion.xlsx Panel
+  [MATCH] US inflation proxy = mean IMF 'Advanced economies' t+1..t+5: max |diff| = 8.88e-16 (tol 1e-09) vs local_yield_conversion.xlsx Panel
+  [MATCH] US 5y Treasury: full-year DGS5 mean vs mean on local quote dates (full years): max |diff| = 0.0895 (tol 0.1) vs local_yield_conversion.xlsx Panel
+  [MATCH] z additive = y - r - (pi_loc - pi_US) inside the workbook: max |diff| = 4.97e-14 (tol 1e-06) vs local_yield_conversion.xlsx Panel
+  [MATCH] similarity screen: mean inflation 2010-2025 (doc rounds to 0.1): max |diff| = 0.05 (tol 0.051) vs regression_lambda_CDS.pdf section 5 step 4
+  [MATCH] similarity screen: sd of inflation 2010-2025 (doc rounds to 0.1): max |diff| = 0.0414 (tol 0.051) vs regression_lambda_CDS.pdf section 5 step 4
+  -> results/01_similarity_screen.csv
+  Still missing to rebuild s_gen: the US expected-inflation series actually used by lambda_panel.xlsx (implied values in 01_generated_z_shift.csv) and South African local 5y yields (for alpha, beta).
+
+(d) Convention B (recovery at default) - Docs/lambda_eurobond_accurate.pdf
+  [MATCH] pdf table, convention A: lambda for z = 100/300/600 bp (%): max |diff| = 0 (tol 1e-09) vs lambda_eurobond_accurate.pdf section 5
+  [MATCH] pdf table, convention B: lambda for z = 100/300/600 bp (%): max |diff| = 0 (tol 1e-09) vs lambda_eurobond_accurate.pdf section 5
+  [MATCH] pdf: LGD_eff(r = 4%, T = 5, R = 0.4): max |diff| = 0 (tol 1e-09) vs lambda_eurobond_accurate.pdf section 4.3
+  [MATCH] convention B: P_B(lambda_B) = exp(-yT) on the 26 generated rows: max |diff| = 7.33e-15 (tol 1e-12) vs definition (pdf eq. 4.1)
+Country  Year  Spread (pp)  r_usd  lambda_A  lambda_B  lambda_CDS  B_over_A  dlog_B_minus_A  lgd_eff
+  Kenya  2013       3.5904 0.0118    0.0640    0.0656      0.0598    1.0256          0.0253   0.5879
+  Kenya  2014       3.0970 0.0164    0.0546    0.0566      0.0516    1.0351          0.0345   0.5831
+  Kenya  2015       3.9456 0.0153    0.0709    0.0733      0.0658    1.0345          0.0340   0.5843
+  Kenya  2016       4.2908 0.0133    0.0777    0.0800      0.0715    1.0304          0.0300   0.5864
+  Kenya  2017       3.7558 0.0191    0.0672    0.0701      0.0626    1.0433          0.0424   0.5802
+  Kenya  2018       3.0237 0.0275    0.0533    0.0565      0.0504    1.0612          0.0594   0.5712
+  Kenya  2019       2.6958 0.0198    0.0472    0.0492      0.0449    1.0418          0.0410   0.5795
+  Kenya  2020       3.4714 0.0056    0.0617    0.0625      0.0579    1.0117          0.0116   0.5944
+  Kenya  2021       3.8995 0.0085    0.0700    0.0713      0.0650    1.0186          0.0184   0.5914
+  Kenya  2022       3.9435 0.0300    0.0708    0.0760      0.0657    1.0722          0.0697   0.5684
+  Kenya  2023       4.1630 0.0406    0.0751    0.0830      0.0694    1.1043          0.0992   0.5565
+  Kenya  2024       5.6895 0.0413    0.1064    0.1193      0.0948    1.1206          0.1139   0.5558
+  Kenya  2025       2.6031 0.0392    0.0455    0.0495      0.0434    1.0891          0.0854   0.5581
+ Uganda  2013       5.5681 0.0118    0.1038    0.1069      0.0928    1.0295          0.0291   0.5880
+ Uganda  2014       5.1944 0.0164    0.0960    0.0999      0.0866    1.0407          0.0399   0.5831
+ Uganda  2015       6.7322 0.0153    0.1294    0.1349      0.1122    1.0428          0.0419   0.5843
+ Uganda  2016       6.8869 0.0133    0.1329    0.1379      0.1148    1.0373          0.0366   0.5864
+ Uganda  2017       6.1374 0.0191    0.1161    0.1221      0.1023    1.0519          0.0506   0.5802
+ Uganda  2018       5.3677 0.0276    0.0996    0.1069      0.0895    1.0731          0.0706   0.5711
+ Uganda  2019       5.4147 0.0196    0.1006    0.1057      0.0902    1.0502          0.0489   0.5798
+ Uganda  2020       6.3508 0.0055    0.1208    0.1225      0.1058    1.0141          0.0140   0.5945
+ Uganda  2021       5.9327 0.0085    0.1117    0.1141      0.0989    1.0216          0.0214   0.5913
+ Uganda  2022       5.5156 0.0300    0.1027    0.1111      0.0919    1.0817          0.0785   0.5684
+ Uganda  2023       4.7454 0.0406    0.0868    0.0963      0.0791    1.1092          0.1036   0.5565
+ Uganda  2024       5.0010 0.0412    0.0920    0.1025      0.0833    1.1136          0.1076   0.5558
+ Uganda  2025       5.1909 0.0392    0.0959    0.1064      0.0865    1.1086          0.1031   0.5581
+
+  Means by country:
+         lambda_A  lambda_B  lambda_CDS  dlog_B_minus_A
+Country                                                
+Kenya      0.0665    0.0702      0.0618          0.0511
+Uganda     0.1068    0.1129      0.0949          0.0574
+  B/A from 1.012 to 1.121; corr(B/A, r) = 0.99
+  -> results/01_generated_conventions.csv
+  -> results/01_lambda_rebuilt.csv
+
+====================================================================== 
+STEP 2 - explanatory variables
+======================================================================
+  400 country-years, 25 countries, years 2010-2025
+  missing values: 0
+
+  Series constant over all 16 years in Donnees_completes1.xlsx: 16
+         Country Variable   value
+           Benin      NPL  8.2394
+           Benin Reserves  4.1586
+    Burkina Faso      NPL  8.2394
+    Burkina Faso Reserves  4.1586
+Congo, Dem. Rep.     Debt 46.6092
+   Côte d'Ivoire      NPL  8.2394
+   Côte d'Ivoire Reserves  4.1586
+           Egypt     Debt 46.6092
+           Egypt      NPL  8.2394
+        Ethiopia     Debt 46.6092
+            Mali      NPL  8.2394
+            Mali Reserves  4.1586
+         Senegal      NPL  8.2394
+         Senegal Reserves  4.1586
+        Tanzania     Debt 46.6092
+         Tunisia      NPL  8.2394
+
+  Common value vs. mean of the other country-years:
+    Debt      filled value 46.6092 | mean of non-filled rows 46.6092 | countries filled: 4
+    NPL       filled value 8.2394 | mean of non-filled rows 8.2394 | countries filled: 7
+    Reserves  filled value 4.1586 | mean of non-filled rows 4.1586 | countries filled: 5
+  -> results/02_constant_series.csv
+
+  Egypt: column-mean fill -> published values (inputs/egypt_debt_npl.csv)
+ Year  Debt_fill  NPL_fill  Debt_published  NPL_published
+ 2010  46.609218  8.239435            69.6           13.6
+ 2011  46.609218  8.239435            72.8           10.9
+ 2012  46.609218  8.239435            69.9            9.8
+ 2013  46.609218  8.239435            79.8            9.3
+ 2014  46.609218  8.239435            80.9            8.5
+ 2015  46.609218  8.239435            83.8            7.2
+ 2016  46.609218  8.239435            91.6            5.8
+ 2017  46.609218  8.239435            97.8            4.9
+ 2018  46.609218  8.239435            87.9            3.9
+ 2019  46.609218  8.239435            80.1            4.2
+ 2020  46.609218  8.239435            86.2            3.6
+ 2021  46.609218  8.239435            89.9            3.5
+ 2022  46.609218  8.239435            88.5            3.4
+ 2023  46.609218  8.239435            95.9            3.0
+ 2024  46.609218  8.239435            90.9            2.3
+ 2025  46.609218  8.239435            86.8            1.9
+  Debt: standardised value of Egypt, fill +0.00 -> published +0.99 to +2.28
+  NPL: standardised value of Egypt, fill +0.00 -> published -1.47 to +1.28
+  -> results/02_egypt_replacement.csv
+  -> results/02_macro_corrected.csv
+
+  Remaining column-mean series (not training countries): 14
+  Training countries with filled series after the replacement: []
+
+  Range of governance variables (WGI .EST would be about -2.5..2.5; 0-100 = percentile rank):
+     GovEff  PolStab  RuleLaw
+min   15.87    20.80    30.96
+max   65.96    87.62    70.52
+
+  VIX identical across countries within each year: True
+
+====================================================================== 
+STEP 3 - PCA
+======================================================================
+
+(a) Original data (Egypt column-mean fill) - reproduction of the R run
+  [MATCH] PC1-PC3 scores, 400 country-years: max |diff| = 1.63e-07 (tol 1e-06) vs data/reference_R/pc_scores_all.csv (R)
+  [MATCH] eigenvalues: max |diff| = 4.22e-15 (tol 0.001) vs data/reference_R/model_summary.xlsx 'PCA axes'
+  [MATCH] variable-axis correlations: max |diff| = 9.99e-16 (tol 0.001) vs data/reference_R/model_summary.xlsx 'PCA axes'
+  -> results/03_pca_eigenvalues_original.csv
+
+(b) Corrected data (Egypt debt and NPL published) - PCA used by the model
+ axis  eigenvalue  pct_variance  cum_pct  kaiser  marchenko_pastur
+Dim 1      2.8463       31.6260  31.6260    True              True
+Dim 2      1.4750       16.3884  48.0144    True              True
+Dim 3      1.2581       13.9785  61.9929    True             False
+Dim 4      0.9703       10.7806  72.7735   False             False
+Dim 5      0.9574       10.6376  83.4112   False             False
+Dim 6      0.6558        7.2868  90.6980   False             False
+Dim 7      0.4645        5.1610  95.8590   False             False
+Dim 8      0.2944        3.2707  99.1297   False             False
+Dim 9      0.0783        0.8703 100.0000   False             False
+
+  Marchenko-Pastur threshold (1+sqrt(p/n))^2 = 1.3225 -> keeps 2 axes (Kaiser would keep 3)
+  Sign flips applied to keep the R orientation: [1.0, -1.0, -1.0]
+  -> results/03_pca_eigenvalues.csv
+
+  Correlation of each variable with PC1-PC2 (corrected vs original):
+           corr_PC1  corr_PC2  corr_PC1_original  corr_PC2_original
+Debt         -0.110     0.765             -0.093              0.771
+Inflation    -0.269     0.344             -0.271              0.268
+GDPgrowth     0.099    -0.691              0.099             -0.679
+CurrAcc      -0.229     0.114             -0.231              0.131
+GovEff        0.925     0.124              0.924              0.110
+PolStab       0.816     0.166              0.815              0.205
+RuleLaw       0.935     0.114              0.935              0.115
+NPL          -0.341     0.449             -0.354              0.533
+Reserves      0.434     0.155              0.433              0.125
+  -> results/03_pca_loadings.csv
+
+  Egypt scores, corrected vs original:
+ Year    PC1   PC2  PC1_original  PC2_original
+ 2010  0.087 1.367         0.409         0.181
+ 2011 -1.006 1.373        -0.800         0.342
+ 2012 -0.938 0.971        -0.792         0.156
+ 2013 -1.603 0.833        -1.451        -0.203
+ 2014 -1.467 1.041        -1.351         0.030
+ 2015 -1.184 0.797        -1.120        -0.198
+ 2016 -0.785 0.978        -0.765        -0.142
+ 2017 -0.652 1.790        -0.658         0.420
+ 2018 -0.390 1.206        -0.474         0.250
+ 2019  0.094 0.736         0.001         0.039
+ 2020  0.072 0.844        -0.029         0.099
+ 2021 -0.055 0.846        -0.149         0.030
+ 2022 -0.055 0.317        -0.159        -0.448
+ 2023 -0.294 1.747        -0.397         0.636
+ 2024 -0.402 2.125        -0.554         1.114
+ 2025  0.039 1.127        -0.143         0.404
+  -> results/03_egypt_scores_change.csv
+
+  Score variance (divisor n) = [2.8463 1.475 ] = first eigenvalues
+  Correlations among regressors on the 52 training rows:
+       PC1    PC2    VIX
+PC1  1.000 -0.165  0.053
+PC2 -0.165  1.000  0.229
+VIX  0.053  0.229  1.000
+  PC1 range by training country:
+               PC1         PC2      
+               min   max   min   max
+Country                             
+Egypt        -0.79  0.09  0.32  2.12
+Kenya        -0.23  0.36 -0.67  1.71
+South Africa  1.28  2.21 -0.14  2.70
+  -> results/03_pc_scores_all.csv
+
+====================================================================== 
+STEP 4 - regression
+======================================================================
+
+(a) Reproduction of pca_training_data.R (original data, K = 3)
+  [MATCH] training rows (PC1-3, VIX, log lambda), same order: max |diff| = 7.45e-08 (tol 1e-06) vs data/reference_R/training_data_PC.csv (R)
+  [MATCH] estimates: max |diff| = 2.16e-15 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Model summary'
+  [MATCH] OLS standard errors: max |diff| = 3.75e-16 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Model summary'
+  [MATCH] p values (OLS): max |diff| = 9.38e-15 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Model summary'
+  [MATCH] 95% CI bounds: max |diff| = 2.33e-15 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Model summary'
+  [MATCH] clustered standard errors (CR1): max |diff| = 2.07e-15 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Model summary'
+  [MATCH] sigma, R2, adj R2: max |diff| = 4.38e-05 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Model summary'
+  [MATCH] VIF: max |diff| = 0.00369 (tol 0.01) vs data/reference_R/model_summary.xlsx 'Model summary'
+  [MATCH] LOCO RMSE by country: max |diff| = 6.99e-15 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Model summary'
+  [MATCH] LOCO mean predicted lambda: max |diff| = 4.16e-16 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Model summary'
+  [MATCH] LOCO pooled RMSE, benchmark RMSE: max |diff| = 2.22e-15 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Model summary'
+  [MATCH] fitted log lambda (52 rows): max |diff| = 1.2e-14 (tol 0.0001) vs model_summary.xlsx 'Training fit'
+  [MATCH] LOCO predicted lambda (52 rows): max |diff| = 9.99e-16 (tol 0.0001) vs model_summary.xlsx 'Training fit'
+  -> results/04_coefficients_original_K3.csv
+
+(b) Final model: corrected Egypt data, K = 2 + VIX, convention B, excluded: ('Uganda',)
+  training rows by country: {'Egypt': 10, 'Kenya': 13, 'South Africa': 16}
+  by source: {'CDS (geometric midpoint)': 24, 'CDS (interpolated)': 2, 'Local yield, generated (South Africa mapping)': 13}
+
+        term  estimate  se_ols    t_ols  p_ols  ci95_low  ci95_high  effect_on_lambda_of_plus1  se_cluster  t_cluster  cluster_df  p_cluster  cluster_reliable
+(Intercept)   -2.8108  0.1771 -15.8692 0.0000   -3.1704    -2.4512                        NaN      0.2314   -12.1451           2     0.0067             False
+        PC1   -0.3910  0.0448  -8.7285 0.0000   -0.4820    -0.3001                    -0.3236      0.0112   -34.8157           2     0.0008             False
+        PC2    0.0814  0.0644   1.2646 0.2144   -0.0493     0.2121                     0.0848      0.0039    21.0185           2     0.0023             False
+        VIX    0.0073  0.0096   0.7612 0.4516   -0.0122     0.0269                     0.0074      0.0146     0.5031           2     0.6648             False
+
+  n = 39, residual df = 35, sigma = 0.2780, R2 = 0.7083, adj R2 = 0.6833, F = 28.33, t(0.975) = 2.0301
+  VIF: {'PC1': np.float64(1.04), 'PC2': np.float64(1.09), 'VIX': np.float64(1.06)}
+  -> results/04_coefficients.csv
+  -> results/04_fit_stats.csv
+
+  Leave-one-country-out:
+country_left_out  years  rmse_log  rmse_log_benchmark  mean_lambda_obs  mean_lambda_pred  ratio_pred_obs
+           Egypt     10    0.4448              0.7506           0.0960            0.0816          0.8501
+           Kenya     13    0.2290              0.3948           0.0702            0.0723          1.0302
+    South Africa     16    0.4409              0.8218           0.0352            0.0526          1.4974
+  pooled RMSE model 0.3846 | benchmark 0.6881 | reduction 44.1%
+
+  Coefficients when each country is left out:
+country_left_out  b_(Intercept)   b_PC1  b_PC2   b_VIX
+           Egypt        -2.6018 -0.3761 0.0957 -0.0066
+           Kenya        -2.9430 -0.4018 0.0780  0.0160
+    South Africa        -2.8486 -0.1980 0.1323  0.0094
+  -> results/04_loco.csv
+  -> results/04_training_fit.csv
+
+  Residual mean by country (persistent country effect left in the error):
+               mean    std
+Country                   
+Egypt         0.060  0.425
+Kenya        -0.026  0.213
+South Africa -0.017  0.180
+
+(c) Uganda diagnostics (same model estimated with Uganda)
+              years    PC1    PC2    lam  log_lambda  log_lambda_adj_PC1_VIX    Debt  Inflation  GDPgrowth    NPL  GovEff  RuleLaw  Reserves  lambda_pred_by_other_3
+Country                                                                                                                                                             
+Egypt            10 -0.243  1.171  0.096      -2.424                  -2.700  89.560     16.530      4.350  3.650  47.663   46.584     4.735                   0.081
+Kenya            13 -0.003  0.270  0.070      -2.684                  -2.847  56.608      6.054      4.600  9.574  47.888   49.873     4.356                   0.094
+South Africa     16  1.868  0.672  0.035      -3.368                  -2.709  52.516      4.994      1.300  4.320  57.280   58.919     5.139                   0.073
+Uganda           13  0.142 -0.801  0.113      -2.187                  -2.286  39.059      4.108      5.077  5.480  43.805   48.246     4.273                   0.062
+  slope of country-mean log lambda (net of PC1, VIX) on PC2, 4 countries: -0.219
+  slope of country-mean log lambda (net of PC1, VIX) on PC2, without Uganda: +0.157
+  converted local spread z (pp), workbook:
+           mean   min    max
+Country                    
+Kenya     7.20  3.98  11.24
+Uganda   11.72  9.24  15.23
+  -> results/04_uganda_diagnostics.csv
+
+====================================================================== 
+STEP 5 - predictions 2025
+======================================================================
+
+(a) Reproduction (original data, K = 3)
+  [MATCH] predicted lambda, 25 countries: max |diff| = 7.77e-16 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Predictions 2025'
+  [MATCH] 1-year PD: max |diff| = 7.22e-16 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Predictions 2025'
+  [MATCH] leverage h0: max |diff| = 8.88e-16 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Predictions 2025'
+  [MATCH] lambda high (q = 1.645): max |diff| = 8.22e-06 (tol 0.0001) vs data/reference_R/model_summary.xlsx 'Predictions 2025'
+
+(b) Final model (corrected Egypt, K = 2, convention B, excluded ('Uganda',))
+         Country     PC1     PC2  lambda_hat  PD_1y     h0  lambda_high_1645  lambda_mean_lognormal  observed_lambda_2025  in_training  lambda_hat_original_K3  outside_training_PC1_range
+        Botswana  3.1342  0.3749      0.0209 0.0207 0.1736            0.0343                 0.0217                   NaN        False                  0.0218                        True
+         Namibia  2.9098  0.0597      0.0223 0.0220 0.1543            0.0364                 0.0231                   NaN        False                  0.0219                        True
+          Rwanda  2.2981 -0.5894      0.0268 0.0265 0.1521            0.0438                 0.0279                   NaN        False                  0.0305                        True
+         Senegal  1.6084 -0.3468      0.0358 0.0352 0.0924            0.0578                 0.0372                   NaN        False                  0.0437                       False
+    South Africa  1.5971  0.8497      0.0397 0.0389 0.0499            0.0634                 0.0412                0.0321         True                  0.0412                       False
+           Benin  0.8411 -0.8385      0.0465 0.0454 0.1497            0.0759                 0.0483                   NaN        False                  0.0631                       False
+        Tanzania  0.7012 -0.8693      0.0490 0.0478 0.1573            0.0801                 0.0509                   NaN        False                  0.0707                       False
+          Zambia  0.6563 -0.0202      0.0534 0.0520 0.0541            0.0854                 0.0555                   NaN        False                  0.0623                       False
+           Ghana  0.8294  1.3585      0.0558 0.0543 0.0515            0.0892                 0.0580                   NaN        False                  0.0489                       False
+   Côte d'Ivoire  0.3865 -0.6118      0.0565 0.0550 0.1260            0.0919                 0.0588                   NaN        False                  0.0781                       False
+           Kenya  0.3570 -0.1284      0.0595 0.0578 0.0696            0.0955                 0.0618                0.0495         True                  0.0735                       False
+         Tunisia  0.3680  0.2679      0.0612 0.0593 0.0410            0.0976                 0.0636                   NaN        False                  0.0686                       False
+          Uganda  0.0746 -0.6285      0.0638 0.0618 0.1418            0.1040                 0.0663                0.1064        False                  0.0860                       False
+           Gabon  0.0153 -0.0269      0.0686 0.0663 0.0734            0.1101                 0.0713                   NaN        False                  0.0838                       False
+           Egypt  0.0391  1.1269      0.0746 0.0719 0.0442            0.1191                 0.0776                0.0782         True                  0.0798                       False
+        Djibouti -0.6060 -0.2653      0.0857 0.0822 0.1377            0.1397                 0.0891                   NaN        False                  0.1318                       False
+      Madagascar -0.7745  0.0781      0.0942 0.0899 0.1163            0.1527                 0.0979                   NaN        False                  0.1146                       False
+          Angola -0.9526  0.7398      0.1066 0.1011 0.0972            0.1720                 0.1108                   NaN        False                  0.1211                        True
+    Burkina Faso -1.4058 -0.7087      0.1131 0.1069 0.2882            0.1900                 0.1175                   NaN        False                  0.1826                        True
+        Ethiopia -1.4509 -0.8131      0.1141 0.1078 0.3134            0.1927                 0.1186                   NaN        False                  0.1704                        True
+     Congo, Rep. -1.3121 -0.1096      0.1144 0.1081 0.1891            0.1885                 0.1190                   NaN        False                  0.1530                        True
+        Cameroon -1.6002 -0.3759      0.1253 0.1178 0.2598            0.2094                 0.1303                   NaN        False                  0.1769                        True
+         Nigeria -1.6126  0.6404      0.1368 0.1279 0.1683            0.2243                 0.1422                   NaN        False                  0.1769                        True
+            Mali -2.7136 -0.8800      0.1859 0.1697 0.5366            0.3278                 0.1933                   NaN        False                  0.3156                        True
+Congo, Dem. Rep. -3.2202 -1.2433      0.2201 0.1975 0.7318            0.4018                 0.2287                   NaN        False                  0.4062                        True
+
+  q t(35) = 1.6896 vs 1.645; exp(sigma^2/2) = 1.0394
+  training PC1 range -0.785 to 2.209; max training leverage 0.358; countries outside: 11
+  -> results/05_predictions_2025.csv
+
+====================================================================== 
+STEP 6 - sensitivity
+======================================================================
+                                        variant  n  countries  sigma     r2  loco_rmse  bench_rmse  b_PC1_without_SA
+    A R run: original, K=3, conv A, with Uganda 52          4 0.3114 0.6633     0.5091      0.6700           -0.1727
+           B original, K=2, conv A, with Uganda 52          4 0.3112 0.6565     0.4822      0.6700           -0.1599
+          C corrected, K=2, conv A, with Uganda 52          4 0.3181 0.6411     0.6190      0.6700           -0.0464
+          D corrected, K=2, conv B, with Uganda 52          4 0.3178 0.6621     0.6084      0.6933           -0.0742
+E FINAL: corrected, K=2, conv B, without Uganda 39          3 0.2780 0.7083     0.3846      0.6881           -0.1980
+                                   F E with K=3 39          3 0.2596 0.7530     0.5761      0.6881            0.0991
+                                G E without VIX 39          3 0.2764 0.7035     0.4603      0.6881           -0.1064
+                          H E with convention A 39          3 0.2778 0.6982     0.3595      0.6714           -0.2211
+              I E with generated lambda = s/LGD 39          3 0.2798 0.6805     0.3556      0.6511           -0.2293
+                      J E without Egypt 2020-21 37          3 0.2811 0.7023     0.3709      0.6915           -0.2179
+                                  K E, CDS only 26          2 0.3090 0.7271     0.7544      0.9878           -0.0674
+
+                                        variant  b_(Intercept)   b_PC1   b_PC2   b_PC3  b_VIX
+    A R run: original, K=3, conv A, with Uganda        -2.6702 -0.4238 -0.1517  0.0979 0.0101
+           B original, K=2, conv A, with Uganda        -2.7089 -0.3984 -0.1404     NaN 0.0109
+          C corrected, K=2, conv A, with Uganda        -2.6396 -0.4263 -0.1059     NaN 0.0091
+          D corrected, K=2, conv B, with Uganda        -2.5991 -0.4424 -0.1233     NaN 0.0091
+E FINAL: corrected, K=2, conv B, without Uganda        -2.8108 -0.3910  0.0814     NaN 0.0073
+                                   F E with K=3        -3.0458 -0.2966  0.0821 -0.2142 0.0132
+                                G E without VIX        -2.6875 -0.3878  0.0932     NaN    NaN
+                          H E with convention A        -2.8466 -0.3774  0.0950     NaN 0.0073
+              I E with generated lambda = s/LGD        -2.8910 -0.3582  0.1157     NaN 0.0070
+                      J E without Egypt 2020-21        -2.8142 -0.3850  0.0807     NaN 0.0069
+                                  K E, CDS only        -2.9430 -0.4018  0.0780     NaN 0.0160
+
+                                        variant  tcl_(Intercept)  tcl_PC1  tcl_PC2  tcl_PC3  tcl_VIX
+    A R run: original, K=3, conv A, with Uganda           -13.57    -5.86    -1.50     0.46     1.86
+           B original, K=2, conv A, with Uganda           -20.52   -11.19    -1.59      NaN     2.60
+          C corrected, K=2, conv A, with Uganda           -17.53    -9.44    -1.30      NaN     2.03
+          D corrected, K=2, conv B, with Uganda           -17.08   -10.53    -1.50      NaN     2.06
+E FINAL: corrected, K=2, conv B, without Uganda           -12.15   -34.82    21.02      NaN     0.50
+                                   F E with K=3            -7.10    -3.98     1.31    -1.60     0.70
+                                G E without VIX          -138.79  -114.69     9.96      NaN      NaN
+                          H E with convention A           -12.83   -18.74    13.01      NaN     0.50
+              I E with generated lambda = s/LGD           -13.52   -11.00     7.35      NaN     0.46
+                      J E without Egypt 2020-21           -10.25   -32.06    32.67      NaN     0.41
+                                  K E, CDS only            -7.89  -238.48     2.35      NaN     0.79
+
+                                        variant  lambda25_Botswana  lambda25_South Africa  lambda25_Kenya  lambda25_Egypt  lambda25_Uganda  lambda25_Nigeria  lambda25_Mali  lambda25_Congo, Dem. Rep.
+    A R run: original, K=3, conv A, with Uganda             0.0218                 0.0412          0.0735          0.0798           0.0860            0.1769         0.3156                     0.4062
+           B original, K=2, conv A, with Uganda             0.0221                 0.0384          0.0721          0.0820           0.0861            0.1461         0.2713                     0.3522
+          C corrected, K=2, conv A, with Uganda             0.0214                 0.0392          0.0738          0.0740           0.0878            0.1575         0.2959                     0.3816
+          D corrected, K=2, conv B, with Uganda             0.0211                 0.0392          0.0766          0.0756           0.0924            0.1666         0.3271                     0.4281
+E FINAL: corrected, K=2, conv B, without Uganda             0.0209                 0.0397          0.0595          0.0746           0.0638            0.1368         0.1859                     0.2201
+                                   F E with K=3             0.0222                 0.0328          0.0536          0.0886           0.0599            0.0820         0.1141                     0.1394
+                                G E without VIX             0.0209                 0.0397          0.0585          0.0745           0.0623            0.1350         0.1796                     0.2113
+                          H E with convention A             0.0212                 0.0396          0.0576          0.0732           0.0611            0.1303         0.1708                     0.1998
+              I E with generated lambda = s/LGD             0.0215                 0.0395          0.0550          0.0712           0.0574            0.1216         0.1513                     0.1740
+                      J E without Egypt 2020-21             0.0211                 0.0395          0.0589          0.0737           0.0631            0.1338         0.1809                     0.2135
+                                  K E, CDS only             0.0209                 0.0401          0.0612          0.0767           0.0659            0.1434         0.1982                     0.2362
+  -> results/06_sensitivity.csv
+
+  -> results/model_summary_final.xlsx (recalculate before reading values)

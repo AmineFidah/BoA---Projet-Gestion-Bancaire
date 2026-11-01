@@ -1,0 +1,4 @@
+check,source,n_values,max_abs_diff,tolerance,result
+"PC1-PC3 scores, 400 country-years",data/reference_R/pc_scores_all.csv (R),400,1.628195438474478e-07,1e-06,MATCH
+eigenvalues,data/reference_R/model_summary.xlsx 'PCA axes',9,4.218847493575595e-15,0.001,MATCH
+variable-axis correlations,data/reference_R/model_summary.xlsx 'PCA axes',9,9.992007221626409e-16,0.001,MATCH

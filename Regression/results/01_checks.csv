@@ -1,0 +1,15 @@
+check,source,n_values,max_abs_diff,tolerance,result
+"CDS annual level sqrt(min*max), pp",lambda_panel.xlsx Panel 'Spread (pp)',27,3.730349362740526e-14,1e-06,MATCH
+CDS lambda = s/LGD,lambda_panel.xlsx Panel 'lambda',27,5.689893001203927e-16,1e-09,MATCH
+lambda = exact bond formula of the panel's s_gen,lambda_panel.xlsx Panel 'lambda',26,4.579669976578771e-16,1e-09,MATCH
+s_gen = 0.826 + 0.441 z (z from local_yield_conversion.xlsx),lambda_panel.xlsx Panel 'Spread (pp)',26,1.1912568547824955,0.01,DIFFERS
+expected local inflation = mean IMF inflation t+1..t+5,local_yield_conversion.xlsx Panel,61,3.552713678800501e-15,1e-09,MATCH
+US inflation proxy = mean IMF 'Advanced economies' t+1..t+5,local_yield_conversion.xlsx Panel,61,8.881784197001252e-16,1e-09,MATCH
+US 5y Treasury: full-year DGS5 mean vs mean on local quote dates (full years),local_yield_conversion.xlsx Panel,51,0.08946683544304013,0.1,MATCH
+z additive = y - r - (pi_loc - pi_US) inside the workbook,local_yield_conversion.xlsx Panel,61,4.973799150320701e-14,1e-06,MATCH
+similarity screen: mean inflation 2010-2025 (doc rounds to 0.1),regression_lambda_CDS.pdf section 5 step 4,6,0.05000000000000071,0.051,MATCH
+similarity screen: sd of inflation 2010-2025 (doc rounds to 0.1),regression_lambda_CDS.pdf section 5 step 4,6,0.04140423201299348,0.051,MATCH
+"pdf table, convention A: lambda for z = 100/300/600 bp (%)",lambda_eurobond_accurate.pdf section 5,3,0.0,1e-09,MATCH
+"pdf table, convention B: lambda for z = 100/300/600 bp (%)",lambda_eurobond_accurate.pdf section 5,3,0.0,1e-09,MATCH
+"pdf: LGD_eff(r = 4%, T = 5, R = 0.4)",lambda_eurobond_accurate.pdf section 4.3,1,0.0,1e-09,MATCH
+convention B: P_B(lambda_B) = exp(-yT) on the 26 generated rows,definition (pdf eq. 4.1),26,7.327471962526033e-15,1e-12,MATCH
