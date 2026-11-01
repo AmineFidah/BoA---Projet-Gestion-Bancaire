@@ -5,7 +5,7 @@
 #   EL_i, VaR, ES, C_i, EC_i = C_i - EL_i by Riemann sums on a grid of m (no Monte Carlo)
 #
 # Files needed (paths relative to the repo root):
-#   Docs/model_summary.xlsx                 sheet "Predictions 2025": lambda, lambda high (step 4)
+#   Regression/results/05_predictions_2025.csv   lambda, lambda high (q = 1.645), observed lambda (step 4)
 # Outputs:
 #   Copule/copule_resultats.xlsx            inputs, capital, scenarios, grid, validation
 #   Copule/copule_pertes.png                L(m) with VaR/ES, and EC_i by country
@@ -21,6 +21,7 @@ from scipy.stats import norm
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "Copule"
+PREDICTIONS = ROOT / "Regression" / "results" / "05_predictions_2025.csv"  # step 4, final model
 
 # 1. Fixed hypotheses (pipeline section 10) -----------------------------------
 LGD = 0.60
@@ -30,7 +31,7 @@ ALPHA = 0.99
 EAD_DEFAULT = 1000.0  # MAD millions, same for every country until exposures are collected
 
 # 2. Country universe (selection_pays_BoA.pdf) --------------------------------
-# name in model_summary, BoA presence
+# name in the step-4 predictions, BoA presence
 UNIVERSE = [
     ("Côte d'Ivoire",    "present"),
     ("Senegal",          "present"),
@@ -79,13 +80,13 @@ def loss(ead, pd_, m, rho):
 
 # 5. Inputs ---------------------------------------------------------------------
 def load_pd():
-    raw = pd.read_excel(ROOT / "Docs" / "model_summary.xlsx",
-                        sheet_name="Predictions 2025", header=3)
-    raw = raw[raw["Country"].notna()].set_index("Country")
-    lam_obs = pd.to_numeric(raw["Observed λ 2025"], errors="coerce")
-    lam_pred = pd.to_numeric(raw["Predicted λ"])
-    lam_high = pd.to_numeric(raw["λ high (90%)"])
-    # observed lambda (CDS or generated from local yields) wins over the regression
+    raw = pd.read_csv(PREDICTIONS).set_index("Country")
+    # observed lambda wins over the regression, but only for countries kept in the training set
+    # (South Africa: CDS; Kenya: generated). Uganda's generated lambda was dropped from step 4.
+    in_training = raw["in_training"].astype(str).str.lower() == "true"
+    lam_obs = pd.to_numeric(raw["observed_lambda_2025"], errors="coerce").where(in_training)
+    lam_pred = pd.to_numeric(raw["lambda_hat"])
+    lam_high = pd.to_numeric(raw["lambda_high_1645"])
     lam = lam_obs.fillna(lam_pred)
     out = pd.DataFrame({
         "lambda": lam,
@@ -226,8 +227,9 @@ def notes():
         "Step 5.1 of pipeline_BoA_3.pdf: one-factor Gaussian copula (Vasicek) for defaults. The FX channel (5.2) is not included.",
         f"Fixed hypotheses: LGD = {LGD} (constant), rho = {RHO} ({RHO_STRESS} in the stressed-correlation scenario), alpha = {ALPHA}.",
         f"EAD = {EAD_DEFAULT:.0f} MAD m for every country (placeholder). EL, EC and L are proportional to EAD, so RAROC does not depend on it.",
-        "PD: observed lambda 2025 when available (South Africa: CDS; Kenya, Uganda: generated from local yields), "
-        "otherwise the step-4 regression (Docs/model_summary.xlsx). PD prudentes: lambda high for the others.",
+        "PD: observed lambda 2025 for the countries in the step-4 training set (South Africa: CDS; Kenya: generated "
+        "from local yields, convention B), otherwise the final step-4 regression (K = 2 + VIX, Uganda excluded; "
+        "Regression/results/05_predictions_2025.csv). PD prudentes: lambda high (q = 1.645) for the others.",
         "EC_i is computed once, rho = 0.12, then kept fixed in every scenario.",
         "Integrals: trapezoid rule on m in [-8, 8], step 0.001; tail integral on [Phi^-1(0.99), 8].",
         "Central scenario: L_i = EL_i, as in pipeline section 7.2.",

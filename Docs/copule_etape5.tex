@@ -63,7 +63,7 @@ retrouve les mêmes chiffres à 0,2\,\% près. Avec 1\,000 MDH par pays, la pert
 
 \begin{itemize}
   \item \textbf{Entrée :} la probabilité de défaut à un an $\PD_i$ de chaque pays, issue de l'étape 4
-    (classeur \texttt{Docs/model\_summary.xlsx}).
+    (modèle final, fichier \texttt{Regression/results/05\_predictions\_2025.csv}).
   \item \textbf{Sortie :} pour chaque pays, la perte attendue $\EL_i$ et le capital économique
     $\EC_i$, qui entrent dans le RAROC de l'étape 7, et la perte $L_i(m_s)$ de chaque scénario.
   \item \textbf{Hors champ :} le canal de change (dépréciation $d_i(M)$, LGD qui augmente avec le
@@ -321,15 +321,19 @@ Deux versions, qui doivent retrouver les chiffres de la grille :
 
 % ---------------------------------------------------------------------------
 \section{Données d'entrée}
-La PD de chaque pays est $\PD_i = 1 - e^{-\lambda_i}$, avec le $\lambda$ observé en 2025 quand il
-existe (Afrique du Sud : CDS ; Kenya, Ouganda : généré à partir des rendements locaux) et sinon le
-$\lambda$ prédit par la régression de l'étape 4. La PD prudente utilise la borne haute de $\lambda$
-pour les pays sans $\lambda$ observé.
+La PD de chaque pays est $\PD_i = 1 - e^{-\lambda_i}$. On prend le $\lambda$ observé en 2025 pour
+les pays de l'échantillon d'estimation de l'étape 4 (Afrique du Sud : CDS ; Kenya : généré à partir des
+rendements locaux, convention B), et sinon le $\lambda$ prédit par le modèle final de l'étape 4 :
+deux composantes principales et le VIX, données de l'Égypte corrigées, Ouganda exclu de l'estimation.
+L'Ouganda reçoit donc sa PD prédite et non son $\lambda$ généré, jugé trop peu fiable à l'étape 4.
+La PD prudente utilise la borne haute
+$\lambda^{\text{haut}} = \exp\big(x_0^\top\hat b + 1{,}645\,\hat\sigma\sqrt{1+h_0}\big)$ pour les pays
+sans $\lambda$ observé.
 \begin{donnees}
 \begin{tabular}{p{5.2cm}p{8.6cm}}
 Besoin & Source \\
 \midrule
-$\lambda_i$ et $\lambda_i^{\text{haut}}$, 2025 & \texttt{Docs/model\_summary.xlsx}, feuille « Predictions 2025 » (étape 4) \\
+$\lambda_i$, $\lambda_i^{\text{haut}}$ et $\lambda$ observé, 2025 & \texttt{Regression/results/ 05\_predictions\_2025.csv} (étape 4, modèle final) \\
 Encours par pays & à collecter (rapports BOA) ; 1\,000 MDH par pays en attendant \\
 \end{tabular}
 \end{donnees}
@@ -373,9 +377,9 @@ Montants en MDH. $L_i(q)$ est la part du pays dans la VaR ; $C_i$ sa part dans l
 capital économique rapporté à l'encours.}
 \end{figure}
 
-\paragraph{Lecture.} Le capital va de 7,5\,\% de l'encours (Rwanda) à 21,9\,\% (RDC). Il croît avec
-la PD mais moins vite qu'elle : la RDC a une PD onze fois plus élevée que le Rwanda pour un capital
-moins de trois fois plus élevé. Pour les pays très risqués, une grande partie de la perte est déjà
+\paragraph{Lecture.} Le capital va de 6,9\,\% de l'encours (Rwanda) à 20,0\,\% (RDC). Il croît avec
+la PD mais moins vite qu'elle : la RDC a une PD plus de sept fois plus élevée que le Rwanda pour un
+capital moins de trois fois plus élevé. Pour les pays très risqués, une grande partie de la perte est déjà
 attendue ($\EL_i$) et ne consomme pas de capital ; elle doit être couverte par la marge.
 
 \subsection{Scénarios}
@@ -390,7 +394,7 @@ Scénario & $m_s$ & $\rho$ & $L(m_s)$ & $L(m_s) - \EL$ & $(L(m_s) - \EL)/\EC$ \\
 \end{center}
 La dernière colonne compare la perte \emph{inattendue} du scénario au capital alloué. En crise sévère,
 elle reste couverte ; avec une corrélation doublée ou des PD prudentes, elle dépasse le capital
-d'environ 30\,\% : le capital calibré à $\rho = 0{,}12$ est sensible à ces deux hypothèses. Le test
+de 23 à 33\,\% : le capital calibré à $\rho = 0{,}12$ est sensible à ces deux hypothèses. Le test
 définitif de l'étape 7 compare $\Pi_i(m_s) - L_i(m_s)$ à $\EC_i$, une fois le rendement connu.
 
 \subsection{Vérification Monte Carlo}
@@ -417,7 +421,7 @@ Contrôle & Critère & Résultat \\
 Moyenne de $\DR_i(M)$ sur la grille & retrouve $\PD_i$ & écart $< 10^{-12}$ \\
 $\sum_i C_i$ & égale l'$\ES$ & écart nul \\
 Exemple du pipeline ($\PD = 7{,}2\,\%$, $M = 2{,}33$) & $\DR\approx 24\,\%$ & 24,3\,\% \\
-MC 1 ($M$ seul) & retrouve EL, VaR, ES & écart $< 0{,}1\,\%$ \\
+MC 1 ($M$ seul) & retrouve EL, VaR, ES & écart $\le 0{,}1\,\%$ \\
 MC 2 (emprunteurs simulés) & retrouve EL, VaR, ES & écart $\le 0{,}2\,\%$ \\
 \bottomrule
 \end{tabular}
@@ -435,8 +439,9 @@ MC 2 (emprunteurs simulés) & retrouve EL, VaR, ES & écart $\le 0{,}2\,\%$ \\
   \item \textbf{Granularité :} on suppose beaucoup de petits prêts par pays. Avec quelques gros
     clients, le risque réel serait plus élevé.
   \item \textbf{LGD fixe :} le canal de change, qui l'augmente en crise, n'est pas inclus.
-  \item \textbf{Les PD héritent des limites de l'étape 4 :} deux pays avec CDS seulement, prédictions
-    tirées vers le milieu de l'échantillon.
+  \item \textbf{Les PD héritent des limites de l'étape 4 :} deux pays avec CDS seulement, un seul pays
+    généré (Kenya) depuis l'exclusion de l'Ouganda, prédictions tirées vers le milieu de l'échantillon,
+    et 9 pays de l'univers hors de l'intervalle de PC1 de l'échantillon d'estimation (extrapolation).
   \item \textbf{Encours fictifs :} 1\,000 MDH par pays ; les montants changent avec les vrais encours,
     pas les ratios $\EC_i/\EAD_i$.
 \end{itemize}
