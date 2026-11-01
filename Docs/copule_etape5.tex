@@ -48,9 +48,7 @@ On relie les défauts des 22 pays de l'univers par un facteur commun $M$, la « 
 africaine » de l'année : c'est la copule gaussienne à un facteur, dont on tire le taux de défaut de
 chaque pays sachant $M$ par la formule de Vasicek (celle de Bâle). La perte du portefeuille ne dépend
 alors que de $M$ et croît avec lui : la VaR se lit en un point, l'ES et le capital économique de
-chaque pays sont des intégrales à une dimension, calculées sur une grille, sans simulation. Une
-vérification par Monte Carlo, dont une version qui simule chaque emprunteur sans utiliser la formule,
-retrouve les mêmes chiffres à 0,2\,\% près. Avec 1\,000 MDH par pays, la perte attendue vaut
+chaque pays sont des intégrales à une dimension, calculées sur une grille, sans simulation. Avec 1\,000 MDH par pays, la perte attendue vaut
 \ELtot{} MDH, la VaR à 99\,\% \VaRtot{} MDH, l'ES \EStot{} MDH et le capital économique total
 \ECtot{} MDH. Le canal de change (section 5.2 du pipeline) n'est pas traité ici : la LGD est fixe.
 \end{abstract}
@@ -111,8 +109,8 @@ Modèle & Idée & Pour et contre \\
 \midrule
 A. Indépendance & aucun lien entre pays & simple ; les pertes se compensent, le capital est très sous-estimé \\
 \textbf{B. Gaussienne à un facteur} & un seul facteur $M$, un seul paramètre $\rho$ & forme fermée (Vasicek), standard de Bâle, explicable au comité ; tous les pays sont liés de la même façon \\
-C. Un facteur + facteur régional & $M$ plus un facteur par zone (UEMOA, CEMAC, Est, Australe) & plus réaliste ; paramètres en plus, Monte Carlo obligatoire \\
-D. Copule de Student & comme B, avec des queues épaisses & meilleure pour les crises extrêmes ; Monte Carlo, un paramètre $\nu$ en plus \\
+C. Un facteur + facteur régional & $M$ plus un facteur par zone (UEMOA, CEMAC, Est, Australe) & plus réaliste ; paramètres en plus, plus de forme fermée pour la VaR \\
+D. Copule de Student & comme B, avec des queues épaisses & meilleure pour les crises extrêmes ; plus de forme fermée, un paramètre $\nu$ en plus \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -120,8 +118,7 @@ D. Copule de Student & comme B, avec des queues épaisses & meilleure pour les c
 
 \subsection{Méthode de calcul}
 Avec le modèle B, la perte ne dépend que de $M$ et croît avec lui : les intégrales sont à une dimension
-et se calculent exactement sur une \textbf{grille}. Un \textbf{Monte Carlo} sert seulement de
-vérification (section~\ref{sec:mc}).
+et se calculent exactement sur une \textbf{grille}, sans simulation.
 
 \subsection{Paramètres}
 \begin{center}
@@ -307,18 +304,6 @@ Les intégrales sont remplacées par la méthode des trapèzes sur des points $m
 \end{itemize}
 Aucune simulation n'est nécessaire : il n'y a qu'une source d'aléa, et la perte croît avec elle.
 
-\subsection{Vérification par Monte Carlo}\label{sec:mc}
-Deux versions, qui doivent retrouver les chiffres de la grille :
-\begin{enumerate}
-  \item \textbf{MC 1, $M$ seul.} On tire $10^6$ années $M_k$, on calcule $L(M_k)$ avec la formule de
-    Vasicek, puis la moyenne, le 99\textsuperscript{e} centile et la moyenne des 1\,\% plus grandes
-    pertes. C'est le même modèle que la grille, avec un tirage au hasard au lieu d'un balayage régulier.
-  \item \textbf{MC 2, chaque emprunteur.} On n'utilise plus la formule : pour chaque année, on tire
-    $M$, puis le choc propre $\varepsilon_{ij}$ de 100 ou 1\,000 emprunteurs par pays ; on calcule
-    $X_{ij}$ et on compte la part sous le seuil $\Phi^{-1}(\PD_i)$. Les mêmes tirages de $M$ servent
-    pour les deux tailles. Cette version vérifie la formule de Vasicek elle-même.
-\end{enumerate}
-
 % ---------------------------------------------------------------------------
 \section{Données d'entrée}
 La PD de chaque pays est $\PD_i = 1 - e^{-\lambda_i}$. On prend le $\lambda$ observé en 2025 pour
@@ -397,20 +382,6 @@ elle reste couverte ; avec une corrélation doublée ou des PD prudentes, elle d
 de 23 à 33\,\% : le capital calibré à $\rho = 0{,}12$ est sensible à ces deux hypothèses. Le test
 définitif de l'étape 7 compare $\Pi_i(m_s) - L_i(m_s)$ à $\EC_i$, une fois le rendement connu.
 
-\subsection{Vérification Monte Carlo}
-\begin{center}
-\small
-\begin{tabular}{lrrr}
-\toprule
-Méthode & $\EL$ & $\VaR_{99\%}$ & $\ES_{99\%}$ \\
-\midrule
-\TableauMC
-\bottomrule
-\end{tabular}
-\end{center}
-Écart à la grille entre parenthèses. Les deux versions retrouvent la grille à 0,2\,\% près, ce qui
-reste dans leur erreur d'échantillonnage. MC 2 confirme la formule de Vasicek sans l'utiliser.
-
 % ---------------------------------------------------------------------------
 \section{Validation}
 \begin{center}
@@ -421,8 +392,6 @@ Contrôle & Critère & Résultat \\
 Moyenne de $\DR_i(M)$ sur la grille & retrouve $\PD_i$ & écart $< 10^{-12}$ \\
 $\sum_i C_i$ & égale l'$\ES$ & écart nul \\
 Exemple du pipeline ($\PD = 7{,}2\,\%$, $M = 2{,}33$) & $\DR\approx 24\,\%$ & 24,3\,\% \\
-MC 1 ($M$ seul) & retrouve EL, VaR, ES & écart $\le 0{,}1\,\%$ \\
-MC 2 (emprunteurs simulés) & retrouve EL, VaR, ES & écart $\le 0{,}2\,\%$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -455,7 +424,7 @@ X_{ij} = -\sqrt{\rho_G}\,M - \sqrt{\rho_R}\,R_{r(i)} + \sqrt{1-\rho_G-\rho_R}\;\
 \]
 Deux emprunteurs de la même zone ont alors une corrélation $\rho_G + \rho_R$, ceux de zones
 différentes $\rho_G$. Le taux de défaut sachant $(M, R_r)$ garde une forme fermée, mais la perte
-dépend de plusieurs facteurs : la VaR n'est plus $L(q)$ et il faut un Monte Carlo sur $(M, R_1,\dots,R_5)$.
+dépend de plusieurs facteurs : la VaR n'est plus $L(q)$ et il faut simuler les facteurs $(M, R_1,\dots,R_5)$.
 C'est la prochaine étape.
 
 % ---------------------------------------------------------------------------
@@ -466,7 +435,7 @@ C'est la prochaine étape.
 Fichier & Contenu \\
 \midrule
 \texttt{Copule/copule\_etape5.py} & le calcul complet, à lancer depuis la racine du dépôt \\
-\texttt{Copule/copule\_resultats.xlsx} & entrées, capital, portefeuille, scénarios, grille, validation, Monte Carlo \\
+\texttt{Copule/copule\_resultats.xlsx} & entrées, capital, portefeuille, scénarios, grille, validation \\
 \texttt{Copule/copule\_pertes.png} & la figure de ce document \\
 \texttt{Copule/copule\_tables.tex} & les tableaux de ce document, écrits par le script \\
 \bottomrule
