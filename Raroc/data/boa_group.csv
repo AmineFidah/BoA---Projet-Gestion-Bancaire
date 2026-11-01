@@ -1,0 +1,13 @@
+item,year,value_mad_m,source
+net_income_group_share,2025,3813,"Rapport de Gestion 2025, p.1: RNPG 3 813 (printed MMDH, means MDH), +11% vs 2024"
+equity_group_share,2025,31800,"Rapport de Gestion 2025, p.1: capitaux propres part du groupe 31,8 MMDH"
+total_assets,2025,438000,"Rapport de Gestion 2025, p.1: total bilan consolide 438 MMDH"
+gross_loans,2025,235000,"Rapport de Gestion 2025, p.1: credits consolides bruts 235 MMDH"
+customer_deposits,2025,275000,"Rapport de Gestion 2025, p.1: depots de la clientele 275 MMDH"
+cost_income_pct,2025,45.8,"Rapport de Gestion 2025, p.1: coefficient d'exploitation consolide 45,8 %"
+net_income_group_share,2024,3427,"Rapport Financier Annuel 2024, rapport de gestion p.2: RNPG 3 427 MDH"
+equity_group_share,2024,29100,"Rapport Financier Annuel 2024, rapport de gestion p.2: capitaux propres part du groupe 29,1 MMDH"
+total_assets,2024,423000,"Rapport Financier Annuel 2024, rapport de gestion p.2: total bilan consolide 423 MMDH"
+gross_loans,2024,223000,"Rapport Financier Annuel 2024, rapport de gestion p.2: credits consolides bruts 223 MMDH"
+customer_deposits,2024,256000,"Rapport Financier Annuel 2024, rapport de gestion p.2: depots de la clientele 256 MMDH"
+cost_income_pct,2024,46.4,"Rapport Financier Annuel 2024, rapport de gestion p.2: coefficient d'exploitation consolide 46,4 %"
