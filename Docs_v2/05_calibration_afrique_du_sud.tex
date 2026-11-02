@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[english]{babel}
+\babelprovide[import=fr,main]{french}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\newcommand{\LGD}{\mathrm{LGD}}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\VIX}{\mathrm{VIX}}
+\newcommand{\f}[1]{\texttt{#1}}
+\tcbset{
+  resbox/.style={colback=blue!4,colframe=blue!50!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+  warnbox/.style={colback=orange!8,colframe=orange!70!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+}
+\newtcolorbox{resultat}[1][]{resbox,title={#1}}
+\newtcolorbox{attention}[1][]{warnbox,title={#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{\textbf{05 -- Recalage sur l'Afrique du Sud}\\[2pt]\large De l'Eurobond synthétique au spread équivalent CDS}
+\author{Projet «\,Gestion bancaire\,» -- Bank of Africa}
+\date{1\textsuperscript{er} novembre 2026}
+\begin{document}
+\maketitle
+
+\section*{Où le spread artificiel suit le CDS}
+Pour savoir ce que vaut le spread artificiel $z$ du document~04, on le calcule pour les deux pays qui ont aussi un CDS et on compare. En Afrique du Sud, sur 16 années, $z$ suit bien le niveau annuel du CDS, avec une corrélation de 0,76. La monnaie y flotte librement, l'inflation est basse et stable, et le marché obligataire local est profond, de sorte que la parité des pouvoirs d'achat est une hypothèse raisonnable. En Égypte, au contraire, la corrélation est de $-0{,}15$ : l'inflation y est élevée et instable, la livre a été dévaluée brutalement en 2016, en 2022 et en 2024, et une partie des rendements locaux était administrée ou figée.
+
+\section*{La transformation linéaire}
+Plutôt que de faire confiance à la décomposition théorique, on retient la relation observée en Afrique du Sud, obtenue en régressant le CDS sur $z$ :
+\[
+s^{\mathrm{gen}}=\alpha+\beta\,z,\qquad \alpha=0{,}83\ \text{point},\quad \beta=0{,}44 .
+\]
+C'est une mise à l'échelle suivie d'un décalage. Le facteur $\beta$ dit qu'environ 44\,\% des variations de $z$ se retrouvent dans le CDS, le reste étant du bruit propre au marché local ; le décalage $\alpha$ est un plancher de risque de crédit que le rendement local ne révèle pas. Le spread obtenu est un spread «\,équivalent CDS\,», que l'on convertit ensuite en $\lambda$ par la convention B (document~03).
+
+\section*{À quels pays l'appliquer}
+La relation n'a de sens que pour des pays qui ressemblent à l'Afrique du Sud du point de vue de la monnaie. Dans le cadre de la parité des pouvoirs d'achat, l'écart d'inflation \emph{est} la dépréciation attendue : une inflation basse et stable signale donc une monnaie sans dépréciation brutale, pour laquelle la conversion du document~04 est crédible. Un pays doit remplir quatre conditions sur 2010--2025 : une inflation moyenne d'au plus 10\,\%, un écart-type de l'inflation d'au plus 5 points, aucun défaut ni restructuration de sa dette, et aucune année où $z$ est négatif, signe d'une répression financière qui fausse le rendement local.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Pays & Inflation moyenne & Écart-type & Défaut ? & Années $z\le0$ & Retenu\\
+\midrule
+Afrique du Sud & 5,0\,\% & 1,1 & non & -- & référence\\
+Kenya & 6,6\,\% & 2,5 & non & 0 & \textbf{oui}\\
+Ouganda & 5,6\,\% & 4,5 & non & 0 & \textbf{oui}\\
+Égypte & 14,1\,\% & 8,1 & non & -- & non\\
+Nigeria & 15,5\,\% & 6,8 & non & 6 & non\\
+Zambie & 11,2\,\% & 4,5 & oui (2020) & 0 & non\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\sloppy Le nombre d'années où $z\le0$ est compté sur les années complètes de \f{local\_\allowbreak{}yield\_\allowbreak{}conversion.xlsx}, qui ne contient ni l'Afrique du Sud ni l'Égypte.\par}
+
+\begin{resultat}[Résultat]
+Le Kenya et l'Ouganda reçoivent des $\lambda$ générés pour 2013--2025. En convention B, le Kenya est en moyenne à 7,0\,\% (de 4,9 à 11,9\,\%) et l'Ouganda à 11,3\,\%. Ce sont des valeurs construites à partir d'une hypothèse, et non des spreads observés.
+\end{resultat}
+
+\section*{La limite de la méthode}
+La droite est estimée sur un seul pays, dont le $z$ moyen est d'environ 3 points. Elle convient au Kenya ($z$ moyen de 7,2 points), mais pour l'Ouganda, dont le $z$ va de 9 à 15 points, on l'extrapole bien au-delà des valeurs qui ont servi à l'estimer. L'Ouganda passe le filtre de justesse, avec un écart-type d'inflation de 4,5 points, et son $\lambda$ généré, le plus élevé de l'échantillon, contredit ses fondamentaux. Pour cette raison, il est retiré de l'estimation finale (document~06).
+
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[english]{babel}
+\babelprovide[import=fr,main]{french}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\newcommand{\LGD}{\mathrm{LGD}}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\VIX}{\mathrm{VIX}}
+\newcommand{\f}[1]{\texttt{#1}}
+\tcbset{
+  resbox/.style={colback=blue!4,colframe=blue!50!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+  warnbox/.style={colback=orange!8,colframe=orange!70!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+}
+\newtcolorbox{resultat}[1][]{resbox,title={#1}}
+\newtcolorbox{attention}[1][]{warnbox,title={#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{\textbf{01 -- Variables explicatives}\\[2pt]\large Le panel macroéconomique et le traitement des trous}
+\author{Projet «\,Gestion bancaire\,» -- Bank of Africa}
+\date{1\textsuperscript{er} novembre 2026}
+\begin{document}
+\maketitle
+
+\section*{Le panel}
+Le fichier \f{Donnees\_\allowbreak{}completes1.xlsx} contient, pour 25 pays et chaque année de 2010 à 2025, soit 400 couples pays-année, neuf indicateurs choisis parce qu'ils expliquent le risque de défaut d'un État. Ces 25 pays sont les 22 pays de l'univers retenu pour Bank of Africa, plus l'Égypte, qui sert à la calibration, et deux pays hors univers, le Botswana et la Namibie, qui n'enrichissent que l'ACP.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}lcL@{}}
+\toprule
+Variable & Effet attendu sur $\lambda$ & Source\\
+\midrule
+Dette publique (\% du PIB) & $+$ & FMI, World Economic Outlook\\
+Inflation (\%) & $+$ & FMI, WEO\\
+Croissance du PIB réel (\%) & $-$ & FMI, WEO\\
+Solde courant (\% du PIB) & $-$ & FMI, WEO\\
+Efficacité gouvernementale & $-$ & Banque mondiale, WGI (rang centile)\\
+Stabilité politique & $-$ & Banque mondiale, WGI (rang centile)\\
+État de droit & $-$ & Banque mondiale, WGI (rang centile)\\
+Créances en souffrance (NPL, \% des crédits) & $+$ & FMI, indicateurs de solidité financière\\
+Réserves de change (mois d'importations) & $-$ & Banque mondiale, WDI\\
+\bottomrule
+\end{tabularx}
+\end{center}
+S'y ajoute le VIX, moyenne annuelle de l'indice de volatilité implicite du S\&P 500. Il est identique pour tous les pays une année donnée : il ne décrit pas un pays mais le climat mondial d'aversion au risque, et c'est pourquoi il entre directement dans la régression sans passer par l'ACP.
+
+\section*{Les trous dans les données}
+Le fichier ne contient aucune case vide, mais seize séries pays-variable étaient entièrement manquantes et ont été remplies par la moyenne de la colonne sur les autres pays : le taux de NPL de sept pays (Bénin, Burkina Faso, Côte d'Ivoire, Égypte, Mali, Sénégal, Tunisie), les réserves des cinq pays de la zone franc de l'UEMOA, dont les réserves sont mises en commun, et la dette de quatre pays (RD Congo, Égypte, Éthiopie, Tanzanie). Une série remplie de cette façon se retrouve exactement au centre de la variable une fois les données centrées-réduites : elle n'apporte aucune information, mais elle ne fausse pas non plus le classement, ce qui est acceptable pour un pays dont on se contente de prédire $\lambda$.
+
+Ce n'est pas acceptable pour l'Égypte, qui sert à estimer le modèle : avec une dette fictive de 46,6\,\% du PIB, l'Égypte apparaissait comme un pays peu endetté. Ses deux séries ont donc été remplacées par les valeurs publiées. La dette vient du FMI (WEO), la même source que le reste de la colonne ; elle va de 69,6 à 97,8\,\% du PIB. Le taux de NPL vient d'Oxford Business Group pour 2010, de la Banque mondiale pour 2011--2015 et des indicateurs de fin d'année de la Banque centrale d'Égypte pour 2016--2025 ; il baisse de 13,6\,\% en 2010 à 1,9\,\% en 2025. Les valeurs et leurs sources sont dans \f{Regression/\allowbreak{}inputs/\allowbreak{}egypt\_\allowbreak{}debt\_\allowbreak{}npl.csv} et \f{SOURCES.md}.
+
+Les quatorze séries encore remplies concernent des pays sans $\lambda$ observé. Elles rapprochent ces pays du centre de l'ACP, donc de la moyenne des prédictions ; si l'un d'eux devient prioritaire pour la banque, c'est la première donnée à compléter.
+
+\section*{Une remarque sur la gouvernance}
+Les indicateurs de gouvernance de la Banque mondiale existent sous deux formes, une estimation centrée sur zéro et un rang centile de 0 à 100. Le fichier contient les rangs centiles. Comme l'ACP centre et réduit chaque variable, l'échelle ne change rien au calcul, mais il faut le préciser dans la présentation.
+
+\end{document}

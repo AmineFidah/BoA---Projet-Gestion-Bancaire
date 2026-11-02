@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[english]{babel}
+\babelprovide[import=fr,main]{french}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\newcommand{\LGD}{\mathrm{LGD}}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\VIX}{\mathrm{VIX}}
+\newcommand{\f}[1]{\texttt{#1}}
+\tcbset{
+  resbox/.style={colback=blue!4,colframe=blue!50!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+  warnbox/.style={colback=orange!8,colframe=orange!70!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+}
+\newtcolorbox{resultat}[1][]{resbox,title={#1}}
+\newtcolorbox{attention}[1][]{warnbox,title={#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{\textbf{06 -- ACP, régression et prédictions}\\[2pt]\large Le modèle final}
+\author{Projet «\,Gestion bancaire\,» -- Bank of Africa}
+\date{1\textsuperscript{er} novembre 2026}
+\begin{document}
+\maketitle
+
+\section*{L'ACP : deux axes}
+Les neuf variables du document~01 sont corrélées entre elles, et les trois indicateurs de gouvernance le sont presque parfaitement. Avec si peu de pays de calibration, on ne peut pas toutes les mettre dans la régression ; une analyse en composantes principales normée, menée sur les 400 couples pays-année, les résume en quelques axes non corrélés. On garde les axes dont la valeur propre dépasse le seuil de Marchenko--Pastur, $(1+\sqrt{p/n})^2=(1+\sqrt{9/400})^2=1{,}32$, qui est la plus grande valeur propre qu'on obtiendrait avec des variables indépendantes, donc par pur bruit. Deux axes le dépassent (2,85 et 1,47) ; le troisième (1,26) non, et il dégrade d'ailleurs les prédictions quand on l'ajoute.
+
+Le premier axe (32\,\% de la variance) mesure la \textbf{qualité des institutions} : il est très corrélé à l'état de droit (0,93), à l'efficacité gouvernementale (0,92) et à la stabilité politique (0,82). Le second (16\,\%) mesure la \textbf{tension budgétaire et bancaire} : il croît avec la dette (0,76) et les créances en souffrance (0,45) et décroît avec la croissance ($-0{,}69$). Le cercle des corrélations est dans \f{Regression/\allowbreak{}pca\_\allowbreak{}var\_\allowbreak{}dim12\_\allowbreak{}final.png}.
+\begin{center}
+\includegraphics[width=0.62\textwidth]{../Regression/pca_var_dim12_final.png}
+\end{center}
+
+\section*{La régression}
+On relie le logarithme de $\lambda$ aux deux axes et au VIX, par moindres carrés ordinaires sur les pays dont on connaît $\lambda$ :
+\[
+\log\lambda_{it}=a+b_1\,\PC_{1,it}+b_2\,\PC_{2,it}+c\,\VIX_t+\varepsilon_{it}.
+\]
+Le logarithme garde $\lambda$ positif et rend les effets proportionnels. Le modèle n'a pas d'effet fixe par pays : un pays n'y entre que par ses fondamentaux, ce qui permet justement de l'appliquer à des pays absents de l'estimation.
+
+\section*{Le retrait de l'Ouganda}
+Estimé sur les quatre pays, le modèle donnait à l'axe de tension budgétaire un coefficient négatif, contraire à l'intuition. La cause est l'Ouganda : il a les meilleurs fondamentaux de l'échantillon sur cet axe (en moyenne sur 2013--2025, dette de 39\,\% du PIB, inflation de 4,1\,\%, croissance de 5,1\,\%), mais le $\lambda$ généré le plus élevé (11,3\,\%, au-dessus de l'Égypte), alors que les trois autres pays prédisent 6,2\,\% pour des fondamentaux comme les siens. Avec quatre pays seulement, ce point extrême suffit à renverser la pente. Comme sa valeur vient d'une extrapolation (document~05) et non d'un prix observé, l'Ouganda est retiré de l'estimation ; il est ensuite prédit comme les autres pays.
+
+\section*{Le modèle final}
+L'estimation porte sur 39 couples pays-année : l'Afrique du Sud (16 années de CDS), l'Égypte (10 années de CDS) et le Kenya (13 années générées).
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Terme & Coefficient & Erreur-type & $p$ & Effet sur $\lambda$ de $+1$\\
+\midrule
+Constante & $-2{,}811$ & 0,177 & $<0{,}001$ & --\\
+PC1, institutions & $-0{,}391$ & 0,045 & $<0{,}001$ & $-32\,\%$\\
+PC2, tension budgétaire & $+0{,}081$ & 0,064 & 0,21 & $+8{,}5\,\%$\\
+VIX & $+0{,}0073$ & 0,0096 & 0,45 & $+0{,}7\,\%$ par point\\
+\bottomrule
+\end{tabular}
+\end{center}
+Les institutions portent le modèle : un point de plus sur le premier axe réduit $\lambda$ d'un tiers. Les deux autres termes ont le signe attendu mais ne sont pas significatifs. Le modèle explique 71\,\% de la variance de $\log\lambda$. Surtout, il prédit bien un pays qu'il n'a pas vu : quand on retire un pays, qu'on réestime et qu'on le prédit, l'erreur est inférieure de 44\,\% à celle d'un modèle sans variable, et ce pour chacun des trois pays. Le coefficient des institutions reste négatif quel que soit le pays retiré ($-0{,}20$ sans l'Afrique du Sud).
+
+\section*{Les prédictions}
+Pour un pays $j$, on calcule $\hat\lambda_j=\exp(\hat a+\hat b_1\PC_{1,j}+\hat b_2\PC_{2,j}+\hat c\,\VIX)$ et $\PD_j=1-e^{-\hat\lambda_j}$. Comme la prédiction est incertaine, on y joint une borne prudente, unilatérale à 95\,\%, qui s'élargit quand le pays s'éloigne des pays de calibration :
+\[
+\lambda_j^{\mathrm{haut}}=\exp\!\Big(x_0^\top\hat\beta+1{,}645\,\hat\sigma\sqrt{1+x_0^\top(X^\top X)^{-1}x_0}\Big).
+\]
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{\hspace{1.4em}}lccc@{}}
+\toprule
+Pays & $\hat\lambda$ & PD & $\lambda^{\mathrm{haut}}$ & Pays & $\hat\lambda$ & PD & $\lambda^{\mathrm{haut}}$\\
+\midrule
+Botswana & 2,1\,\% & 2,1\,\% & 3,4\,\% & Ouganda & 6,4\,\% & 6,2\,\% & 10,4\,\%\\
+Sénégal & 3,6\,\% & 3,5\,\% & 5,8\,\% & Égypte & 7,5\,\% & 7,2\,\% & 11,9\,\%\\
+Afrique du Sud & 4,0\,\% & 3,9\,\% & 6,3\,\% & Éthiopie & 11,4\,\% & 10,8\,\% & 19,3\,\%\\
+Ghana & 5,6\,\% & 5,4\,\% & 8,9\,\% & Nigeria & 13,7\,\% & 12,8\,\% & 22,4\,\%\\
+Kenya & 6,0\,\% & 5,8\,\% & 9,6\,\% & Mali & 18,6\,\% & 17,0\,\% & 32,8\,\%\\
+ & & & & RD Congo & 22,0\,\% & 19,8\,\% & 40,2\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Le tableau complet des 25 pays est dans \f{Regression/\allowbreak{}model\_\allowbreak{}summary\_\allowbreak{}final.xlsx}. Onze pays, dont le Nigeria, le Mali et la RD Congo, ont un score institutionnel hors de l'étendue des pays de calibration : leur $\lambda$ est une extrapolation, et c'est pour eux que la borne $\lambda^{\mathrm{haut}}$ doit servir dans les scénarios de stress. Pour le Ghana, la Zambie et l'Éthiopie, qui ont fait défaut ou restructuré récemment, la prédiction décrit un pays aux mêmes fondamentaux et non leur situation de détresse.
+
+\begin{attention}[Limites à garder en tête]
+Le modèle repose sur trois pays, dont un généré : ajouter un pays avec un CDS ou un spread d'Eurobond observé est la meilleure façon de le renforcer. Les années d'un même pays se ressemblent, ce qui rend les erreurs-types classiques optimistes, et avec trois pays on ne peut pas les corriger par pays ; la validation en retirant un pays est donc le vrai contrôle. Enfin, les $\lambda$ sont risque-neutres et légèrement prudents.
+\end{attention}
+
+\end{document}

@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[english]{babel}
+\babelprovide[import=fr,main]{french}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\newcommand{\LGD}{\mathrm{LGD}}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\VIX}{\mathrm{VIX}}
+\newcommand{\f}[1]{\texttt{#1}}
+\tcbset{
+  resbox/.style={colback=blue!4,colframe=blue!50!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+  warnbox/.style={colback=orange!8,colframe=orange!70!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+}
+\newtcolorbox{resultat}[1][]{resbox,title={#1}}
+\newtcolorbox{attention}[1][]{warnbox,title={#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{\textbf{03 -- Eurobonds : conventions A et B}\\[2pt]\large Du spread obligataire à l'intensité de défaut}
+\author{Projet «\,Gestion bancaire\,» -- Bank of Africa}
+\date{1\textsuperscript{er} novembre 2026}
+\begin{document}
+\maketitle
+
+\section*{Le cadre}
+Une Eurobond souveraine est une obligation émise en dollars par un État, qui peut donc faire défaut sur elle. Son rendement $y$ dépasse le taux sans risque $r$ du Trésor américain de même maturité, et l'écart $z=y-r$ rémunère le risque de défaut. Pour en tirer $\lambda$, on représente l'obligation par un zéro-coupon de nominal 1 et de maturité $T=5$ ans, on suppose $\lambda$ et $r$ constants, et on suppose qu'en cas de défaut le porteur récupère $R=1-\LGD=40\,\%$ du nominal. Reste à dire quand ce recouvrement est payé, et c'est ce qui sépare les deux conventions.
+
+\section*{Convention A : recouvrement payé à l'échéance}
+Si le recouvrement est payé à la date $T$, le porteur reçoit $R$ dans tous les cas, plus $1-R$ si l'État a survécu. Le prix vaut alors $P_A=e^{-rT}\big[R+(1-R)e^{-\lambda T}\big]$, et en écrivant $P_A=e^{-yT}$ on obtient une formule fermée qui ne dépend que de l'écart $z$ :
+\[
+\lambda_A=-\frac1T\ln\!\left[\frac{e^{-zT}-R}{1-R}\right]\approx\frac{z}{\LGD}.
+\]
+
+\section*{Convention B : recouvrement payé au défaut}
+Dans la réalité, le recouvrement est payé lors du défaut, ou de la restructuration qui le suit, et non à l'échéance. Il faut alors l'actualiser à la date aléatoire du défaut, ce qui donne
+\[
+P_B(\lambda)=e^{-(r+\lambda)T}+\frac{R\lambda}{r+\lambda}\Big(1-e^{-(r+\lambda)T}\Big)=e^{-yT}.
+\]
+Cette équation n'a pas de solution fermée, mais comme $P_B$ décroît strictement avec $\lambda$, une recherche numérique par dichotomie donne une solution unique, qui existe tant que le prix reste au-dessus du recouvrement. Pour un petit spread, on retrouve $z\approx\lambda\,\LGD_{\mathrm{eff}}$ avec $\LGD_{\mathrm{eff}}=1-R\,(e^{rT}-1)/(rT)$, plus petit que $\LGD$ : un recouvrement reçu plus tôt vaut plus, donc le même spread correspond à davantage de défauts.
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Spread $z$ (avec $r=4\,\%$, $T=5$, $R=0{,}4$) & 100 pb & 300 pb & 600 pb\\
+\midrule
+$\lambda$, convention A & 1,70\,\% & 5,28\,\% & 11,31\,\%\\
+$\lambda$, convention B & 1,83\,\% & 5,78\,\% & 12,66\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Ce que la convention B change}
+La convention B est retenue. Elle relève le niveau des $\lambda$ tirés d'un spread obligataire, ici de 1 à 12\,\% selon l'année. L'écart dépend du taux sans risque, car plus $r$ est élevé, plus le fait de recevoir le recouvrement tôt compte : il est faible en 2020--2021, quand le taux américain était proche de 0,5\,\%, et maximal en 2023--2025, quand il dépassait 4\,\%. La convention exige donc de connaître $r$ séparément de $z$, et la condition d'existence devient «\,prix supérieur au recouvrement\,». Comme seule une partie de l'échantillon est concernée, les coefficients de la régression bougent un peu, au lieu d'être simplement décalés : dans le modèle final, le coefficient de l'axe des institutions passe de $-0{,}377$ en convention A à $-0{,}391$ en convention B, et la prédiction pour le Mali de 17,1 à 18,6\,\%.
+
+\section*{Ce qu'elle ne change pas}
+Elle ne touche pas aux pays qui ont un CDS : pour un CDS, $\lambda=s/\LGD$ est déjà le modèle «\,recouvrement au défaut\,» (document~02), puisqu'un CDS ne rembourse aucun nominal. Elle ne change ni l'ACP, ni le choix des variables, ni le sens des résultats : les signes des coefficients restent les mêmes, et le classement des pays aussi, à quelques permutations près entre pays proches.
+
+\begin{attention}[Une nuance pour les spreads générés]
+Le spread du Kenya utilisé ici n'est pas celui d'une vraie Eurobond, mais un spread recalé sur le CDS sud-africain (documents~04 et~05). Strictement, un spread «\,équivalent CDS\,» se convertit par $s/\LGD$. Cette variante donnerait des $\lambda$ plus bas (Mali : 15,1\,\%) et des conclusions identiques ; la convention B est gardée comme choix prudent.
+\end{attention}
+
+\end{document}

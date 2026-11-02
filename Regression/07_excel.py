@@ -1,6 +1,6 @@
 """Step 7: final model workbook, same layout and style as data/reference_R/model_summary.xlsx.
 
-Writes results/model_summary_final.xlsx. Live formulas:
+Writes Regression/model_summary_final.xlsx (top of the folder). Live formulas:
 - coefficients, OLS standard errors, R2, sigma, F come from LINEST on the 'Training fit' sheet;
 - fitted values, residuals, predictions, PD, upper bounds, LOCO RMSEs and ratios are formulas.
 Blue cells are values computed in Python (LOCO refits, leverage, VIF, PCA, robustness variants).
@@ -14,7 +14,7 @@ from openpyxl.comments import Comment
 from openpyxl.styles import Alignment, Font, PatternFill
 import lib
 
-OUTF = os.path.join(lib.OUT, "model_summary_final.xlsx")
+OUTF = os.path.join(lib.HERE, "model_summary_final.xlsx")   # final deliverable, top of Regression/
 NAVY = PatternFill("solid", fgColor="1F3864")
 GEN = PatternFill("solid", fgColor="FFF2CC")
 H = Font(name="Cambria", size=11, bold=True, color="FFFFFF")
@@ -127,7 +127,7 @@ put(ws, f"D{rL}", f"=SQRT(SUMPRODUCT(D22:D{rL - 1}^2*B22:B{rL - 1})/$B$12)", "0.
 put(ws, f"A{rL + 1}", "Error reduction vs benchmark")
 put(ws, f"C{rL + 1}", f"=1-C{rL}/D{rL}", "0.0%")
 put(ws, f"A{rL + 2}", "* Benchmark: no variables, predicts the mean log λ of the other countries. LOCO predictions "
-                      "(column L of 'Training fit') come from refits in regression_check/04_regression.py.", font=NOTE)
+                      "(column L of 'Training fit') come from refits in Regression/04_regression.py.", font=NOTE)
 
 r0 = rL + 4
 put(ws, f"A{r0}", "Variance inflation factors (collinearity)", font=SUB)
@@ -136,7 +136,7 @@ for i, v in enumerate(["PC1", "PC2", "VIX"]):
     put(ws, f"B{r0 + 1 + i}", float(stats[f"VIF_{v}"]), "0.00", INP)
 
 r1 = r0 + 5
-put(ws, f"A{r1}", "Cross-check with regression_check/04_regression.py (Python)", font=SUB)
+put(ws, f"A{r1}", "Cross-check with Regression/04_regression.py (Python)", font=SUB)
 hdr(ws, r1 + 1, ["Term", "Python estimate", "LINEST − Python"])
 for i, (t, _) in enumerate(terms):
     r = r1 + 2 + i
@@ -193,10 +193,10 @@ ws3 = wb.create_sheet("Predictions 2025")
 widths(ws3, {"A": 18, "B": 9, "C": 9, "D": 8, "E": 12, "F": 11, "G": 10, "H": 13, "I": 12, "J": 13, "K": 16, "L": 14})
 put(ws3, "A1", "Predicted λ for all 25 countries, 2025 (formulas use the coefficients on Model summary)",
     font=Font(name="Cambria", size=12, bold=True))
-put(ws3, "A2", "Upper bound: 90% one-sided prediction bound, λ_high = exp(fit + 1.645·σ·√(1 + x₀ᵀ(XᵀX)⁻¹x₀)); "
+put(ws3, "A2", "Upper bound: 95% one-sided prediction bound (1.645 = 95% normal quantile), λ_high = exp(fit + 1.645·σ·√(1 + x₀ᵀ(XᵀX)⁻¹x₀)); "
                "leverage term computed from the training design. Uganda (excluded) is predicted out of sample.")
 hdr(ws3, 4, ["Country", "PC1", "PC2", "VIX", "Predicted log λ", "Predicted λ", "1-year PD", "x₀ᵀ(XᵀX)⁻¹x₀",
-             "λ high (90%)", "Observed λ 2025", "In training?", "PC1 outside training range?"])
+             "λ high (95%, one-sided)", "Observed λ 2025", "In training?", "PC1 outside training range?"])
 ws3.freeze_panes = "A5"
 for i, rr in pred.reset_index(drop=True).iterrows():
     r = 5 + i
@@ -241,7 +241,7 @@ put(ws4, "A26", "Egypt: public debt (IMF WEO) and NPL (World Bank GFDD, Central 
 # =========================================================== Robustness
 ws5 = wb.create_sheet("Robustness")
 widths(ws5, {"A": 46, **{c: 10 for c in "BCDEFGHIJKLMNOPQRS"}})
-put(ws5, "A1", "One change at a time (regression_check/06_sensitivity.py). E is the final model.", font=SUB)
+put(ws5, "A1", "One change at a time (Regression/06_sensitivity.py). E is the final model.", font=SUB)
 cols = ["Variant", "n", "Countries", "b₁ (PC1)", "b₂ (PC2)", "b₃ (PC3)", "c (VIX)", "σ", "R²",
         "LOCO RMSE model", "LOCO RMSE benchmark", "Error reduction", "b₁ without S. Africa",
         "λ 2025 Kenya", "λ 2025 Egypt", "λ 2025 Uganda", "λ 2025 Nigeria", "λ 2025 Mali", "λ 2025 DR Congo"]
@@ -266,15 +266,15 @@ for i, rr in sens.iterrows():
 ws6 = wb.create_sheet("Notes")
 ws6.column_dimensions["A"].width = 120
 notes = [
-    "Final model of the default intensity λ (Bank of Africa project). Produced by regression_check/07_excel.py from the outputs of steps 01-06.",
+    "Final model of the default intensity λ (Bank of Africa project). Produced by Regression/07_excel.py from the outputs of steps 01-06.",
     "Black = formula; blue = value computed in Python (LOCO refits, leverage, VIF, PCA, robustness); yellow rows = generated λ.",
     "Coefficients, OLS standard errors, σ, R² and F are computed in the sheet with LINEST on 'Training fit' (cross-check against Python on Model summary).",
     "λ: South Africa and Egypt from 5y CDS (annual level = geometric midpoint √(min·max), λ = s/LGD, LGD = 60%; Egypt 2020-21 interpolated).",
     "Kenya: generated spread s = 0.826 + 0.441·z (South Africa mapping, lambda_panel.xlsx), converted to λ with recovery paid at default "
     "(Docs/lambda_eurobond_accurate.pdf): exp(-(r+s)T) = exp(-(r+λ)T) + Rλ/(r+λ)·(1 - exp(-(r+λ)T)), T = 5, R = 0.4, r = US 5y Treasury.",
     f"Uganda excluded: its generated λ ({ug.loc['Uganda','lam']:.1%} on average, highest of the sample) contradicts its fundamentals (lowest debt and inflation) "
-    "and on its own reversed the sign of PC2; see regression_check/results/04_uganda_diagnostics.csv.",
-    "Egypt public debt and NPL: published values replace the column-mean fill of Donnees_completes1.xlsx (sources in regression_check/inputs/SOURCES.md).",
+    "and on its own reversed the sign of PC2; see Regression/results/04_uganda_diagnostics.csv.",
+    "Egypt public debt and NPL: published values replace the column-mean fill of Donnees_completes1.xlsx (sources in Regression/inputs/SOURCES.md).",
     "PCA: normalised, 9 macro variables, 400 country-years (25 countries × 2010-2025); K = 2 axes kept by the Marchenko-Pastur threshold (1+√(p/n))².",
     "All λ are risk-neutral (they include a risk premium). PD (1 year) = 1 - exp(-λ). λ predicted = exp(fit), i.e. the median; mean = ×exp(σ²/2).",
     "Clustered standard errors are not reported (3 clusters < 4 coefficients). OLS p values overstate precision because years of a country are correlated.",
@@ -285,4 +285,4 @@ for i, t in enumerate(notes):
     ws6[f"A{i + 1}"].alignment = Alignment(wrap_text=True, vertical="top")
 
 wb.save(OUTF)
-print("  -> results/model_summary_final.xlsx (recalculate before reading values)")
+print("  -> model_summary_final.xlsx (top of Regression/; recalculate before reading values)")

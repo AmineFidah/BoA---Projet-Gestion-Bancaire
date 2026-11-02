@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[english]{babel}
+\babelprovide[import=fr,main]{french}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\newcommand{\LGD}{\mathrm{LGD}}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\VIX}{\mathrm{VIX}}
+\newcommand{\f}[1]{\texttt{#1}}
+\tcbset{
+  resbox/.style={colback=blue!4,colframe=blue!50!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+  warnbox/.style={colback=orange!8,colframe=orange!70!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+}
+\newtcolorbox{resultat}[1][]{resbox,title={#1}}
+\newtcolorbox{attention}[1][]{warnbox,title={#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{\textbf{02 -- CDS souverains}\\[2pt]\large Du CDS annuel à l'intensité de défaut}
+\author{Projet «\,Gestion bancaire\,» -- Bank of Africa}
+\date{1\textsuperscript{er} novembre 2026}
+\begin{document}
+\maketitle
+
+\section*{Les données}
+Un CDS souverain à 5 ans est une assurance contre le défaut d'un État : l'acheteur paie chaque année une prime $s$, exprimée en points de base du nominal, et reçoit la perte en cas de défaut. Parmi les pays africains, seuls l'Afrique du Sud et l'Égypte ont un CDS dans la base utilisée (worldgovernmentbonds.com, qui cite Investing.com). Pour chaque année, le site donne trois nombres : la dernière cotation, le minimum et le maximum.
+
+\section*{Le niveau annuel : le point milieu géométrique}
+La régression a besoin d'un seul nombre par pays et par année. La dernière cotation est un mauvais choix, car une seule séance peut être loin du niveau typique de l'année : l'Égypte a fini 2025 à son minimum, 271 pb, après un pic à 813 pb en avril. On retient donc le point milieu géométrique du minimum et du maximum,
+\[
+\tilde s=\sqrt{s^{\min}\,s^{\max}} .
+\]
+Le choix a été testé sur les 17 années complètes de l'Afrique du Sud, en comparant chaque estimateur à la moyenne géométrique des valeurs hebdomadaires : l'erreur typique est de 22,5\,\% pour la dernière cotation, de 8,4\,\% pour la moyenne des trois nombres, et de 5,5\,\% pour le point milieu géométrique. La moyenne est géométrique plutôt qu'arithmétique parce que les spreads varient en proportion : passer de 200 à 400 pb est un mouvement de même ampleur que passer de 400 à 800 pb, et la moyenne arithmétique serait tirée vers le haut par les pics. En 2009 en Afrique du Sud, par exemple (minimum 114 pb, maximum 520 pb), le milieu arithmétique vaut 317 pb et le milieu géométrique 243 pb.
+
+L'estimateur suppose que l'année est entièrement couverte. La première année de chaque série est donc écartée, et pour l'Égypte, dont 2020 s'arrête en septembre et 2021 manque, les deux années sont interpolées en logarithme entre 2019 et 2022 (453 et 621 pb). La valeur égyptienne de 2022 est à recouper, la cotation semblant figée pendant plusieurs semaines.
+
+\section*{Du spread à l'intensité de défaut}
+Avec une intensité de défaut constante $\lambda$, la jambe prime d'un CDS (la prime $s$ payée tant que l'État survit) et la jambe protection (la perte $\LGD$ payée au défaut, qui survient au taux $\lambda$) sont pondérées par le même facteur d'actualisation et de survie $\int_0^T e^{-(r+\lambda)t}dt$. L'égalité des deux jambes donne donc exactement
+\[
+s=\lambda\,\LGD \quad\Longrightarrow\quad \lambda=\frac{s}{\LGD},\qquad \PD=1-e^{-\lambda},
+\]
+avec $\LGD=60\,\%$. Cette relation n'est pas une approximation pour un CDS à prime continue ; la correction discutée dans le document~03 ne concerne que les obligations, qui remboursent un nominal à l'échéance.
+
+\begin{resultat}[Ce que donnent les CDS]
+L'Afrique du Sud a un $\lambda$ compris entre 2,4 et 4,8\,\% sur 2010--2025 (16 années), et l'Égypte entre 5,2 et 17,4\,\% sur 2016--2025 (8 années observées et 2 interpolées). Ce sont les 26 observations de marché du modèle.
+\end{resultat}
+
+\end{document}

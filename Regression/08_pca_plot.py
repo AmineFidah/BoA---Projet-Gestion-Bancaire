@@ -1,10 +1,10 @@
 """Step 8: correlation circle of the final model's PCA, Dim 1 vs Dim 2 (the K = 2 axes kept).
 
-Same reading as Data/pca_var_dim12.png (FactoMineR / factoextra) but for the PCA actually used
+Same reading as Regression_Deprecated/pca_var_dim12.png (FactoMineR / factoextra) but for the PCA actually used
 by the final model (Egypt debt and NPL corrected). Arrow = correlation of the variable with
 each axis; colour = contribution of the variable to the Dim 1-2 plane (%), computed as in
 factoextra: contrib_j = (mu1 * 100 v_j1^2 + mu2 * 100 v_j2^2) / (mu1 + mu2).
-Writes results/pca_var_dim12_final.png.
+Writes Regression/pca_var_dim12_final.png (top of the folder).
 """
 import os
 import matplotlib
@@ -67,7 +67,7 @@ fig.text(0.02, 0.012, f"Normalised PCA, 9 macro variables, 400 country-years (25
          f"Axes kept by Marchenko–Pastur: eigenvalues {mu[0]:.2f} and {mu[1]:.2f} > threshold {lib.mp_threshold(400, 9):.3f}.",
          fontsize=8, color=INK2, va="bottom")
 fig.tight_layout(rect=(0, 0.05, 1, 1))
-out = os.path.join(lib.OUT, "pca_var_dim12_final.png")
+out = os.path.join(lib.HERE, "pca_var_dim12_final.png")   # final deliverable, top of Regression/
 fig.savefig(out, facecolor=fig.get_facecolor())
 print("  contributions to Dim 1-2 (%):", dict(zip(lib.SHORT, np.round(contrib, 1))))
-print("  -> results/pca_var_dim12_final.png")
+print("  -> pca_var_dim12_final.png (top of Regression/)")

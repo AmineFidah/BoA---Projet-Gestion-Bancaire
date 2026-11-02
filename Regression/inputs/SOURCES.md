@@ -1,7 +1,7 @@
 # Sources of egypt_debt_npl.csv
 
 Replaces the column-mean fill of Egypt's public debt (46.61, all years) and NPL ratio
-(8.24, all years) in Data/Donnees_completes1.xlsx. Values copied by hand on 1 Nov 2026.
+(8.24, all years) in Donnees_completes1.xlsx (BoA/Regression_Deprecated, copy in data/). Values copied by hand on 1 Nov 2026.
 
 Public debt, % of GDP: IMF World Economic Outlook, GGXWDG_NGDP, DataMapper API
 https://www.imf.org/external/datamapper/api/v2/GGXWDG_NGDP (country EGY).

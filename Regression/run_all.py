@@ -1,5 +1,5 @@
 """Run steps 1-8 in order and keep the full console output in results/report.txt.
-Usage (from any folder):  python3 regression_check/run_all.py
+Usage (from any folder):  python3 Regression/run_all.py
 """
 import glob
 import os

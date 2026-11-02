@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[english]{babel}
+\babelprovide[import=fr,main]{french}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\newcommand{\LGD}{\mathrm{LGD}}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\VIX}{\mathrm{VIX}}
+\newcommand{\f}[1]{\texttt{#1}}
+\tcbset{
+  resbox/.style={colback=blue!4,colframe=blue!50!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+  warnbox/.style={colback=orange!8,colframe=orange!70!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+}
+\newtcolorbox{resultat}[1][]{resbox,title={#1}}
+\newtcolorbox{attention}[1][]{warnbox,title={#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{\textbf{Intensité de défaut souveraine}\\[2pt]\large Vue d'ensemble du pipeline}
+\author{Projet «\,Gestion bancaire\,» -- Bank of Africa}
+\date{1\textsuperscript{er} novembre 2026}
+\begin{document}
+\maketitle
+
+\section*{Objectif}
+Pour décider où Bank of Africa doit développer son activité, il faut pour chaque pays une intensité de défaut souveraine $\lambda$, d'où l'on tire la probabilité de défaut à un an $\PD=1-e^{-\lambda}$. Le marché ne donne cette information directement que pour très peu de pays africains. Le pipeline la mesure là où c'est possible, relie ce qu'il mesure aux fondamentaux des pays, puis s'en sert pour estimer $\lambda$ partout ailleurs.
+
+\section*{Le pipeline, étape par étape}
+Le point de départ est un panel de \textbf{variables explicatives} : neuf indicateurs macroéconomiques, institutionnels et bancaires pour 25 pays sur 2010--2025, auxquels s'ajoute le VIX comme mesure de l'aversion mondiale au risque. Quelques séries manquaient entièrement ; elles ont été complétées, et celles de l'Égypte remplacées par les valeurs publiées parce que l'Égypte sert à la calibration (document~01).
+
+Du côté du risque observé, seuls l'Afrique du Sud et l'Égypte ont un \textbf{CDS souverain} coté et accessible. Pour chaque année, on résume le CDS par le point milieu géométrique de son minimum et de son maximum, plus fiable que la dernière cotation, puis on en déduit $\lambda=s/\LGD$ (document~02).
+
+Pour les autres pays, la source naturelle serait le spread d'une \textbf{Eurobond}, une obligation souveraine émise en dollars. Le passage d'un spread obligataire à $\lambda$ dépend de la date à laquelle on suppose que le recouvrement est payé : à l'échéance (convention A) ou au moment du défaut (convention B). La convention B, plus réaliste, est retenue (document~03).
+
+Les historiques de spreads d'Eurobonds n'étant pas accessibles gratuitement, on part en réalité des rendements des \textbf{obligations d'État en monnaie locale}, qui ne sont pas des Eurobonds. La parité des pouvoirs d'achat permet de retirer la dépréciation attendue de la monnaie et de construire un spread en dollars artificiel, une sorte d'Eurobond synthétique (document~04).
+
+Ce spread artificiel ne mesure pas seulement le risque de défaut. On le \textbf{recale sur l'Afrique du Sud}, le seul pays où il suit bien le CDS : une droite (un facteur d'échelle et un décalage) transforme le spread artificiel en spread «\,équivalent CDS\,». On ne l'applique qu'aux pays dont la monnaie ne connaît ni inflation élevée ni dépréciation brutale, soit le Kenya et l'Ouganda ; leurs spreads sont ensuite convertis en $\lambda$ par la convention B (document~05).
+
+Enfin, une \textbf{ACP} résume les neuf variables en deux axes, et une \textbf{régression} relie $\log\lambda$ à ces deux axes et au VIX sur les pays calibrés. L'Ouganda, dont la valeur générée contredit les fondamentaux, en est retiré. Le modèle estimé donne $\lambda$, la PD et une borne prudente pour les 25 pays (document~06).
+
+\section*{Documents et fichiers}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}lLl@{}}
+\toprule
+Document & Contenu & Code (\f{Regression/\allowbreak{}})\\
+\midrule
+01 & Variables explicatives et traitement des données manquantes & \f{02\_\allowbreak{}macro.py}\\
+02 & CDS : niveau annuel et intensité de défaut & \f{01\_\allowbreak{}lambda.py}\\
+03 & Eurobonds : conventions de recouvrement A et B & \f{lib.py}\\
+04 & Obligations en monnaie locale et parité des pouvoirs d'achat & \f{01\_\allowbreak{}lambda.py}\\
+05 & Recalage sur l'Afrique du Sud et filtre de similarité & \f{01\_\allowbreak{}lambda.py}\\
+06 & ACP, régression, retrait de l'Ouganda, prédictions & \f{03} à \f{08}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Les résultats finaux sont dans \f{Regression/\allowbreak{}model\_\allowbreak{}summary\_\allowbreak{}final.xlsx} et \f{Regression/\allowbreak{}pca\_\allowbreak{}var\_\allowbreak{}dim12\_\allowbreak{}final.png}. Tous les calculs sont détaillés dans \f{Docs/\allowbreak{}regression\_\allowbreak{}lambda\_\allowbreak{}\_\allowbreak{}CDS.pdf}.
+
+\section*{Hypothèses communes}
+L'intensité de défaut est supposée constante sur l'horizon, et le taux de perte en cas de défaut fixé à $\LGD=60\,\%$ (recouvrement $R=40\,\%$) pour tous les pays. Les $\lambda$ tirés des prix de marché sont risque-neutres : ils contiennent une prime de risque et surestiment donc un peu la fréquence réelle des défauts, ce qui constitue un biais prudent pour la banque.
+
+\begin{attention}[Ce que ces documents corrigent dans \f{Docs/\allowbreak{}}]
+L'ACP garde deux axes selon le critère de Marchenko--Pastur, et non selon celui de Kaiser, qui en garderait trois (\f{pipeline\_\allowbreak{}BoA\_\allowbreak{}3.pdf}). Seuls l'Afrique du Sud et l'Égypte ont un CDS dans les données, et non le Kenya, le Nigeria ou l'Angola ; la calibration repose donc sur trois pays, et non sur une quinzaine (\f{selection\_\allowbreak{}pays\_\allowbreak{}BoA.pdf}). Pour un CDS, $\lambda=s/\LGD$ est exact, et non une approximation (\f{lambda\_\allowbreak{}eurobond\_\allowbreak{}accurate.pdf}). Enfin, la borne $\lambda^{\mathrm{haut}}$ est une borne unilatérale à 95\,\%, et non à 90\,\%.
+\end{attention}
+
+\end{document}

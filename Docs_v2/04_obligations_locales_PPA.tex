@@ -1,0 +1,58 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[english]{babel}
+\babelprovide[import=fr,main]{french}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\newcommand{\LGD}{\mathrm{LGD}}
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\PC}{\mathrm{PC}}
+\newcommand{\VIX}{\mathrm{VIX}}
+\newcommand{\f}[1]{\texttt{#1}}
+\tcbset{
+  resbox/.style={colback=blue!4,colframe=blue!50!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+  warnbox/.style={colback=orange!8,colframe=orange!70!black,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt},
+}
+\newtcolorbox{resultat}[1][]{resbox,title={#1}}
+\newtcolorbox{attention}[1][]{warnbox,title={#1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\title{\textbf{04 -- Obligations en monnaie locale}\\[2pt]\large Un spread en dollars artificiel par la parité des pouvoirs d'achat}
+\author{Projet «\,Gestion bancaire\,» -- Bank of Africa}
+\date{1\textsuperscript{er} novembre 2026}
+\begin{document}
+\maketitle
+
+\section*{Pourquoi des obligations locales}
+Pour mesurer le risque d'un pays sans CDS, il faudrait les historiques de spreads de ses Eurobonds, qui ne sont pas accessibles gratuitement. Ce qui l'est, ce sont les rendements à 5 ans des obligations d'État \emph{en monnaie locale}, cotés quotidiennement sur Investing.com pour le Kenya, l'Ouganda, le Nigeria et la Zambie. Il faut insister sur ce point : ce ne sont pas des Eurobonds. Un État fait rarement défaut sur une dette libellée dans sa propre monnaie, puisqu'il peut l'éroder par l'inflation, et le rendement local rémunère donc surtout l'inflation et la dépréciation attendues de la monnaie, auxquelles s'ajoutent une prime de taux réel propre au marché local et, pour une petite part seulement, le risque de crédit.
+
+\section*{La conversion par la parité des pouvoirs d'achat}
+Pour comparer ce rendement à un taux en dollars, on retire la dépréciation attendue de la monnaie. Si la parité des pouvoirs d'achat relative tient sur 5 ans, la monnaie locale perd chaque année environ l'écart entre l'inflation locale et l'inflation américaine, et le rendement local se décompose en
+\[
+y^{\mathrm{loc}}\approx r^{\mathrm{USD}}+\big(\bar\pi^{\mathrm{loc}}-\bar\pi^{\mathrm{US}}\big)+z
+\quad\Longrightarrow\quad
+z=y^{\mathrm{loc}}-r^{\mathrm{USD}}-\big(\bar\pi^{\mathrm{loc}}-\bar\pi^{\mathrm{US}}\big).
+\]
+L'écart $z$ est ce qu'aurait payé, au-dessus du Trésor américain, une obligation en dollars de même rendement réel : c'est un spread en dollars \emph{artificiel}, une Eurobond synthétique construite à partir d'une obligation qui n'en est pas une.
+
+\section*{Les ingrédients}
+Le rendement local $y^{\mathrm{loc}}$ est la médiane annuelle des cotations quotidiennes, après retrait des valeurs aberrantes (hors de 0,5--40\,\%) et des séquences de cotations figées ; seules les années d'au moins 150 cotations sont gardées, soit 2013--2025 pour le Kenya et l'Ouganda. Le taux $r^{\mathrm{USD}}$ est le rendement du Trésor américain à 5 ans (FRED, \f{DGS5}), moyenné aux mêmes dates. L'inflation locale anticipée $\bar\pi^{\mathrm{loc}}$ est la moyenne des inflations du FMI sur les cinq années suivantes, ce qui mêle réalisations et projections et introduit un peu de rétrospection. L'inflation américaine anticipée $\bar\pi^{\mathrm{US}}$ est le point mort d'inflation à 5 ans du marché (FRED, \f{T5YIE}).
+
+\begin{attention}[Seule pièce non reproductible]
+Les spreads générés de \f{lambda\_\allowbreak{}panel.xlsx} ont été calculés avec une série d'inflation américaine anticipée qui n'est pas dans le dossier ; son profil est celui de \f{T5YIE}, alors que le classeur \f{local\_\allowbreak{}yield\_\allowbreak{}conversion.xlsx} utilise un proxy du FMI. Toutes les autres entrées ont été recalculées et concordent. Ajouter \f{T5YIE} et les rendements locaux sud-africains au dossier rendrait la chaîne entièrement reproductible.
+\end{attention}
+
+\section*{Pourquoi $z$ ne suffit pas}
+Pris tel quel, $z$ donne des valeurs invraisemblables pour un spread de crédit : 11,7 points en moyenne pour l'Ouganda, et des valeurs négatives six années sur onze pour le Nigeria, où les rendements locaux sont restés inférieurs à l'inflation. L'écart mêle en effet le risque de défaut et la prime de taux réel du marché local, et la parité des pouvoirs d'achat n'est qu'une approximation, surtout quand la monnaie dévalue brutalement. Il faut donc le recaler sur un pays où l'on connaît la réponse : c'est l'objet du document~05.
+
+\end{document}

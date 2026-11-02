@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data")                  # copies of BoA/Data files (see data/MANIFEST.md)
+DATA = os.path.join(HERE, "data")                  # copies of BoA/Regression_Deprecated files (see data/MANIFEST.md)
 REF = os.path.join(DATA, "reference_R")            # R run outputs: pc_scores_all.csv, training_data_PC.csv, model_summary.xlsx
 DOCS = REF                                         # model_summary.xlsx (was BoA/Docs)
 INPUTS = os.path.join(HERE, "inputs")
@@ -95,7 +95,7 @@ def load_lambda_panel(convention=CONVENTION):
 
 
 def load_imf_inflation():
-    """IMF DataMapper exports (PCPIPCH) added to Data/ on 1 Nov 2026. Country x year."""
+    """IMF DataMapper exports (PCPIPCH) added to BoA/Data (now Regression_Deprecated/) on 1 Nov 2026. Country x year."""
     import xlrd
     out = {}
     for f in ["imf-dm-export-20261031.xls", "imf-dm-export-20261031(1).xls"]:

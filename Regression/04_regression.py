@@ -1,7 +1,7 @@
 """Step 4: the regression.
 
 (a) Reproduction of the R run: original data, log(lambda) ~ PC1 + PC2 + PC3 + VIX,
-    compared with Data/training_data_PC.csv and data/reference_R/model_summary.xlsx.
+    compared with data/reference_R/training_data_PC.csv and data/reference_R/model_summary.xlsx.
 (b) Final model: corrected Egypt data, K = 2 (Marchenko-Pastur), generated lambda by convention B,
     Uganda excluded (lib.EXCLUDE):
     log(lambda) = a + b1 PC1 + b2 PC2 + c VIX + e
