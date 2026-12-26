@@ -1,0 +1,529 @@
+iso3,Country,Year,indicator,variable,value
+AGO,Angola,2010,GFDD.EI.07,cost_income,38.19466
+AGO,Angola,2011,GFDD.EI.07,cost_income,41.50573
+AGO,Angola,2012,GFDD.EI.07,cost_income,48.73029
+AGO,Angola,2013,GFDD.EI.07,cost_income,55.21115
+AGO,Angola,2014,GFDD.EI.07,cost_income,55.96743
+AGO,Angola,2015,GFDD.EI.07,cost_income,52.52029
+AGO,Angola,2016,GFDD.EI.07,cost_income,51.014
+AGO,Angola,2017,GFDD.EI.07,cost_income,50.5887
+AGO,Angola,2018,GFDD.EI.07,cost_income,44.85505
+AGO,Angola,2019,GFDD.EI.07,cost_income,50.07529
+AGO,Angola,2020,GFDD.EI.07,cost_income,55.04731
+AGO,Angola,2021,GFDD.EI.07,cost_income,54.17353
+AGO,Angola,2010,GFDD.EI.01,nim,7.2219
+AGO,Angola,2011,GFDD.EI.01,nim,6.975199
+AGO,Angola,2012,GFDD.EI.01,nim,5.190341
+AGO,Angola,2013,GFDD.EI.01,nim,4.751109
+AGO,Angola,2014,GFDD.EI.01,nim,4.550308
+AGO,Angola,2015,GFDD.EI.01,nim,5.142554
+AGO,Angola,2016,GFDD.EI.01,nim,6.48327
+AGO,Angola,2017,GFDD.EI.01,nim,6.926409
+AGO,Angola,2018,GFDD.EI.01,nim,5.390646
+AGO,Angola,2019,GFDD.EI.01,nim,4.937624
+AGO,Angola,2020,GFDD.EI.01,nim,6.463259
+AGO,Angola,2021,GFDD.EI.01,nim,7.525962
+BEN,Benin,2010,GFDD.EI.07,cost_income,80.12092
+BEN,Benin,2011,GFDD.EI.07,cost_income,57.44844
+BEN,Benin,2012,GFDD.EI.07,cost_income,62.82423
+BEN,Benin,2013,GFDD.EI.07,cost_income,59.72953
+BEN,Benin,2014,GFDD.EI.07,cost_income,
+BEN,Benin,2015,GFDD.EI.07,cost_income,59.61822
+BEN,Benin,2016,GFDD.EI.07,cost_income,64.98695
+BEN,Benin,2017,GFDD.EI.07,cost_income,70.53664
+BEN,Benin,2018,GFDD.EI.07,cost_income,72.03745
+BEN,Benin,2019,GFDD.EI.07,cost_income,69.24982
+BEN,Benin,2020,GFDD.EI.07,cost_income,
+BEN,Benin,2021,GFDD.EI.07,cost_income,
+BEN,Benin,2010,GFDD.EI.01,nim,3.775863
+BEN,Benin,2011,GFDD.EI.01,nim,4.175698
+BEN,Benin,2012,GFDD.EI.01,nim,2.84727
+BEN,Benin,2013,GFDD.EI.01,nim,2.330384
+BEN,Benin,2014,GFDD.EI.01,nim,
+BEN,Benin,2015,GFDD.EI.01,nim,1.677706
+BEN,Benin,2016,GFDD.EI.01,nim,1.652823
+BEN,Benin,2017,GFDD.EI.01,nim,3.250016
+BEN,Benin,2018,GFDD.EI.01,nim,2.737684
+BEN,Benin,2019,GFDD.EI.01,nim,3.141824
+BEN,Benin,2020,GFDD.EI.01,nim,
+BEN,Benin,2021,GFDD.EI.01,nim,
+BFA,Burkina Faso,2010,GFDD.EI.07,cost_income,56.7613
+BFA,Burkina Faso,2011,GFDD.EI.07,cost_income,54.15274
+BFA,Burkina Faso,2012,GFDD.EI.07,cost_income,56.92175
+BFA,Burkina Faso,2013,GFDD.EI.07,cost_income,57.92487
+BFA,Burkina Faso,2014,GFDD.EI.07,cost_income,52.28925
+BFA,Burkina Faso,2015,GFDD.EI.07,cost_income,52.90938
+BFA,Burkina Faso,2016,GFDD.EI.07,cost_income,56.07615
+BFA,Burkina Faso,2017,GFDD.EI.07,cost_income,53.96365
+BFA,Burkina Faso,2018,GFDD.EI.07,cost_income,56.79625
+BFA,Burkina Faso,2019,GFDD.EI.07,cost_income,53.89084
+BFA,Burkina Faso,2020,GFDD.EI.07,cost_income,43.24403
+BFA,Burkina Faso,2021,GFDD.EI.07,cost_income,
+BFA,Burkina Faso,2010,GFDD.EI.01,nim,3.896924
+BFA,Burkina Faso,2011,GFDD.EI.01,nim,4.233853
+BFA,Burkina Faso,2012,GFDD.EI.01,nim,3.385321
+BFA,Burkina Faso,2013,GFDD.EI.01,nim,3.734697
+BFA,Burkina Faso,2014,GFDD.EI.01,nim,3.350001
+BFA,Burkina Faso,2015,GFDD.EI.01,nim,2.863599
+BFA,Burkina Faso,2016,GFDD.EI.01,nim,2.465559
+BFA,Burkina Faso,2017,GFDD.EI.01,nim,3.370687
+BFA,Burkina Faso,2018,GFDD.EI.01,nim,3.352194
+BFA,Burkina Faso,2019,GFDD.EI.01,nim,3.498255
+BFA,Burkina Faso,2020,GFDD.EI.01,nim,2.56844
+BFA,Burkina Faso,2021,GFDD.EI.01,nim,
+CMR,Cameroon,2010,GFDD.EI.07,cost_income,62.48344
+CMR,Cameroon,2011,GFDD.EI.07,cost_income,62.30079
+CMR,Cameroon,2012,GFDD.EI.07,cost_income,67.6208
+CMR,Cameroon,2013,GFDD.EI.07,cost_income,68.94845
+CMR,Cameroon,2014,GFDD.EI.07,cost_income,68.80143
+CMR,Cameroon,2015,GFDD.EI.07,cost_income,63.41438
+CMR,Cameroon,2016,GFDD.EI.07,cost_income,58.97689
+CMR,Cameroon,2017,GFDD.EI.07,cost_income,55.6706
+CMR,Cameroon,2018,GFDD.EI.07,cost_income,56.26796
+CMR,Cameroon,2019,GFDD.EI.07,cost_income,55.55466
+CMR,Cameroon,2020,GFDD.EI.07,cost_income,49.67011
+CMR,Cameroon,2021,GFDD.EI.07,cost_income,
+CMR,Cameroon,2010,GFDD.EI.01,nim,5.237638
+CMR,Cameroon,2011,GFDD.EI.01,nim,5.275742
+CMR,Cameroon,2012,GFDD.EI.01,nim,4.825065
+CMR,Cameroon,2013,GFDD.EI.01,nim,4.952416
+CMR,Cameroon,2014,GFDD.EI.01,nim,4.343673
+CMR,Cameroon,2015,GFDD.EI.01,nim,5.333158
+CMR,Cameroon,2016,GFDD.EI.01,nim,4.354885
+CMR,Cameroon,2017,GFDD.EI.01,nim,4.453317
+CMR,Cameroon,2018,GFDD.EI.01,nim,4.309166
+CMR,Cameroon,2019,GFDD.EI.01,nim,3.729255
+CMR,Cameroon,2020,GFDD.EI.01,nim,3.139622
+CMR,Cameroon,2021,GFDD.EI.01,nim,
+COD,"Congo, Dem. Rep.",2010,GFDD.EI.07,cost_income,85.99433
+COD,"Congo, Dem. Rep.",2011,GFDD.EI.07,cost_income,79.39687
+COD,"Congo, Dem. Rep.",2012,GFDD.EI.07,cost_income,80.90523
+COD,"Congo, Dem. Rep.",2013,GFDD.EI.07,cost_income,78.29861
+COD,"Congo, Dem. Rep.",2014,GFDD.EI.07,cost_income,74.45518
+COD,"Congo, Dem. Rep.",2015,GFDD.EI.07,cost_income,81.09003
+COD,"Congo, Dem. Rep.",2016,GFDD.EI.07,cost_income,86.66558
+COD,"Congo, Dem. Rep.",2017,GFDD.EI.07,cost_income,91.17693
+COD,"Congo, Dem. Rep.",2018,GFDD.EI.07,cost_income,81.22704
+COD,"Congo, Dem. Rep.",2019,GFDD.EI.07,cost_income,80.66982
+COD,"Congo, Dem. Rep.",2020,GFDD.EI.07,cost_income,81.89899
+COD,"Congo, Dem. Rep.",2021,GFDD.EI.07,cost_income,
+COD,"Congo, Dem. Rep.",2010,GFDD.EI.01,nim,10.11789
+COD,"Congo, Dem. Rep.",2011,GFDD.EI.01,nim,11.47217
+COD,"Congo, Dem. Rep.",2012,GFDD.EI.01,nim,8.154212
+COD,"Congo, Dem. Rep.",2013,GFDD.EI.01,nim,8.777431
+COD,"Congo, Dem. Rep.",2014,GFDD.EI.01,nim,7.624588
+COD,"Congo, Dem. Rep.",2015,GFDD.EI.01,nim,8.08905
+COD,"Congo, Dem. Rep.",2016,GFDD.EI.01,nim,5.994801
+COD,"Congo, Dem. Rep.",2017,GFDD.EI.01,nim,6.116329
+COD,"Congo, Dem. Rep.",2018,GFDD.EI.01,nim,7.579997
+COD,"Congo, Dem. Rep.",2019,GFDD.EI.01,nim,7.337385
+COD,"Congo, Dem. Rep.",2020,GFDD.EI.01,nim,5.521248
+COD,"Congo, Dem. Rep.",2021,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2010,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2011,GFDD.EI.07,cost_income,55.71703
+COG,"Congo, Rep.",2012,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2013,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2014,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2015,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2016,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2017,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2018,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2019,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2020,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2021,GFDD.EI.07,cost_income,
+COG,"Congo, Rep.",2010,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2011,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2012,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2013,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2014,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2015,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2016,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2017,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2018,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2019,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2020,GFDD.EI.01,nim,
+COG,"Congo, Rep.",2021,GFDD.EI.01,nim,
+CIV,Côte d'Ivoire,2010,GFDD.EI.07,cost_income,72.5669
+CIV,Côte d'Ivoire,2011,GFDD.EI.07,cost_income,77.93291
+CIV,Côte d'Ivoire,2012,GFDD.EI.07,cost_income,70.71442
+CIV,Côte d'Ivoire,2013,GFDD.EI.07,cost_income,77.67651
+CIV,Côte d'Ivoire,2014,GFDD.EI.07,cost_income,66.59901
+CIV,Côte d'Ivoire,2015,GFDD.EI.07,cost_income,63.79219
+CIV,Côte d'Ivoire,2016,GFDD.EI.07,cost_income,61.15087
+CIV,Côte d'Ivoire,2017,GFDD.EI.07,cost_income,60.22924
+CIV,Côte d'Ivoire,2018,GFDD.EI.07,cost_income,59.23001
+CIV,Côte d'Ivoire,2019,GFDD.EI.07,cost_income,58.09843
+CIV,Côte d'Ivoire,2020,GFDD.EI.07,cost_income,53.81778
+CIV,Côte d'Ivoire,2021,GFDD.EI.07,cost_income,52.86265
+CIV,Côte d'Ivoire,2010,GFDD.EI.01,nim,4.142817
+CIV,Côte d'Ivoire,2011,GFDD.EI.01,nim,4.169303
+CIV,Côte d'Ivoire,2012,GFDD.EI.01,nim,3.692116
+CIV,Côte d'Ivoire,2013,GFDD.EI.01,nim,3.546537
+CIV,Côte d'Ivoire,2014,GFDD.EI.01,nim,2.609608
+CIV,Côte d'Ivoire,2015,GFDD.EI.01,nim,3.039425
+CIV,Côte d'Ivoire,2016,GFDD.EI.01,nim,3.06748
+CIV,Côte d'Ivoire,2017,GFDD.EI.01,nim,4.088625
+CIV,Côte d'Ivoire,2018,GFDD.EI.01,nim,3.985971
+CIV,Côte d'Ivoire,2019,GFDD.EI.01,nim,4.153567
+CIV,Côte d'Ivoire,2020,GFDD.EI.01,nim,4.292965
+CIV,Côte d'Ivoire,2021,GFDD.EI.01,nim,3.30408
+DJI,Djibouti,2010,GFDD.EI.07,cost_income,60.54641
+DJI,Djibouti,2011,GFDD.EI.07,cost_income,75.95192
+DJI,Djibouti,2012,GFDD.EI.07,cost_income,51.68225
+DJI,Djibouti,2013,GFDD.EI.07,cost_income,55.93551
+DJI,Djibouti,2014,GFDD.EI.07,cost_income,51.10577
+DJI,Djibouti,2015,GFDD.EI.07,cost_income,63.14895
+DJI,Djibouti,2016,GFDD.EI.07,cost_income,
+DJI,Djibouti,2017,GFDD.EI.07,cost_income,58.68632
+DJI,Djibouti,2018,GFDD.EI.07,cost_income,60.01155
+DJI,Djibouti,2019,GFDD.EI.07,cost_income,64.17349
+DJI,Djibouti,2020,GFDD.EI.07,cost_income,
+DJI,Djibouti,2021,GFDD.EI.07,cost_income,
+DJI,Djibouti,2010,GFDD.EI.01,nim,3.706053
+DJI,Djibouti,2011,GFDD.EI.01,nim,2.144144
+DJI,Djibouti,2012,GFDD.EI.01,nim,4.753455
+DJI,Djibouti,2013,GFDD.EI.01,nim,4.333922
+DJI,Djibouti,2014,GFDD.EI.01,nim,4.4414
+DJI,Djibouti,2015,GFDD.EI.01,nim,3.267416
+DJI,Djibouti,2016,GFDD.EI.01,nim,
+DJI,Djibouti,2017,GFDD.EI.01,nim,
+DJI,Djibouti,2018,GFDD.EI.01,nim,3.103145
+DJI,Djibouti,2019,GFDD.EI.01,nim,2.345014
+DJI,Djibouti,2020,GFDD.EI.01,nim,
+DJI,Djibouti,2021,GFDD.EI.01,nim,
+ETH,Ethiopia,2010,GFDD.EI.07,cost_income,34.41462
+ETH,Ethiopia,2011,GFDD.EI.07,cost_income,24.75332
+ETH,Ethiopia,2012,GFDD.EI.07,cost_income,36.39233
+ETH,Ethiopia,2013,GFDD.EI.07,cost_income,29.67524
+ETH,Ethiopia,2014,GFDD.EI.07,cost_income,35.17469
+ETH,Ethiopia,2015,GFDD.EI.07,cost_income,34.77215
+ETH,Ethiopia,2016,GFDD.EI.07,cost_income,38.34343
+ETH,Ethiopia,2017,GFDD.EI.07,cost_income,45.37183
+ETH,Ethiopia,2018,GFDD.EI.07,cost_income,51.93616
+ETH,Ethiopia,2019,GFDD.EI.07,cost_income,47.38838
+ETH,Ethiopia,2020,GFDD.EI.07,cost_income,58.31348
+ETH,Ethiopia,2021,GFDD.EI.07,cost_income,55.42247
+ETH,Ethiopia,2010,GFDD.EI.01,nim,4.48166
+ETH,Ethiopia,2011,GFDD.EI.01,nim,5.493914
+ETH,Ethiopia,2012,GFDD.EI.01,nim,2.241755
+ETH,Ethiopia,2013,GFDD.EI.01,nim,6.938034
+ETH,Ethiopia,2014,GFDD.EI.01,nim,4.363307
+ETH,Ethiopia,2015,GFDD.EI.01,nim,7.221776
+ETH,Ethiopia,2016,GFDD.EI.01,nim,4.940063
+ETH,Ethiopia,2017,GFDD.EI.01,nim,4.724348
+ETH,Ethiopia,2018,GFDD.EI.01,nim,4.987929
+ETH,Ethiopia,2019,GFDD.EI.01,nim,5.110764
+ETH,Ethiopia,2020,GFDD.EI.01,nim,4.933449
+ETH,Ethiopia,2021,GFDD.EI.01,nim,3.616413
+GAB,Gabon,2010,GFDD.EI.07,cost_income,
+GAB,Gabon,2011,GFDD.EI.07,cost_income,50.44128
+GAB,Gabon,2012,GFDD.EI.07,cost_income,57.64051
+GAB,Gabon,2013,GFDD.EI.07,cost_income,49.6902
+GAB,Gabon,2014,GFDD.EI.07,cost_income,60.57178
+GAB,Gabon,2015,GFDD.EI.07,cost_income,63.61677
+GAB,Gabon,2016,GFDD.EI.07,cost_income,56.90005
+GAB,Gabon,2017,GFDD.EI.07,cost_income,61.55569
+GAB,Gabon,2018,GFDD.EI.07,cost_income,56.91817
+GAB,Gabon,2019,GFDD.EI.07,cost_income,57.55751
+GAB,Gabon,2020,GFDD.EI.07,cost_income,
+GAB,Gabon,2021,GFDD.EI.07,cost_income,
+GAB,Gabon,2010,GFDD.EI.01,nim,
+GAB,Gabon,2011,GFDD.EI.01,nim,
+GAB,Gabon,2012,GFDD.EI.01,nim,6.478637
+GAB,Gabon,2013,GFDD.EI.01,nim,7.223752
+GAB,Gabon,2014,GFDD.EI.01,nim,5.741349
+GAB,Gabon,2015,GFDD.EI.01,nim,2.427414
+GAB,Gabon,2016,GFDD.EI.01,nim,9.141982
+GAB,Gabon,2017,GFDD.EI.01,nim,5.733332
+GAB,Gabon,2018,GFDD.EI.01,nim,5.027446
+GAB,Gabon,2019,GFDD.EI.01,nim,4.045862
+GAB,Gabon,2020,GFDD.EI.01,nim,
+GAB,Gabon,2021,GFDD.EI.01,nim,
+GHA,Ghana,2010,GFDD.EI.07,cost_income,57.43873
+GHA,Ghana,2011,GFDD.EI.07,cost_income,61.70838
+GHA,Ghana,2012,GFDD.EI.07,cost_income,52.92788
+GHA,Ghana,2013,GFDD.EI.07,cost_income,47.78362
+GHA,Ghana,2014,GFDD.EI.07,cost_income,47.62282
+GHA,Ghana,2015,GFDD.EI.07,cost_income,50.88151
+GHA,Ghana,2016,GFDD.EI.07,cost_income,52.55402
+GHA,Ghana,2017,GFDD.EI.07,cost_income,52.20442
+GHA,Ghana,2018,GFDD.EI.07,cost_income,52.68296
+GHA,Ghana,2019,GFDD.EI.07,cost_income,51.00008
+GHA,Ghana,2020,GFDD.EI.07,cost_income,48.05428
+GHA,Ghana,2021,GFDD.EI.07,cost_income,45.44666
+GHA,Ghana,2010,GFDD.EI.01,nim,12.25123
+GHA,Ghana,2011,GFDD.EI.01,nim,9.241068
+GHA,Ghana,2012,GFDD.EI.01,nim,9.63511
+GHA,Ghana,2013,GFDD.EI.01,nim,11.75731
+GHA,Ghana,2014,GFDD.EI.01,nim,10.16256
+GHA,Ghana,2015,GFDD.EI.01,nim,11.38452
+GHA,Ghana,2016,GFDD.EI.01,nim,11.53712
+GHA,Ghana,2017,GFDD.EI.01,nim,10.73302
+GHA,Ghana,2018,GFDD.EI.01,nim,10.155
+GHA,Ghana,2019,GFDD.EI.01,nim,9.408853
+GHA,Ghana,2020,GFDD.EI.01,nim,9.742304
+GHA,Ghana,2021,GFDD.EI.01,nim,9.350288
+KEN,Kenya,2010,GFDD.EI.07,cost_income,51.24383
+KEN,Kenya,2011,GFDD.EI.07,cost_income,53.02478
+KEN,Kenya,2012,GFDD.EI.07,cost_income,51.38866
+KEN,Kenya,2013,GFDD.EI.07,cost_income,49.14293
+KEN,Kenya,2014,GFDD.EI.07,cost_income,49.79905
+KEN,Kenya,2015,GFDD.EI.07,cost_income,49.7412
+KEN,Kenya,2016,GFDD.EI.07,cost_income,47.97709
+KEN,Kenya,2017,GFDD.EI.07,cost_income,47.27197
+KEN,Kenya,2018,GFDD.EI.07,cost_income,46.8247
+KEN,Kenya,2019,GFDD.EI.07,cost_income,48.87175
+KEN,Kenya,2020,GFDD.EI.07,cost_income,47.48052
+KEN,Kenya,2021,GFDD.EI.07,cost_income,42.18051
+KEN,Kenya,2010,GFDD.EI.01,nim,8.157368
+KEN,Kenya,2011,GFDD.EI.01,nim,8.184575
+KEN,Kenya,2012,GFDD.EI.01,nim,8.066826
+KEN,Kenya,2013,GFDD.EI.01,nim,9.564338
+KEN,Kenya,2014,GFDD.EI.01,nim,8.469942
+KEN,Kenya,2015,GFDD.EI.01,nim,8.403988
+KEN,Kenya,2016,GFDD.EI.01,nim,8.750386
+KEN,Kenya,2017,GFDD.EI.01,nim,7.625978
+KEN,Kenya,2018,GFDD.EI.01,nim,6.793861
+KEN,Kenya,2019,GFDD.EI.01,nim,6.414746
+KEN,Kenya,2020,GFDD.EI.01,nim,6.17158
+KEN,Kenya,2021,GFDD.EI.01,nim,6.141816
+MDG,Madagascar,2010,GFDD.EI.07,cost_income,63.65746
+MDG,Madagascar,2011,GFDD.EI.07,cost_income,62.69498
+MDG,Madagascar,2012,GFDD.EI.07,cost_income,64.55578
+MDG,Madagascar,2013,GFDD.EI.07,cost_income,61.66614
+MDG,Madagascar,2014,GFDD.EI.07,cost_income,56.41025
+MDG,Madagascar,2015,GFDD.EI.07,cost_income,51.70395
+MDG,Madagascar,2016,GFDD.EI.07,cost_income,53.49884
+MDG,Madagascar,2017,GFDD.EI.07,cost_income,50.73354
+MDG,Madagascar,2018,GFDD.EI.07,cost_income,50.15565
+MDG,Madagascar,2019,GFDD.EI.07,cost_income,49.59255
+MDG,Madagascar,2020,GFDD.EI.07,cost_income,52.47746
+MDG,Madagascar,2021,GFDD.EI.07,cost_income,
+MDG,Madagascar,2010,GFDD.EI.01,nim,4.598052
+MDG,Madagascar,2011,GFDD.EI.01,nim,6.744287
+MDG,Madagascar,2012,GFDD.EI.01,nim,6.115047
+MDG,Madagascar,2013,GFDD.EI.01,nim,6.37136
+MDG,Madagascar,2014,GFDD.EI.01,nim,6.585238
+MDG,Madagascar,2015,GFDD.EI.01,nim,7.367948
+MDG,Madagascar,2016,GFDD.EI.01,nim,7.974716
+MDG,Madagascar,2017,GFDD.EI.01,nim,8.204055
+MDG,Madagascar,2018,GFDD.EI.01,nim,8.506777
+MDG,Madagascar,2019,GFDD.EI.01,nim,8.031331
+MDG,Madagascar,2020,GFDD.EI.01,nim,6.691964
+MDG,Madagascar,2021,GFDD.EI.01,nim,
+MLI,Mali,2010,GFDD.EI.07,cost_income,69.57593
+MLI,Mali,2011,GFDD.EI.07,cost_income,58.89723
+MLI,Mali,2012,GFDD.EI.07,cost_income,67.43446
+MLI,Mali,2013,GFDD.EI.07,cost_income,68.4597
+MLI,Mali,2014,GFDD.EI.07,cost_income,67.362
+MLI,Mali,2015,GFDD.EI.07,cost_income,63.24656
+MLI,Mali,2016,GFDD.EI.07,cost_income,64.00502
+MLI,Mali,2017,GFDD.EI.07,cost_income,65.6302
+MLI,Mali,2018,GFDD.EI.07,cost_income,72.43898
+MLI,Mali,2019,GFDD.EI.07,cost_income,67.91374
+MLI,Mali,2020,GFDD.EI.07,cost_income,58.35493
+MLI,Mali,2021,GFDD.EI.07,cost_income,
+MLI,Mali,2010,GFDD.EI.01,nim,4.169488
+MLI,Mali,2011,GFDD.EI.01,nim,4.262336
+MLI,Mali,2012,GFDD.EI.01,nim,4.835987
+MLI,Mali,2013,GFDD.EI.01,nim,4.721078
+MLI,Mali,2014,GFDD.EI.01,nim,3.367172
+MLI,Mali,2015,GFDD.EI.01,nim,3.212123
+MLI,Mali,2016,GFDD.EI.01,nim,2.812519
+MLI,Mali,2017,GFDD.EI.01,nim,4.384167
+MLI,Mali,2018,GFDD.EI.01,nim,4.132509
+MLI,Mali,2019,GFDD.EI.01,nim,4.356462
+MLI,Mali,2020,GFDD.EI.01,nim,4.036377
+MLI,Mali,2021,GFDD.EI.01,nim,
+NGA,Nigeria,2010,GFDD.EI.07,cost_income,202.0408
+NGA,Nigeria,2011,GFDD.EI.07,cost_income,66.87445
+NGA,Nigeria,2012,GFDD.EI.07,cost_income,61.36962
+NGA,Nigeria,2013,GFDD.EI.07,cost_income,63.76931
+NGA,Nigeria,2014,GFDD.EI.07,cost_income,62.08735
+NGA,Nigeria,2015,GFDD.EI.07,cost_income,59.54843
+NGA,Nigeria,2016,GFDD.EI.07,cost_income,51.14803
+NGA,Nigeria,2017,GFDD.EI.07,cost_income,51.90541
+NGA,Nigeria,2018,GFDD.EI.07,cost_income,59.39012
+NGA,Nigeria,2019,GFDD.EI.07,cost_income,60.96111
+NGA,Nigeria,2020,GFDD.EI.07,cost_income,61.26569
+NGA,Nigeria,2021,GFDD.EI.07,cost_income,65.03506
+NGA,Nigeria,2010,GFDD.EI.01,nim,2.243317
+NGA,Nigeria,2011,GFDD.EI.01,nim,11.9194
+NGA,Nigeria,2012,GFDD.EI.01,nim,9.363226
+NGA,Nigeria,2013,GFDD.EI.01,nim,7.724467
+NGA,Nigeria,2014,GFDD.EI.01,nim,7.122639
+NGA,Nigeria,2015,GFDD.EI.01,nim,6.706002
+NGA,Nigeria,2016,GFDD.EI.01,nim,5.651366
+NGA,Nigeria,2017,GFDD.EI.01,nim,7.400814
+NGA,Nigeria,2018,GFDD.EI.01,nim,6.172265
+NGA,Nigeria,2019,GFDD.EI.01,nim,5.871056
+NGA,Nigeria,2020,GFDD.EI.01,nim,4.724388
+NGA,Nigeria,2021,GFDD.EI.01,nim,3.606432
+RWA,Rwanda,2010,GFDD.EI.07,cost_income,69.92542
+RWA,Rwanda,2011,GFDD.EI.07,cost_income,70.21587
+RWA,Rwanda,2012,GFDD.EI.07,cost_income,68.2947
+RWA,Rwanda,2013,GFDD.EI.07,cost_income,81.82916
+RWA,Rwanda,2014,GFDD.EI.07,cost_income,74.01498
+RWA,Rwanda,2015,GFDD.EI.07,cost_income,64.17924
+RWA,Rwanda,2016,GFDD.EI.07,cost_income,61.83108
+RWA,Rwanda,2017,GFDD.EI.07,cost_income,60.45543
+RWA,Rwanda,2018,GFDD.EI.07,cost_income,58.40851
+RWA,Rwanda,2019,GFDD.EI.07,cost_income,50.6745
+RWA,Rwanda,2020,GFDD.EI.07,cost_income,43.23888
+RWA,Rwanda,2021,GFDD.EI.07,cost_income,42.96809
+RWA,Rwanda,2010,GFDD.EI.01,nim,8.785488
+RWA,Rwanda,2011,GFDD.EI.01,nim,9.869065
+RWA,Rwanda,2012,GFDD.EI.01,nim,10.08424
+RWA,Rwanda,2013,GFDD.EI.01,nim,7.908429
+RWA,Rwanda,2014,GFDD.EI.01,nim,8.763428
+RWA,Rwanda,2015,GFDD.EI.01,nim,8.831505
+RWA,Rwanda,2016,GFDD.EI.01,nim,8.970894
+RWA,Rwanda,2017,GFDD.EI.01,nim,9.177214
+RWA,Rwanda,2018,GFDD.EI.01,nim,8.762162
+RWA,Rwanda,2019,GFDD.EI.01,nim,11.03955
+RWA,Rwanda,2020,GFDD.EI.01,nim,9.448387
+RWA,Rwanda,2021,GFDD.EI.01,nim,9.505542
+SEN,Senegal,2010,GFDD.EI.07,cost_income,62.61802
+SEN,Senegal,2011,GFDD.EI.07,cost_income,69.46055
+SEN,Senegal,2012,GFDD.EI.07,cost_income,69.45168
+SEN,Senegal,2013,GFDD.EI.07,cost_income,65.36079
+SEN,Senegal,2014,GFDD.EI.07,cost_income,73.37384
+SEN,Senegal,2015,GFDD.EI.07,cost_income,66.87713
+SEN,Senegal,2016,GFDD.EI.07,cost_income,64.82432
+SEN,Senegal,2017,GFDD.EI.07,cost_income,63.28812
+SEN,Senegal,2018,GFDD.EI.07,cost_income,64.59795
+SEN,Senegal,2019,GFDD.EI.07,cost_income,62.71008
+SEN,Senegal,2020,GFDD.EI.07,cost_income,63.43047
+SEN,Senegal,2021,GFDD.EI.07,cost_income,
+SEN,Senegal,2010,GFDD.EI.01,nim,5.502525
+SEN,Senegal,2011,GFDD.EI.01,nim,4.625899
+SEN,Senegal,2012,GFDD.EI.01,nim,4.881399
+SEN,Senegal,2013,GFDD.EI.01,nim,5.045285
+SEN,Senegal,2014,GFDD.EI.01,nim,4.154221
+SEN,Senegal,2015,GFDD.EI.01,nim,3.40097
+SEN,Senegal,2016,GFDD.EI.01,nim,3.323208
+SEN,Senegal,2017,GFDD.EI.01,nim,3.888477
+SEN,Senegal,2018,GFDD.EI.01,nim,3.641756
+SEN,Senegal,2019,GFDD.EI.01,nim,4.284309
+SEN,Senegal,2020,GFDD.EI.01,nim,1.633702
+SEN,Senegal,2021,GFDD.EI.01,nim,
+ZAF,South Africa,2010,GFDD.EI.07,cost_income,57.90926
+ZAF,South Africa,2011,GFDD.EI.07,cost_income,57.57616
+ZAF,South Africa,2012,GFDD.EI.07,cost_income,55.04587
+ZAF,South Africa,2013,GFDD.EI.07,cost_income,55.84389
+ZAF,South Africa,2014,GFDD.EI.07,cost_income,56.76745
+ZAF,South Africa,2015,GFDD.EI.07,cost_income,59.39613
+ZAF,South Africa,2016,GFDD.EI.07,cost_income,58.77274
+ZAF,South Africa,2017,GFDD.EI.07,cost_income,60.25425
+ZAF,South Africa,2018,GFDD.EI.07,cost_income,61.85694
+ZAF,South Africa,2019,GFDD.EI.07,cost_income,61.37758
+ZAF,South Africa,2020,GFDD.EI.07,cost_income,63.06261
+ZAF,South Africa,2021,GFDD.EI.07,cost_income,61.01405
+ZAF,South Africa,2010,GFDD.EI.01,nim,3.069654
+ZAF,South Africa,2011,GFDD.EI.01,nim,2.763536
+ZAF,South Africa,2012,GFDD.EI.01,nim,3.047073
+ZAF,South Africa,2013,GFDD.EI.01,nim,3.073171
+ZAF,South Africa,2014,GFDD.EI.01,nim,3.325192
+ZAF,South Africa,2015,GFDD.EI.01,nim,2.888509
+ZAF,South Africa,2016,GFDD.EI.01,nim,3.462312
+ZAF,South Africa,2017,GFDD.EI.01,nim,3.662491
+ZAF,South Africa,2018,GFDD.EI.01,nim,3.185765
+ZAF,South Africa,2019,GFDD.EI.01,nim,3.313691
+ZAF,South Africa,2020,GFDD.EI.01,nim,2.874784
+ZAF,South Africa,2021,GFDD.EI.01,nim,3.05382
+TZA,Tanzania,2010,GFDD.EI.07,cost_income,65.33226
+TZA,Tanzania,2011,GFDD.EI.07,cost_income,65.61318
+TZA,Tanzania,2012,GFDD.EI.07,cost_income,63.96503
+TZA,Tanzania,2013,GFDD.EI.07,cost_income,63.47192
+TZA,Tanzania,2014,GFDD.EI.07,cost_income,63.83636
+TZA,Tanzania,2015,GFDD.EI.07,cost_income,64.42577
+TZA,Tanzania,2016,GFDD.EI.07,cost_income,64.8306
+TZA,Tanzania,2017,GFDD.EI.07,cost_income,66.54134
+TZA,Tanzania,2018,GFDD.EI.07,cost_income,67.75414
+TZA,Tanzania,2019,GFDD.EI.07,cost_income,67.50677
+TZA,Tanzania,2020,GFDD.EI.07,cost_income,62.2519
+TZA,Tanzania,2021,GFDD.EI.07,cost_income,54.80177
+TZA,Tanzania,2010,GFDD.EI.01,nim,5.767507
+TZA,Tanzania,2011,GFDD.EI.01,nim,7.180097
+TZA,Tanzania,2012,GFDD.EI.01,nim,7.034775
+TZA,Tanzania,2013,GFDD.EI.01,nim,7.525473
+TZA,Tanzania,2014,GFDD.EI.01,nim,8.494184
+TZA,Tanzania,2015,GFDD.EI.01,nim,7.847142
+TZA,Tanzania,2016,GFDD.EI.01,nim,9.077875
+TZA,Tanzania,2017,GFDD.EI.01,nim,8.934196
+TZA,Tanzania,2018,GFDD.EI.01,nim,8.799294
+TZA,Tanzania,2019,GFDD.EI.01,nim,8.998036
+TZA,Tanzania,2020,GFDD.EI.01,nim,8.409493
+TZA,Tanzania,2021,GFDD.EI.01,nim,8.044245
+TUN,Tunisia,2010,GFDD.EI.07,cost_income,49.07919
+TUN,Tunisia,2011,GFDD.EI.07,cost_income,53.07304
+TUN,Tunisia,2012,GFDD.EI.07,cost_income,52.62492
+TUN,Tunisia,2013,GFDD.EI.07,cost_income,49.44106
+TUN,Tunisia,2014,GFDD.EI.07,cost_income,50.26426
+TUN,Tunisia,2015,GFDD.EI.07,cost_income,51.11456
+TUN,Tunisia,2016,GFDD.EI.07,cost_income,47.60377
+TUN,Tunisia,2017,GFDD.EI.07,cost_income,47.39261
+TUN,Tunisia,2018,GFDD.EI.07,cost_income,46.1991
+TUN,Tunisia,2019,GFDD.EI.07,cost_income,43.84999
+TUN,Tunisia,2020,GFDD.EI.07,cost_income,44.35859
+TUN,Tunisia,2021,GFDD.EI.07,cost_income,46.93028
+TUN,Tunisia,2010,GFDD.EI.01,nim,3.055256
+TUN,Tunisia,2011,GFDD.EI.01,nim,2.856391
+TUN,Tunisia,2012,GFDD.EI.01,nim,2.89965
+TUN,Tunisia,2013,GFDD.EI.01,nim,3.03634
+TUN,Tunisia,2014,GFDD.EI.01,nim,3.00624
+TUN,Tunisia,2015,GFDD.EI.01,nim,3.053737
+TUN,Tunisia,2016,GFDD.EI.01,nim,2.430699
+TUN,Tunisia,2017,GFDD.EI.01,nim,2.472491
+TUN,Tunisia,2018,GFDD.EI.01,nim,2.629314
+TUN,Tunisia,2019,GFDD.EI.01,nim,3.402223
+TUN,Tunisia,2020,GFDD.EI.01,nim,3.143321
+TUN,Tunisia,2021,GFDD.EI.01,nim,2.848096
+UGA,Uganda,2010,GFDD.EI.07,cost_income,62.6906
+UGA,Uganda,2011,GFDD.EI.07,cost_income,53.49609
+UGA,Uganda,2012,GFDD.EI.07,cost_income,49.74722
+UGA,Uganda,2013,GFDD.EI.07,cost_income,56.12995
+UGA,Uganda,2014,GFDD.EI.07,cost_income,57.58946
+UGA,Uganda,2015,GFDD.EI.07,cost_income,64.3294
+UGA,Uganda,2016,GFDD.EI.07,cost_income,58.96709
+UGA,Uganda,2017,GFDD.EI.07,cost_income,57.90394
+UGA,Uganda,2018,GFDD.EI.07,cost_income,62.67858
+UGA,Uganda,2019,GFDD.EI.07,cost_income,57.64246
+UGA,Uganda,2020,GFDD.EI.07,cost_income,60.58733
+UGA,Uganda,2021,GFDD.EI.07,cost_income,55.01469
+UGA,Uganda,2010,GFDD.EI.01,nim,8.607578
+UGA,Uganda,2011,GFDD.EI.01,nim,10.15799
+UGA,Uganda,2012,GFDD.EI.01,nim,10.96422
+UGA,Uganda,2013,GFDD.EI.01,nim,10.31785
+UGA,Uganda,2014,GFDD.EI.01,nim,8.826283
+UGA,Uganda,2015,GFDD.EI.01,nim,8.625214
+UGA,Uganda,2016,GFDD.EI.01,nim,10.0059
+UGA,Uganda,2017,GFDD.EI.01,nim,10.68296
+UGA,Uganda,2018,GFDD.EI.01,nim,9.739607
+UGA,Uganda,2019,GFDD.EI.01,nim,10.91215
+UGA,Uganda,2020,GFDD.EI.01,nim,8.615598
+UGA,Uganda,2021,GFDD.EI.01,nim,9.678479
+ZMB,Zambia,2010,GFDD.EI.07,cost_income,72.10779
+ZMB,Zambia,2011,GFDD.EI.07,cost_income,67.36182
+ZMB,Zambia,2012,GFDD.EI.07,cost_income,63.93421
+ZMB,Zambia,2013,GFDD.EI.07,cost_income,62.21162
+ZMB,Zambia,2014,GFDD.EI.07,cost_income,60.27587
+ZMB,Zambia,2015,GFDD.EI.07,cost_income,64.53497
+ZMB,Zambia,2016,GFDD.EI.07,cost_income,65.47514
+ZMB,Zambia,2017,GFDD.EI.07,cost_income,62.45521
+ZMB,Zambia,2018,GFDD.EI.07,cost_income,64.54994
+ZMB,Zambia,2019,GFDD.EI.07,cost_income,63.58596
+ZMB,Zambia,2020,GFDD.EI.07,cost_income,63.90178
+ZMB,Zambia,2021,GFDD.EI.07,cost_income,57.16027
+ZMB,Zambia,2010,GFDD.EI.01,nim,9.852324
+ZMB,Zambia,2011,GFDD.EI.01,nim,8.494536
+ZMB,Zambia,2012,GFDD.EI.01,nim,8.77597
+ZMB,Zambia,2013,GFDD.EI.01,nim,8.770688
+ZMB,Zambia,2014,GFDD.EI.01,nim,8.386608
+ZMB,Zambia,2015,GFDD.EI.01,nim,6.970846
+ZMB,Zambia,2016,GFDD.EI.01,nim,9.62908
+ZMB,Zambia,2017,GFDD.EI.01,nim,12.0457
+ZMB,Zambia,2018,GFDD.EI.01,nim,5.71987
+ZMB,Zambia,2019,GFDD.EI.01,nim,8.404098
+ZMB,Zambia,2020,GFDD.EI.01,nim,6.621246
+ZMB,Zambia,2021,GFDD.EI.01,nim,9.416218

@@ -1,0 +1,353 @@
+iso3,Country,Year,nim,nim_source,cost_income,cost_income_source
+AGO,Angola,2010,7.2219,World Bank GFDD,38.19466,World Bank GFDD
+AGO,Angola,2011,6.975199,World Bank GFDD,41.50573,World Bank GFDD
+AGO,Angola,2012,5.190341,World Bank GFDD,48.73029,World Bank GFDD
+AGO,Angola,2013,4.751109,World Bank GFDD,55.21115,World Bank GFDD
+AGO,Angola,2014,4.550308,World Bank GFDD,55.96743,World Bank GFDD
+AGO,Angola,2015,5.142554,World Bank GFDD,52.52029,World Bank GFDD
+AGO,Angola,2016,6.48327,World Bank GFDD,51.014,World Bank GFDD
+AGO,Angola,2017,6.926409,World Bank GFDD,50.5887,World Bank GFDD
+AGO,Angola,2018,5.390646,World Bank GFDD,44.85505,World Bank GFDD
+AGO,Angola,2019,4.937624,World Bank GFDD,50.07529,World Bank GFDD
+AGO,Angola,2020,6.463259,World Bank GFDD,55.04731,World Bank GFDD
+AGO,Angola,2021,7.525962,World Bank GFDD,54.17353,World Bank GFDD
+AGO,Angola,2022,5.63458322764431,combination IMF + last-3 mean,50.244445287265606,combination IMF + last-3 mean
+AGO,Angola,2023,6.912752126127823,combination IMF + last-3 mean,54.824952260968885,combination IMF + last-3 mean
+AGO,Angola,2024,7.123197543516503,combination IMF + last-3 mean,53.729763884359485,combination IMF + last-3 mean
+AGO,Angola,2025,7.123197543516503,combination IMF + last-3 mean,53.729763884359485,combination IMF + last-3 mean
+BEN,Benin,2010,3.775863,World Bank GFDD,80.12092,World Bank GFDD
+BEN,Benin,2011,4.175698,World Bank GFDD,57.44844,World Bank GFDD
+BEN,Benin,2012,2.84727,World Bank GFDD,62.82423,World Bank GFDD
+BEN,Benin,2013,2.330384,World Bank GFDD,59.72953,World Bank GFDD
+BEN,Benin,2014,2.004045,interpolated,59.673874999999995,interpolated
+BEN,Benin,2015,1.677706,World Bank GFDD,59.61822,World Bank GFDD
+BEN,Benin,2016,1.652823,World Bank GFDD,64.98695,World Bank GFDD
+BEN,Benin,2017,3.250016,World Bank GFDD,70.53664,World Bank GFDD
+BEN,Benin,2018,2.737684,World Bank GFDD,72.03745,World Bank GFDD
+BEN,Benin,2019,3.141824,World Bank GFDD,69.24982,World Bank GFDD
+BEN,Benin,2020,3.043174666666667,last-3 mean,70.60797000000001,last-3 mean
+BEN,Benin,2021,3.043174666666667,last-3 mean,70.60797000000001,last-3 mean
+BEN,Benin,2022,3.043174666666667,last-3 mean,70.60797000000001,last-3 mean
+BEN,Benin,2023,3.043174666666667,last-3 mean,70.60797000000001,last-3 mean
+BEN,Benin,2024,3.043174666666667,last-3 mean,70.60797000000001,last-3 mean
+BEN,Benin,2025,3.043174666666667,last-3 mean,70.60797000000001,last-3 mean
+BFA,Burkina Faso,2010,3.896924,World Bank GFDD,56.7613,World Bank GFDD
+BFA,Burkina Faso,2011,4.233853,World Bank GFDD,54.15274,World Bank GFDD
+BFA,Burkina Faso,2012,3.385321,World Bank GFDD,56.92175,World Bank GFDD
+BFA,Burkina Faso,2013,3.734697,World Bank GFDD,57.92487,World Bank GFDD
+BFA,Burkina Faso,2014,3.350001,World Bank GFDD,52.28925,World Bank GFDD
+BFA,Burkina Faso,2015,2.863599,World Bank GFDD,52.90938,World Bank GFDD
+BFA,Burkina Faso,2016,2.465559,World Bank GFDD,56.07615,World Bank GFDD
+BFA,Burkina Faso,2017,3.370687,World Bank GFDD,53.96365,World Bank GFDD
+BFA,Burkina Faso,2018,3.352194,World Bank GFDD,56.79625,World Bank GFDD
+BFA,Burkina Faso,2019,3.498255,World Bank GFDD,53.89084,World Bank GFDD
+BFA,Burkina Faso,2020,2.56844,World Bank GFDD,43.24403,World Bank GFDD
+BFA,Burkina Faso,2021,3.1396296666666665,last-3 mean,51.31037333333333,last-3 mean
+BFA,Burkina Faso,2022,3.1396296666666665,last-3 mean,51.31037333333333,last-3 mean
+BFA,Burkina Faso,2023,3.1396296666666665,last-3 mean,51.31037333333333,last-3 mean
+BFA,Burkina Faso,2024,3.1396296666666665,last-3 mean,51.31037333333333,last-3 mean
+BFA,Burkina Faso,2025,3.1396296666666665,last-3 mean,51.31037333333333,last-3 mean
+CIV,Côte d'Ivoire,2010,4.142817,World Bank GFDD,72.5669,World Bank GFDD
+CIV,Côte d'Ivoire,2011,4.169303,World Bank GFDD,77.93291,World Bank GFDD
+CIV,Côte d'Ivoire,2012,3.692116,World Bank GFDD,70.71442,World Bank GFDD
+CIV,Côte d'Ivoire,2013,3.546537,World Bank GFDD,77.67651,World Bank GFDD
+CIV,Côte d'Ivoire,2014,2.609608,World Bank GFDD,66.59901,World Bank GFDD
+CIV,Côte d'Ivoire,2015,3.039425,World Bank GFDD,63.79219,World Bank GFDD
+CIV,Côte d'Ivoire,2016,3.06748,World Bank GFDD,61.15087,World Bank GFDD
+CIV,Côte d'Ivoire,2017,4.088625,World Bank GFDD,60.22924,World Bank GFDD
+CIV,Côte d'Ivoire,2018,3.985971,World Bank GFDD,59.23001,World Bank GFDD
+CIV,Côte d'Ivoire,2019,4.153567,World Bank GFDD,58.09843,World Bank GFDD
+CIV,Côte d'Ivoire,2020,4.292965,World Bank GFDD,53.81778,World Bank GFDD
+CIV,Côte d'Ivoire,2021,3.30408,World Bank GFDD,52.86265,World Bank GFDD
+CIV,Côte d'Ivoire,2022,3.9168706666666666,last-3 mean,54.92628666666667,last-3 mean
+CIV,Côte d'Ivoire,2023,3.9168706666666666,last-3 mean,54.92628666666667,last-3 mean
+CIV,Côte d'Ivoire,2024,3.9168706666666666,last-3 mean,54.92628666666667,last-3 mean
+CIV,Côte d'Ivoire,2025,3.9168706666666666,last-3 mean,54.92628666666667,last-3 mean
+CMR,Cameroon,2010,5.237638,World Bank GFDD,62.48344,World Bank GFDD
+CMR,Cameroon,2011,5.275742,World Bank GFDD,62.30079,World Bank GFDD
+CMR,Cameroon,2012,4.825065,World Bank GFDD,67.6208,World Bank GFDD
+CMR,Cameroon,2013,4.952416,World Bank GFDD,68.94845,World Bank GFDD
+CMR,Cameroon,2014,4.343673,World Bank GFDD,68.80143,World Bank GFDD
+CMR,Cameroon,2015,5.333158,World Bank GFDD,63.41438,World Bank GFDD
+CMR,Cameroon,2016,4.354885,World Bank GFDD,58.97689,World Bank GFDD
+CMR,Cameroon,2017,4.453317,World Bank GFDD,55.6706,World Bank GFDD
+CMR,Cameroon,2018,4.309166,World Bank GFDD,56.26796,World Bank GFDD
+CMR,Cameroon,2019,3.729255,World Bank GFDD,55.55466,World Bank GFDD
+CMR,Cameroon,2020,3.139622,World Bank GFDD,49.67011,World Bank GFDD
+CMR,Cameroon,2021,3.726014333333333,last-3 mean,53.830909999999996,last-3 mean
+CMR,Cameroon,2022,3.726014333333333,last-3 mean,53.830909999999996,last-3 mean
+CMR,Cameroon,2023,3.726014333333333,last-3 mean,53.830909999999996,last-3 mean
+CMR,Cameroon,2024,3.726014333333333,last-3 mean,53.830909999999996,last-3 mean
+CMR,Cameroon,2025,3.726014333333333,last-3 mean,53.830909999999996,last-3 mean
+COD,"Congo, Dem. Rep.",2010,10.11789,World Bank GFDD,85.99433,World Bank GFDD
+COD,"Congo, Dem. Rep.",2011,11.47217,World Bank GFDD,79.39687,World Bank GFDD
+COD,"Congo, Dem. Rep.",2012,8.154212,World Bank GFDD,80.90523,World Bank GFDD
+COD,"Congo, Dem. Rep.",2013,8.777431,World Bank GFDD,78.29861,World Bank GFDD
+COD,"Congo, Dem. Rep.",2014,7.624588,World Bank GFDD,74.45518,World Bank GFDD
+COD,"Congo, Dem. Rep.",2015,8.08905,World Bank GFDD,81.09003,World Bank GFDD
+COD,"Congo, Dem. Rep.",2016,5.994801,World Bank GFDD,86.66558,World Bank GFDD
+COD,"Congo, Dem. Rep.",2017,6.116329,World Bank GFDD,91.17693,World Bank GFDD
+COD,"Congo, Dem. Rep.",2018,7.579997,World Bank GFDD,81.22704,World Bank GFDD
+COD,"Congo, Dem. Rep.",2019,7.337385,World Bank GFDD,80.66982,World Bank GFDD
+COD,"Congo, Dem. Rep.",2020,5.521248,World Bank GFDD,81.89899,World Bank GFDD
+COD,"Congo, Dem. Rep.",2021,6.812876666666667,last-3 mean,81.26528333333333,last-3 mean
+COD,"Congo, Dem. Rep.",2022,6.812876666666667,last-3 mean,81.26528333333333,last-3 mean
+COD,"Congo, Dem. Rep.",2023,6.812876666666667,last-3 mean,81.26528333333333,last-3 mean
+COD,"Congo, Dem. Rep.",2024,6.812876666666667,last-3 mean,81.26528333333333,last-3 mean
+COD,"Congo, Dem. Rep.",2025,6.812876666666667,last-3 mean,81.26528333333333,last-3 mean
+COG,"Congo, Rep.",2010,5.8581375,CEMAC peers mean,56.462360000000004,CEMAC peers mean
+COG,"Congo, Rep.",2011,5.8771895,CEMAC peers mean,56.371035,CEMAC peers mean
+COG,"Congo, Rep.",2012,5.651851000000001,CEMAC peers mean,62.630655000000004,CEMAC peers mean
+COG,"Congo, Rep.",2013,6.088084,CEMAC peers mean,59.31932499999999,CEMAC peers mean
+COG,"Congo, Rep.",2014,5.042510999999999,CEMAC peers mean,64.686605,CEMAC peers mean
+COG,"Congo, Rep.",2015,3.880286,CEMAC peers mean,63.515575,CEMAC peers mean
+COG,"Congo, Rep.",2016,6.748433500000001,CEMAC peers mean,57.938469999999995,CEMAC peers mean
+COG,"Congo, Rep.",2017,5.0933245,CEMAC peers mean,58.613145,CEMAC peers mean
+COG,"Congo, Rep.",2018,4.668306,CEMAC peers mean,56.593065,CEMAC peers mean
+COG,"Congo, Rep.",2019,3.8875585,CEMAC peers mean,56.556084999999996,CEMAC peers mean
+COG,"Congo, Rep.",2020,4.140142905597832,CEMAC peers mean,52.33562100407235,CEMAC peers mean
+COG,"Congo, Rep.",2021,4.495234358687091,CEMAC peers mean,55.07858358835682,CEMAC peers mean
+COG,"Congo, Rep.",2022,4.42888526018851,CEMAC peers mean,53.777981691304575,CEMAC peers mean
+COG,"Congo, Rep.",2023,4.418020780005309,CEMAC peers mean,52.82376771494857,CEMAC peers mean
+COG,"Congo, Rep.",2024,4.418020780005309,CEMAC peers mean,52.82376771494857,CEMAC peers mean
+COG,"Congo, Rep.",2025,4.147558920910953,CEMAC peers mean,49.44455422821905,CEMAC peers mean
+DJI,Djibouti,2010,3.706053,World Bank GFDD,60.54641,World Bank GFDD
+DJI,Djibouti,2011,2.144144,World Bank GFDD,75.95192,World Bank GFDD
+DJI,Djibouti,2012,4.753455,World Bank GFDD,51.68225,World Bank GFDD
+DJI,Djibouti,2013,4.333922,World Bank GFDD,55.93551,World Bank GFDD
+DJI,Djibouti,2014,4.4414,World Bank GFDD,51.10577,World Bank GFDD
+DJI,Djibouti,2015,3.267416,World Bank GFDD,63.14895,World Bank GFDD
+DJI,Djibouti,2016,3.212659,interpolated,60.917635000000004,interpolated
+DJI,Djibouti,2017,3.157902,interpolated,58.68632,World Bank GFDD
+DJI,Djibouti,2018,3.103145,World Bank GFDD,60.01155,World Bank GFDD
+DJI,Djibouti,2019,2.345014,World Bank GFDD,64.17349,World Bank GFDD
+DJI,Djibouti,2020,2.8350638464416216,combination IMF + last-3 mean,65.67030679751839,combination IMF + last-3 mean
+DJI,Djibouti,2021,2.9516212537940225,combination IMF + last-3 mean,62.487196051083686,combination IMF + last-3 mean
+DJI,Djibouti,2022,3.0386218129998923,combination IMF + last-3 mean,59.56913375688933,combination IMF + last-3 mean
+DJI,Djibouti,2023,3.084847136438978,combination IMF + last-3 mean,62.489536868183094,combination IMF + last-3 mean
+DJI,Djibouti,2024,3.295256970384685,combination IMF + last-3 mean,60.492814672683245,combination IMF + last-3 mean
+DJI,Djibouti,2025,3.0420262751347127,combination IMF + last-3 mean,58.72172961035459,combination IMF + last-3 mean
+ETH,Ethiopia,2010,4.48166,World Bank GFDD,34.41462,World Bank GFDD
+ETH,Ethiopia,2011,5.493914,World Bank GFDD,24.75332,World Bank GFDD
+ETH,Ethiopia,2012,6.215974,interpolated,36.39233,World Bank GFDD
+ETH,Ethiopia,2013,6.938034,World Bank GFDD,29.67524,World Bank GFDD
+ETH,Ethiopia,2014,4.363307,World Bank GFDD,35.17469,World Bank GFDD
+ETH,Ethiopia,2015,7.221776,World Bank GFDD,34.77215,World Bank GFDD
+ETH,Ethiopia,2016,4.940063,World Bank GFDD,38.34343,World Bank GFDD
+ETH,Ethiopia,2017,4.724348,World Bank GFDD,45.37183,World Bank GFDD
+ETH,Ethiopia,2018,4.987929,World Bank GFDD,51.93616,World Bank GFDD
+ETH,Ethiopia,2019,5.110764,World Bank GFDD,47.38838,World Bank GFDD
+ETH,Ethiopia,2020,4.933449,World Bank GFDD,58.31348,World Bank GFDD
+ETH,Ethiopia,2021,3.616413,World Bank GFDD,55.42247,World Bank GFDD
+ETH,Ethiopia,2022,4.553541999999999,last-3 mean,50.1597435305073,combination IMF + last-3 mean
+ETH,Ethiopia,2023,4.553541999999999,last-3 mean,53.70811,last-3 mean
+ETH,Ethiopia,2024,4.553541999999999,last-3 mean,53.70811,last-3 mean
+ETH,Ethiopia,2025,4.553541999999999,last-3 mean,53.70811,last-3 mean
+GAB,Gabon,2010,6.478637,first value carried back,50.44128,first value carried back
+GAB,Gabon,2011,6.478637,first value carried back,50.44128,World Bank GFDD
+GAB,Gabon,2012,6.478637,World Bank GFDD,57.64051,World Bank GFDD
+GAB,Gabon,2013,7.223752,World Bank GFDD,49.6902,World Bank GFDD
+GAB,Gabon,2014,5.741349,World Bank GFDD,60.57178,World Bank GFDD
+GAB,Gabon,2015,2.427414,World Bank GFDD,63.61677,World Bank GFDD
+GAB,Gabon,2016,9.141982,World Bank GFDD,56.90005,World Bank GFDD
+GAB,Gabon,2017,5.733332,World Bank GFDD,61.55569,World Bank GFDD
+GAB,Gabon,2018,5.027446,World Bank GFDD,56.91817,World Bank GFDD
+GAB,Gabon,2019,4.045862,World Bank GFDD,57.55751,World Bank GFDD
+GAB,Gabon,2020,5.140663811195665,combination IMF + last-3 mean,55.001132008144694,combination IMF + last-3 mean
+GAB,Gabon,2021,5.264454384040848,combination IMF + last-3 mean,56.32625717671364,combination IMF + last-3 mean
+GAB,Gabon,2022,5.1317561870436865,combination IMF + last-3 mean,53.72505338260915,combination IMF + last-3 mean
+GAB,Gabon,2023,5.110027226677284,combination IMF + last-3 mean,51.81662542989716,combination IMF + last-3 mean
+GAB,Gabon,2024,5.110027226677284,combination IMF + last-3 mean,51.81662542989716,combination IMF + last-3 mean
+GAB,Gabon,2025,4.569103508488572,combination IMF + last-3 mean,45.05819845643809,combination IMF + last-3 mean
+GHA,Ghana,2010,12.25123,World Bank GFDD,57.43873,World Bank GFDD
+GHA,Ghana,2011,9.241068,World Bank GFDD,61.70838,World Bank GFDD
+GHA,Ghana,2012,9.63511,World Bank GFDD,52.92788,World Bank GFDD
+GHA,Ghana,2013,11.75731,World Bank GFDD,47.78362,World Bank GFDD
+GHA,Ghana,2014,10.16256,World Bank GFDD,47.62282,World Bank GFDD
+GHA,Ghana,2015,11.38452,World Bank GFDD,50.88151,World Bank GFDD
+GHA,Ghana,2016,11.53712,World Bank GFDD,52.55402,World Bank GFDD
+GHA,Ghana,2017,10.73302,World Bank GFDD,52.20442,World Bank GFDD
+GHA,Ghana,2018,10.155,World Bank GFDD,52.68296,World Bank GFDD
+GHA,Ghana,2019,9.408853,World Bank GFDD,51.00008,World Bank GFDD
+GHA,Ghana,2020,9.742304,World Bank GFDD,48.05428,World Bank GFDD
+GHA,Ghana,2021,9.350288,World Bank GFDD,45.44666,World Bank GFDD
+GHA,Ghana,2022,9.424224674316363,combination IMF + last-3 mean,47.54183575903302,combination IMF + last-3 mean
+GHA,Ghana,2023,9.918620933382332,combination IMF + last-3 mean,45.78336952377707,combination IMF + last-3 mean
+GHA,Ghana,2024,9.46030330261517,combination IMF + last-3 mean,46.63332626329583,combination IMF + last-3 mean
+GHA,Ghana,2025,9.197136598685551,combination IMF + last-3 mean,45.80806330412457,combination IMF + last-3 mean
+KEN,Kenya,2010,8.157368,World Bank GFDD,51.24383,World Bank GFDD
+KEN,Kenya,2011,8.184575,World Bank GFDD,53.02478,World Bank GFDD
+KEN,Kenya,2012,8.066826,World Bank GFDD,51.38866,World Bank GFDD
+KEN,Kenya,2013,9.564338,World Bank GFDD,49.14293,World Bank GFDD
+KEN,Kenya,2014,8.469942,World Bank GFDD,49.79905,World Bank GFDD
+KEN,Kenya,2015,8.403988,World Bank GFDD,49.7412,World Bank GFDD
+KEN,Kenya,2016,8.750386,World Bank GFDD,47.97709,World Bank GFDD
+KEN,Kenya,2017,7.625978,World Bank GFDD,47.27197,World Bank GFDD
+KEN,Kenya,2018,6.793861,World Bank GFDD,46.8247,World Bank GFDD
+KEN,Kenya,2019,6.414746,World Bank GFDD,48.87175,World Bank GFDD
+KEN,Kenya,2020,6.17158,World Bank GFDD,47.48052,World Bank GFDD
+KEN,Kenya,2021,6.141816,World Bank GFDD,42.18051,World Bank GFDD
+KEN,Kenya,2022,6.328091724636883,combination IMF + last-3 mean,44.05067758966332,combination IMF + last-3 mean
+KEN,Kenya,2023,6.196516496100349,combination IMF + last-3 mean,45.191385016613495,combination IMF + last-3 mean
+KEN,Kenya,2024,6.251230977199784,combination IMF + last-3 mean,45.997014601936314,combination IMF + last-3 mean
+KEN,Kenya,2025,6.251230977199784,combination IMF + last-3 mean,45.997014601936314,combination IMF + last-3 mean
+MDG,Madagascar,2010,4.598052,World Bank GFDD,63.65746,World Bank GFDD
+MDG,Madagascar,2011,6.744287,World Bank GFDD,62.69498,World Bank GFDD
+MDG,Madagascar,2012,6.115047,World Bank GFDD,64.55578,World Bank GFDD
+MDG,Madagascar,2013,6.37136,World Bank GFDD,61.66614,World Bank GFDD
+MDG,Madagascar,2014,6.585238,World Bank GFDD,56.41025,World Bank GFDD
+MDG,Madagascar,2015,7.367948,World Bank GFDD,51.70395,World Bank GFDD
+MDG,Madagascar,2016,7.974716,World Bank GFDD,53.49884,World Bank GFDD
+MDG,Madagascar,2017,8.204055,World Bank GFDD,50.73354,World Bank GFDD
+MDG,Madagascar,2018,8.506777,World Bank GFDD,50.15565,World Bank GFDD
+MDG,Madagascar,2019,8.031331,World Bank GFDD,49.59255,World Bank GFDD
+MDG,Madagascar,2020,6.691964,World Bank GFDD,52.47746,World Bank GFDD
+MDG,Madagascar,2021,7.32029270744323,combination IMF + last-3 mean,52.5765850923829,combination IMF + last-3 mean
+MDG,Madagascar,2022,7.325184556652305,combination IMF + last-3 mean,52.05207216740934,combination IMF + last-3 mean
+MDG,Madagascar,2023,7.90553795185607,combination IMF + last-3 mean,49.84866659285609,combination IMF + last-3 mean
+MDG,Madagascar,2024,8.130488391574675,combination IMF + last-3 mean,50.82529113165249,combination IMF + last-3 mean
+MDG,Madagascar,2025,8.062520075040817,combination IMF + last-3 mean,51.78835639395703,combination IMF + last-3 mean
+MLI,Mali,2010,4.169488,World Bank GFDD,69.57593,World Bank GFDD
+MLI,Mali,2011,4.262336,World Bank GFDD,58.89723,World Bank GFDD
+MLI,Mali,2012,4.835987,World Bank GFDD,67.43446,World Bank GFDD
+MLI,Mali,2013,4.721078,World Bank GFDD,68.4597,World Bank GFDD
+MLI,Mali,2014,3.367172,World Bank GFDD,67.362,World Bank GFDD
+MLI,Mali,2015,3.212123,World Bank GFDD,63.24656,World Bank GFDD
+MLI,Mali,2016,2.812519,World Bank GFDD,64.00502,World Bank GFDD
+MLI,Mali,2017,4.384167,World Bank GFDD,65.6302,World Bank GFDD
+MLI,Mali,2018,4.132509,World Bank GFDD,72.43898,World Bank GFDD
+MLI,Mali,2019,4.356462,World Bank GFDD,67.91374,World Bank GFDD
+MLI,Mali,2020,4.036377,World Bank GFDD,58.35493,World Bank GFDD
+MLI,Mali,2021,4.175116,last-3 mean,66.23588333333333,last-3 mean
+MLI,Mali,2022,4.175116,last-3 mean,66.23588333333333,last-3 mean
+MLI,Mali,2023,4.175116,last-3 mean,66.23588333333333,last-3 mean
+MLI,Mali,2024,4.175116,last-3 mean,66.23588333333333,last-3 mean
+MLI,Mali,2025,4.175116,last-3 mean,66.23588333333333,last-3 mean
+NGA,Nigeria,2010,2.243317,World Bank GFDD,66.87445,first value carried back
+NGA,Nigeria,2011,11.9194,World Bank GFDD,66.87445,World Bank GFDD
+NGA,Nigeria,2012,9.363226,World Bank GFDD,61.36962,World Bank GFDD
+NGA,Nigeria,2013,7.724467,World Bank GFDD,63.76931,World Bank GFDD
+NGA,Nigeria,2014,7.122639,World Bank GFDD,62.08735,World Bank GFDD
+NGA,Nigeria,2015,6.706002,World Bank GFDD,59.54843,World Bank GFDD
+NGA,Nigeria,2016,5.651366,World Bank GFDD,51.14803,World Bank GFDD
+NGA,Nigeria,2017,7.400814,World Bank GFDD,51.90541,World Bank GFDD
+NGA,Nigeria,2018,6.172265,World Bank GFDD,59.39012,World Bank GFDD
+NGA,Nigeria,2019,5.871056,World Bank GFDD,60.96111,World Bank GFDD
+NGA,Nigeria,2020,4.724388,World Bank GFDD,61.26569,World Bank GFDD
+NGA,Nigeria,2021,3.606432,World Bank GFDD,65.03506,World Bank GFDD
+NGA,Nigeria,2022,4.360510847198519,combination IMF + last-3 mean,64.2271470210662,combination IMF + last-3 mean
+NGA,Nigeria,2023,4.583458251722295,combination IMF + last-3 mean,53.48827823592734,combination IMF + last-3 mean
+NGA,Nigeria,2024,5.110330692294374,combination IMF + last-3 mean,53.37329363693668,combination IMF + last-3 mean
+NGA,Nigeria,2025,5.796984056940779,combination IMF + last-3 mean,55.07102051576288,combination IMF + last-3 mean
+RWA,Rwanda,2010,8.785488,World Bank GFDD,69.92542,World Bank GFDD
+RWA,Rwanda,2011,9.869065,World Bank GFDD,70.21587,World Bank GFDD
+RWA,Rwanda,2012,10.08424,World Bank GFDD,68.2947,World Bank GFDD
+RWA,Rwanda,2013,7.908429,World Bank GFDD,81.82916,World Bank GFDD
+RWA,Rwanda,2014,8.763428,World Bank GFDD,74.01498,World Bank GFDD
+RWA,Rwanda,2015,8.831505,World Bank GFDD,64.17924,World Bank GFDD
+RWA,Rwanda,2016,8.970894,World Bank GFDD,61.83108,World Bank GFDD
+RWA,Rwanda,2017,9.177214,World Bank GFDD,60.45543,World Bank GFDD
+RWA,Rwanda,2018,8.762162,World Bank GFDD,58.40851,World Bank GFDD
+RWA,Rwanda,2019,11.03955,World Bank GFDD,50.6745,World Bank GFDD
+RWA,Rwanda,2020,9.448387,World Bank GFDD,43.23888,World Bank GFDD
+RWA,Rwanda,2021,9.505542,World Bank GFDD,42.96809,World Bank GFDD
+RWA,Rwanda,2022,9.92074291756197,combination IMF + last-3 mean,44.10579321784371,combination IMF + last-3 mean
+RWA,Rwanda,2023,10.065751341021516,combination IMF + last-3 mean,44.07285717428727,combination IMF + last-3 mean
+RWA,Rwanda,2024,9.762141958080399,combination IMF + last-3 mean,41.62565171449543,combination IMF + last-3 mean
+RWA,Rwanda,2025,9.582444141488455,combination IMF + last-3 mean,42.09073095038349,combination IMF + last-3 mean
+SEN,Senegal,2010,5.502525,World Bank GFDD,62.61802,World Bank GFDD
+SEN,Senegal,2011,4.625899,World Bank GFDD,69.46055,World Bank GFDD
+SEN,Senegal,2012,4.881399,World Bank GFDD,69.45168,World Bank GFDD
+SEN,Senegal,2013,5.045285,World Bank GFDD,65.36079,World Bank GFDD
+SEN,Senegal,2014,4.154221,World Bank GFDD,73.37384,World Bank GFDD
+SEN,Senegal,2015,3.40097,World Bank GFDD,66.87713,World Bank GFDD
+SEN,Senegal,2016,3.323208,World Bank GFDD,64.82432,World Bank GFDD
+SEN,Senegal,2017,3.888477,World Bank GFDD,63.28812,World Bank GFDD
+SEN,Senegal,2018,3.641756,World Bank GFDD,64.59795,World Bank GFDD
+SEN,Senegal,2019,4.284309,World Bank GFDD,62.71008,World Bank GFDD
+SEN,Senegal,2020,1.633702,World Bank GFDD,63.43047,World Bank GFDD
+SEN,Senegal,2021,3.186589,last-3 mean,63.579499999999996,last-3 mean
+SEN,Senegal,2022,3.186589,last-3 mean,63.579499999999996,last-3 mean
+SEN,Senegal,2023,3.186589,last-3 mean,63.579499999999996,last-3 mean
+SEN,Senegal,2024,3.186589,last-3 mean,63.579499999999996,last-3 mean
+SEN,Senegal,2025,3.186589,last-3 mean,63.579499999999996,last-3 mean
+TUN,Tunisia,2010,3.055256,World Bank GFDD,49.07919,World Bank GFDD
+TUN,Tunisia,2011,2.856391,World Bank GFDD,53.07304,World Bank GFDD
+TUN,Tunisia,2012,2.89965,World Bank GFDD,52.62492,World Bank GFDD
+TUN,Tunisia,2013,3.03634,World Bank GFDD,49.44106,World Bank GFDD
+TUN,Tunisia,2014,3.00624,World Bank GFDD,50.26426,World Bank GFDD
+TUN,Tunisia,2015,3.053737,World Bank GFDD,51.11456,World Bank GFDD
+TUN,Tunisia,2016,2.430699,World Bank GFDD,47.60377,World Bank GFDD
+TUN,Tunisia,2017,2.472491,World Bank GFDD,47.39261,World Bank GFDD
+TUN,Tunisia,2018,2.629314,World Bank GFDD,46.1991,World Bank GFDD
+TUN,Tunisia,2019,3.402223,World Bank GFDD,43.84999,World Bank GFDD
+TUN,Tunisia,2020,3.143321,World Bank GFDD,44.35859,World Bank GFDD
+TUN,Tunisia,2021,2.848096,World Bank GFDD,46.93028,World Bank GFDD
+TUN,Tunisia,2022,3.131213333333333,last-3 mean,45.04628666666667,last-3 mean
+TUN,Tunisia,2023,3.131213333333333,last-3 mean,45.04628666666667,last-3 mean
+TUN,Tunisia,2024,3.131213333333333,last-3 mean,45.04628666666667,last-3 mean
+TUN,Tunisia,2025,3.131213333333333,last-3 mean,45.04628666666667,last-3 mean
+TZA,Tanzania,2010,5.767507,World Bank GFDD,65.33226,World Bank GFDD
+TZA,Tanzania,2011,7.180097,World Bank GFDD,65.61318,World Bank GFDD
+TZA,Tanzania,2012,7.034775,World Bank GFDD,63.96503,World Bank GFDD
+TZA,Tanzania,2013,7.525473,World Bank GFDD,63.47192,World Bank GFDD
+TZA,Tanzania,2014,8.494184,World Bank GFDD,63.83636,World Bank GFDD
+TZA,Tanzania,2015,7.847142,World Bank GFDD,64.42577,World Bank GFDD
+TZA,Tanzania,2016,9.077875,World Bank GFDD,64.8306,World Bank GFDD
+TZA,Tanzania,2017,8.934196,World Bank GFDD,66.54134,World Bank GFDD
+TZA,Tanzania,2018,8.799294,World Bank GFDD,67.75414,World Bank GFDD
+TZA,Tanzania,2019,8.998036,World Bank GFDD,67.50677,World Bank GFDD
+TZA,Tanzania,2020,8.409493,World Bank GFDD,62.2519,World Bank GFDD
+TZA,Tanzania,2021,8.044245,World Bank GFDD,54.80177,World Bank GFDD
+TZA,Tanzania,2022,8.511874015119295,combination IMF + last-3 mean,53.74033033781507,combination IMF + last-3 mean
+TZA,Tanzania,2023,8.551818877210234,combination IMF + last-3 mean,52.29077453214959,combination IMF + last-3 mean
+TZA,Tanzania,2024,8.629837430932302,combination IMF + last-3 mean,50.654294504367854,combination IMF + last-3 mean
+TZA,Tanzania,2025,8.415869835968719,combination IMF + last-3 mean,50.34153083676727,combination IMF + last-3 mean
+UGA,Uganda,2010,8.607578,World Bank GFDD,62.6906,World Bank GFDD
+UGA,Uganda,2011,10.15799,World Bank GFDD,53.49609,World Bank GFDD
+UGA,Uganda,2012,10.96422,World Bank GFDD,49.74722,World Bank GFDD
+UGA,Uganda,2013,10.31785,World Bank GFDD,56.12995,World Bank GFDD
+UGA,Uganda,2014,8.826283,World Bank GFDD,57.58946,World Bank GFDD
+UGA,Uganda,2015,8.625214,World Bank GFDD,64.3294,World Bank GFDD
+UGA,Uganda,2016,10.0059,World Bank GFDD,58.96709,World Bank GFDD
+UGA,Uganda,2017,10.68296,World Bank GFDD,57.90394,World Bank GFDD
+UGA,Uganda,2018,9.739607,World Bank GFDD,62.67858,World Bank GFDD
+UGA,Uganda,2019,10.91215,World Bank GFDD,57.64246,World Bank GFDD
+UGA,Uganda,2020,8.615598,World Bank GFDD,60.58733,World Bank GFDD
+UGA,Uganda,2021,9.678479,World Bank GFDD,55.01469,World Bank GFDD
+UGA,Uganda,2022,9.546655671465059,combination IMF + last-3 mean,56.6211508006637,combination IMF + last-3 mean
+UGA,Uganda,2023,9.829473288423586,combination IMF + last-3 mean,56.76556613837,combination IMF + last-3 mean
+UGA,Uganda,2024,9.798163100090802,combination IMF + last-3 mean,56.432920465017425,combination IMF + last-3 mean
+UGA,Uganda,2025,9.798163100090802,combination IMF + last-3 mean,56.432920465017425,combination IMF + last-3 mean
+ZAF,South Africa,2010,3.069654,World Bank GFDD,57.90926,World Bank GFDD
+ZAF,South Africa,2011,2.763536,World Bank GFDD,57.57616,World Bank GFDD
+ZAF,South Africa,2012,3.047073,World Bank GFDD,55.04587,World Bank GFDD
+ZAF,South Africa,2013,3.073171,World Bank GFDD,55.84389,World Bank GFDD
+ZAF,South Africa,2014,3.325192,World Bank GFDD,56.76745,World Bank GFDD
+ZAF,South Africa,2015,2.888509,World Bank GFDD,59.39613,World Bank GFDD
+ZAF,South Africa,2016,3.462312,World Bank GFDD,58.77274,World Bank GFDD
+ZAF,South Africa,2017,3.662491,World Bank GFDD,60.25425,World Bank GFDD
+ZAF,South Africa,2018,3.185765,World Bank GFDD,61.85694,World Bank GFDD
+ZAF,South Africa,2019,3.313691,World Bank GFDD,61.37758,World Bank GFDD
+ZAF,South Africa,2020,2.874784,World Bank GFDD,63.06261,World Bank GFDD
+ZAF,South Africa,2021,3.05382,World Bank GFDD,61.01405,World Bank GFDD
+ZAF,South Africa,2022,3.230984836761704,combination IMF + last-3 mean,58.54980378182132,combination IMF + last-3 mean
+ZAF,South Africa,2023,3.38124807504733,combination IMF + last-3 mean,57.56975441615027,combination IMF + last-3 mean
+ZAF,South Africa,2024,3.375969101790662,combination IMF + last-3 mean,57.61333130042166,combination IMF + last-3 mean
+ZAF,South Africa,2025,3.375969101790662,combination IMF + last-3 mean,57.61333130042166,combination IMF + last-3 mean
+ZMB,Zambia,2010,9.852324,World Bank GFDD,72.10779,World Bank GFDD
+ZMB,Zambia,2011,8.494536,World Bank GFDD,67.36182,World Bank GFDD
+ZMB,Zambia,2012,8.77597,World Bank GFDD,63.93421,World Bank GFDD
+ZMB,Zambia,2013,8.770688,World Bank GFDD,62.21162,World Bank GFDD
+ZMB,Zambia,2014,8.386608,World Bank GFDD,60.27587,World Bank GFDD
+ZMB,Zambia,2015,6.970846,World Bank GFDD,64.53497,World Bank GFDD
+ZMB,Zambia,2016,9.62908,World Bank GFDD,65.47514,World Bank GFDD
+ZMB,Zambia,2017,12.0457,World Bank GFDD,62.45521,World Bank GFDD
+ZMB,Zambia,2018,5.71987,World Bank GFDD,64.54994,World Bank GFDD
+ZMB,Zambia,2019,8.404098,World Bank GFDD,63.58596,World Bank GFDD
+ZMB,Zambia,2020,6.621246,World Bank GFDD,63.90178,World Bank GFDD
+ZMB,Zambia,2021,9.416218,World Bank GFDD,57.16027,World Bank GFDD
+ZMB,Zambia,2022,8.513005787485067,combination IMF + last-3 mean,56.14707749907282,combination IMF + last-3 mean
+ZMB,Zambia,2023,8.533618316576295,combination IMF + last-3 mean,56.201606705618104,combination IMF + last-3 mean
+ZMB,Zambia,2024,8.077310467473852,combination IMF + last-3 mean,56.15184922403867,combination IMF + last-3 mean
+ZMB,Zambia,2025,8.102061282298825,combination IMF + last-3 mean,56.505898169352285,combination IMF + last-3 mean

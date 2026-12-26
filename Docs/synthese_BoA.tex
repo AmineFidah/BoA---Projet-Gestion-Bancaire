@@ -1,0 +1,540 @@
+% Synthèse du projet BoA : toutes les étapes, des CDS à la recommandation au comité.
+% Compiler depuis le dossier Docs :  pdflatex synthese_BoA.tex  (deux fois, pour la table des matières)
+% Les tableaux viennent des fichiers écrits par les scripts des étapes 5 à 8.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{RGB}{0,0,128}
+\newtcolorbox{formule}[1]{colback=navy!4,colframe=navy,coltitle=white,title={#1},
+  fonttitle=\normalsize,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt}
+\newtcolorbox{donnees}[1][Données]{colback=gray!8,colframe=gray!65,coltitle=white,title={#1},
+  fonttitle=\bfseries\normalsize,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{attention}[1]{colback=orange!6,colframe=orange!75!black,coltitle=white,title={#1},
+  fonttitle=\normalsize,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{conclusion}[1]{colback=green!4,colframe=green!40!black,coltitle=white,title={#1},
+  fonttitle=\bfseries\normalsize,boxrule=0.8pt,arc=2pt}
+\newtcolorbox{exemple}[1]{colback=white,colframe=gray!50,coltitle=black,colbacktitle=gray!15,title={#1},
+  fonttitle=\bfseries\normalsize,boxrule=0.5pt,arc=2pt}
+
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\DR}{\mathrm{DR}}
+\newcommand{\EAD}{\mathrm{EAD}}
+\newcommand{\LGD}{\mathrm{LGD}}
+\newcommand{\EL}{\mathrm{EL}}
+\newcommand{\EC}{\mathrm{EC}}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\ES}{\mathrm{ES}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\ROE}{\mathrm{ROE}}
+\newcommand{\RAROC}{\mathrm{RAROC}}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\RN}{\mathrm{RN}}
+\newcommand{\CS}{\mathrm{CS}}
+\newcommand{\E}{\mathbb{E}}
+
+\input{../Copule/copule_tables.tex}
+\input{../Raroc/raroc_tables.tex}
+\input{../Bilan/bilan_tables.tex}
+
+\title{\textbf{Expansion de Bank of Africa en Afrique}\\[2pt]
+  \large Synthèse du projet : des CDS souverains à la recommandation au comité}
+\author{Projet « Gestion bancaire »}
+\date{2 novembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bank of Africa (BoA) veut développer son crédit en Afrique. Ce document explique, de bout en bout et sans
+supposer de connaissances préalables, comment on répond à la question du comité : \emph{dans quels pays
+s'étendre, dans quel ordre et jusqu'où}. On mesure d'abord le risque de défaut de 22 pays à partir des
+marchés (CDS, obligations) et de leurs fondamentaux ; on relie ces risques par une copule qui crée les
+mauvaises années communes ; on en tire la perte attendue et le capital à réserver pour chaque pays ; on
+compare ce capital à ce que rapporte le crédit (RAROC) ; enfin on mesure ce que l'expansion ferait au bilan
+de BoA. Résultat : une expansion en quatre vagues, en commençant par \VagueA, puis \VagueB. Jusqu'à la
+troisième vague, la rentabilité moyenne du groupe est maintenue ; au-delà, c'est le \textbf{ratio de
+solvabilité réglementaire de 12\,\%} qui bloque : BoA n'a que \MargeAvant{} MDH de fonds propres au-dessus
+de ce minimum et devrait en lever pour s'étendre dans les 22 pays.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ===========================================================================
+\section{La question et la démarche}
+
+\subsection{La question du comité}
+Bank of Africa, groupe bancaire marocain, est présente dans une vingtaine de pays africains. Le comité
+demande : \textbf{dans quels pays développer le crédit, dans quel ordre, et avec quel volume}, sachant que ces
+marchés offrent une forte croissance mais un risque élevé. L'objectif retenu est \textbf{l'expansion}.
+
+\subsection{Le principe : rentabilité contre risque}
+Prêter rapporte une marge, mais certains emprunteurs ne remboursent pas. Une banque doit donc :
+\begin{enumerate}
+  \item estimer la \textbf{perte moyenne} attendue chaque année (elle est couverte par la marge) ;
+  \item réserver des \textbf{fonds propres} pour les mauvaises années, où les pertes dépassent la moyenne ;
+  \item comparer ce que rapporte le crédit à ces fonds propres immobilisés.
+\end{enumerate}
+
+\subsection{Les huit étapes}
+\begin{center}
+\small
+\begin{tabular}{clp{6.6cm}l}
+\toprule
+\# & Étape & Ce qu'elle produit & Dossier \\
+\midrule
+1 & Pays & les 22 pays étudiés & \texttt{Docs/} \\
+2 & Variables et ACP & deux indicateurs synthétiques par pays & \texttt{Regression/} \\
+3 & Intensité de défaut $\lambda$ & $\lambda$ lu dans les CDS et les obligations & \texttt{Regression/} \\
+4 & Régression & $\lambda$ et PD de chaque pays & \texttt{Regression/} \\
+5 & Copule & pertes, VaR, ES, capital par pays & \texttt{Copule/} \\
+6 & Rendement & ce que rapporte le crédit par pays & \texttt{Rendement/} \\
+7 & RAROC & ordre de l'expansion & \texttt{Raroc/} \\
+8 & Bilan & ratios de BoA après l'expansion, solvabilité & \texttt{Bilan/} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Tout est calculé pour \textbf{un an} (2025), avec une perte en cas de défaut $\LGD = 60\,\%$ et, en attendant
+les vrais encours, \textbf{1\,000 MDH de crédit par pays}.
+
+% ===========================================================================
+\section{Étape 1 : les 22 pays}
+On part des 19 pays où le groupe est présent et de 11 candidats, et l'on retient 22 pays selon la couverture
+géographique, la disponibilité de données de marché et la diversité des régimes de change.
+\begin{center}
+\small
+\begin{tabular}{lp{11.5cm}}
+\toprule
+Présence BoA (16) & Côte d'Ivoire, Sénégal, Bénin, Burkina Faso, Mali, Gabon, Congo, Djibouti, Kenya, Éthiopie,
+Rwanda, Ouganda, Tanzanie, Madagascar, RDC, Ghana \\
+Candidats (6) & Cameroun, Nigeria, Zambie, Angola, Afrique du Sud, Tunisie \\
+\bottomrule
+\end{tabular}
+\end{center}
+Le Maroc est exclu : c'est le siège du groupe. Détail : \texttt{Docs/selection\_pays\_BoA.pdf}.
+
+% ===========================================================================
+\section{Étapes 2 à 4 : la probabilité de défaut de chaque pays}
+
+\subsection{L'intensité de défaut $\lambda$ et la PD}
+L'\textbf{intensité de défaut} $\lambda$ est la vitesse à laquelle les défauts surviennent : avec
+$\lambda = 5\,\%$, un emprunteur encore sain a environ 5\,\% de chances de faire défaut dans l'année. Si
+$\lambda$ est constante, la probabilité de survivre $t$ années vaut $e^{-\lambda t}$, d'où :
+\begin{formule}{Probabilité de défaut à un an}
+\[
+\PD = 1 - e^{-\lambda}.
+\]
+\end{formule}
+On suppose que le risque d'un emprunteur de BoA dans un pays est celui de l'État de ce pays (hypothèse du
+pipeline). $\lambda$ ne s'observe pas directement : on le lit dans des prix de marché quand ils existent, et on
+le prédit sinon.
+
+\subsection{Cas 1 : les pays avec un CDS (Afrique du Sud, Égypte)}
+Un \textbf{CDS} (\emph{Credit Default Swap}) est une assurance contre le défaut d'un État. L'acheteur paie
+chaque année une prime $s$ ; en cas de défaut, il reçoit la perte $\LGD$. À l'équilibre, la prime payée égale
+la perte moyenne reçue, $s = \lambda \times \LGD$ : c'est le \textbf{triangle du crédit},
+\[
+\lambda = \frac{s}{\LGD}.
+\]
+On prend comme niveau annuel le milieu géométrique $\sqrt{s_{\min} s_{\max}}$ du CDS de l'année.
+\begin{exemple}{Exemple : Afrique du Sud 2025}
+CDS entre 134,5 et 275,7 points de base, d'où $s = \sqrt{134{,}5 \times 275{,}7} \approx 192{,}6$ pb,
+$\lambda = 0{,}01926 / 0{,}6 = 3{,}21\,\%$ et $\PD = 1 - e^{-0{,}0321} = 3{,}16\,\%$.
+\end{exemple}
+
+\subsection{Cas 2 : les $\lambda$ générés à partir des obligations locales (Kenya)}
+Pour avoir plus de pays, on part du rendement de la dette en monnaie locale, dont on retire l'inflation et le
+taux américain ; on recale l'écart obtenu sur l'Afrique du Sud ($s = 0{,}826 + 0{,}441\,z$) ; puis on lit
+$\lambda$ dans le prix d'une obligation dont le recouvrement est payé au moment du défaut (« convention B »).
+Kenya 2025 : $\lambda = 4{,}95\,\%$, $\PD = 4{,}83\,\%$. L'Ouganda, traité de la même façon, a été écarté par
+l'étape 4 : son $\lambda$ généré contredisait ses fondamentaux.
+
+\subsection{Cas 3 : la régression, pour tous les autres pays}
+On résume neuf variables (dette, inflation, croissance, solde courant, trois indicateurs de gouvernance, taux
+de créances en souffrance, réserves) par une \textbf{analyse en composantes principales} (ACP) sur 400
+couples pays-année. On garde deux axes, ceux dont la valeur propre dépasse le seuil de bruit de
+Marchenko--Pastur (2,85 et 1,48, seuil 1,32) :
+\begin{itemize}
+  \item \textbf{PC1, qualité des institutions} (32\,\% de la variance) ;
+  \item \textbf{PC2, tension budgétaire et bancaire} (16\,\%).
+\end{itemize}
+On relie ensuite le $\lambda$ connu des cas 1 et 2 (39 couples pays-année) à ces axes et à l'indice de peur
+des marchés mondiaux (VIX) :
+\begin{formule}{Régression de l'étape 4 (modèle final)}
+\[
+\log\lambda = -2{,}811 - 0{,}391\,\mathrm{PC1} + 0{,}081\,\mathrm{PC2} + 0{,}0073\,\mathrm{VIX},
+\qquad R^2 = 0{,}71 .
+\]
+\end{formule}
+Une meilleure gouvernance fait nettement baisser le risque : un point de PC1 en plus réduit $\lambda$
+d'environ 32\,\%. Prédire un pays retiré de l'estimation réduit l'erreur de 44\,\% par rapport à une simple
+moyenne. Une borne haute de $\lambda$ (avec 1,645 écart-type de prédiction) sert au scénario « PD prudentes ».
+\begin{exemple}{Exemple : Mali 2025}
+$\mathrm{PC1} = -2{,}714$, $\mathrm{PC2} = -0{,}880$, $\mathrm{VIX} = 18{,}93$ :
+$\log\hat\lambda = -2{,}811 + 1{,}061 - 0{,}072 + 0{,}139 = -1{,}682$, donc $\hat\lambda = 18{,}6\,\%$ et
+$\PD = 17{,}0\,\%$.
+\end{exemple}
+Détail : \texttt{Docs/regression\_lambda\_\_CDS.pdf} et \texttt{Docs/lambda\_eurobond\_accurate.pdf}.
+
+% ===========================================================================
+\section{Étape 5 : la copule, des risques séparés au risque du portefeuille}
+
+\subsection{Pourquoi une copule}
+Les PD disent le risque de chaque pays pris seul, pas s'ils font défaut \emph{ensemble}. Or une crise
+régionale (matières premières, dollar fort, taux mondiaux) frappe tous les pays la même année. Une
+\textbf{copule} relie des risques individuels en un risque commun sans changer les PD de chaque pays.
+
+\subsection{Le modèle à un facteur}
+La « santé » de chaque emprunteur $j$ du pays $i$ mélange un choc commun et un choc propre :
+\[
+X_{ij} = -\sqrt{\rho}\,M + \sqrt{1-\rho}\,\varepsilon_{ij}, \qquad M,\ \varepsilon_{ij} \sim \mathcal N(0,1),
+\qquad \text{défaut si } X_{ij} < \Phi^{-1}(\PD_i).
+\]
+$M$ est la \textbf{conjoncture africaine} de l'année ($M$ élevé = mauvaise année), la même pour tous ;
+$\rho = 0{,}12$ est la part du risque qui vient de cette conjoncture. Sachant $M$, les emprunteurs sont
+indépendants ; avec beaucoup de petits prêts, la part des crédits en défaut est donnée par la formule de
+Vasicek (celle de Bâle) :
+\begin{formule}{Taux de défaut du pays $i$ sachant la conjoncture $M$}
+\[
+\DR_i(M) = \Phi\!\left(\frac{\Phi^{-1}(\PD_i) + \sqrt{\rho}\,M}{\sqrt{1-\rho}}\right),
+\qquad \E\big[\DR_i(M)\big] = \PD_i .
+\]
+\end{formule}
+Exemple : avec $\PD = 7{,}2\,\%$, le taux de défaut vaut 6,0\,\% une année médiane, 13,9\,\% une année sur 10
+($M = 1{,}28$) et 24,3\,\% une année sur 100 ($M = 2{,}33$).
+
+\subsection{Pertes, VaR, ES et capital}
+\begin{formule}{Mesures de risque}
+\[
+L_i(M) = \EAD_i\,\LGD\,\DR_i(M), \qquad
+\EL_i = \E[L_i(M)] = \EAD_i\,\LGD\,\PD_i,
+\]
+\[
+\VaR_{99\%} = L\big(\Phi^{-1}(0{,}99)\big),
+\]
+\[
+C_i = \E\big[L_i(M) \mid M \ge 2{,}326\big], \qquad \ES = \sum_i C_i, \qquad \EC_i = C_i - \EL_i .
+\]
+\end{formule}
+\begin{itemize}
+  \item \textbf{EL} (perte attendue) : la perte moyenne, couverte par la marge.
+  \item \textbf{VaR} : la perte de la pire année sur 100. Comme la perte croît avec $M$, c'est la perte en
+    $M = 2{,}326$ : aucun tirage au hasard n'est nécessaire.
+  \item \textbf{ES} : la perte moyenne des 1\,\% pires années ; $C_i$ est la part du pays $i$.
+  \item \textbf{EC} (capital économique) : les fonds propres à réserver pour la perte \emph{inattendue}.
+\end{itemize}
+Les intégrales sont calculées sur une grille de valeurs de $M$ (de $-8$ à $8$, pas de 0,001). Avec 1\,000 MDH
+par pays : $\EL = \ELtot$, $\VaR = \VaRtot$, $\ES = \EStot$ et $\EC = \ECtot$ MDH.
+\begin{center}
+\scriptsize
+\begin{tabular}{lrrrrrrr}
+\toprule
+Pays & $\PD$ (\%) & $\PD^{\text{haut}}$ (\%) & $\EL_i$ & $L_i(q)$ & $C_i$ & $\EC_i$ & $\EC_i/\EAD_i$ (\%) \\
+\midrule
+\TableauPays
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Montants en MDH ; $^{*}$ : $\lambda$ observé. Détail : \texttt{Copule/copule\_etape5.pdf}.}
+
+\subsection{Les scénarios}
+\begin{center}
+\small
+\begin{tabular}{lcl}
+\toprule
+Scénario & $M$ & Ce qui change \\
+\midrule
+Central & -- & pertes attendues \\
+Ralentissement & 1,28 & une année sur 10 \\
+Crise sévère & 2,33 & une année sur 100 \\
+Crise + $\rho$ fort & 2,33 & corrélation doublée ($\rho = 0{,}24$) \\
+PD prudentes & 2,33 & borne haute des PD prédites par la régression \\
+\bottomrule
+\end{tabular}
+\end{center}
+Sans copule ($\rho = 0$), chaque année perdrait exactement la moyenne et le capital nécessaire serait nul :
+c'est la dépendance entre pays qui crée les mauvaises années.
+
+% ===========================================================================
+\section{Étape 6 : ce que rapporte le crédit}
+\begin{formule}{Rendement avant pertes}
+\[
+\Pi_i = \EAD_i \times m_i \times (1 - \CE_i)
+\]
+\end{formule}
+\begin{itemize}
+  \item $m_i$, \textbf{marge nette d'intérêt} : intérêts reçus moins intérêts payés, rapportés aux actifs ;
+  \item $\CE_i$, \textbf{coefficient d'exploitation} : part des revenus absorbée par les frais (salaires,
+    agences, informatique).
+\end{itemize}
+Ce sont des \textbf{moyennes du secteur bancaire} de chaque pays. La Banque mondiale ne les publie que jusqu'en
+2019--2021 : on les complète jusqu'en 2025 avec les comptes bancaires agrégés du FMI. La méthode a été
+choisie en cachant les quatre dernières années connues et en les prédisant : moitié série du FMI raccordée
+au niveau de la Banque mondiale, moitié moyenne des trois dernières années (la tendance linéaire, à l'inverse,
+est la pire). Exemple, Rwanda : $1\,000 \times 9{,}6\,\% \times (1 - 42{,}1\,\%) = 55{,}5$ MDH par an.
+\begin{center}
+\scriptsize
+\begin{tabular}{lrlrl}
+\toprule
+Pays & $m$ (\%) & source & $\CE$ (\%) & source \\
+\midrule
+\TableauMCE
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Détail : \texttt{Raroc/raroc\_etape6\_7.pdf}, section 3.}
+
+% ===========================================================================
+\section{Étape 7 : le RAROC et l'ordre de l'expansion}
+
+\subsection{Le RAROC}
+\begin{formule}{Rendement ajusté du risque, rapporté au capital}
+\[
+\RAROC_i = \frac{\Pi_i - \EL_i}{\EC_i}, \qquad
+\RAROC_i^{(s)} = \frac{\Pi_i - L_i(m_s)}{\EC_i}.
+\]
+\end{formule}
+Le premier dit ce que rapporte chaque dirham de fonds propres alloué au pays une année moyenne ; le second, ce
+qu'il rapporterait si l'année de crise $s$ arrivait. $\RAROC_i^{(s)} \ge -100\,\%$ signifie que la perte de
+crise reste couverte par le capital alloué. On compare au \textbf{ROE de BoA} :
+$\ROE = \RNPG / \CPpg = \ROEboa$ (rapport de gestion 2025).
+
+\subsection{Comment l'ordre est décidé}
+L'objectif est l'expansion : le RAROC ne refuse aucun pays, il fixe l'ordre. Seuls deux des cinq RAROC servent
+à classer :
+\begin{enumerate}
+  \item \textbf{RAROC de crise sévère $< -100\,\%$} (perte de crise non couverte) : vague 4 ;
+  \item sinon, \textbf{RAROC central} $> \ROE_{\text{BoA}}$ : vague 1 ; entre 0 et $\ROE_{\text{BoA}}$ : vague 2 ;
+    $\le 0$ : vague 3 ;
+  \item dans chaque vague, RAROC central décroissant.
+\end{enumerate}
+Les scénarios « crise + $\rho$ fort » et « PD prudentes » servent à vérifier la stabilité du classement.
+
+\subsection{Résultats}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rlcrrrrrrrr}
+\toprule
+& & & & & & & \multicolumn{4}{c}{RAROC} \\
+\cmidrule(lr){8-11}
+Ordre & Pays & Vague & $\Pi_i$ & $\EL_i$ & $\EC_i$ & $\Pi_i - \EL_i$ & central & crise sévère & crise + $\rho$ fort & PD prudentes \\
+\midrule
+\TableauExpansion
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Montants en MDH par an pour 1\,000 MDH ; (c) : pays candidat.}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{../Raroc/raroc_expansion.png}
+\caption{RAROC central par pays et vague d'expansion. Tirets : ROE de BoA.}
+\end{figure}
+En tête, des pays à marge élevée et risque modéré (Rwanda : marge 9,6\,\%, frais 42\,\%, PD 2,6\,\%) ; en bas,
+des frais très élevés (RDC : 81\,\%) ou des PD élevées (Mali, RDC). Ordre d'entrée dans les pays candidats :
+\OrdreEntree.
+
+% ===========================================================================
+\section{Étape 8 : ce que l'expansion fait au bilan de BoA}
+
+\subsection{Le bilan de départ (fin 2025)}
+\begin{donnees}[Données : Bank of Africa, comptes consolidés 2025]
+\begin{tabular}{p{9.5cm}r}
+Poste & MDH \\
+\midrule
+\TableauBilanAvant
+\end{tabular}
+\end{donnees}
+On compare quatre stratégies, qui ajoutent les vagues une à une : vague 1 (3 pays), vagues 1--2 (6), vagues 1--3
+(13), vagues 1--4 (22), à 1\,000 MDH par pays.
+
+\subsection{Les ratios du cours}
+\begin{formule}{Après une expansion $\Delta C$ (crédits nouveaux)}
+\[
+\RN' = \RN + \sum_i (\Pi_i - L_i), \qquad
+\text{LDR} = \frac{C + \Delta C}{D + \Delta D}, \qquad
+\ROE = \frac{\RN'}{\CP},
+\]
+\[
+\text{ROA} = \frac{\RN'}{A + \Delta C}, \qquad
+\text{TCS} = \frac{\CS + \sum_i \text{défauts}_i}{C + \Delta C}.
+\]
+\end{formule}
+$L_i$ est la perte attendue en cas central, la perte de crise dans un scénario. Les nouveaux crédits sont
+supposés financés sans dépôts locaux ($\Delta D = 0$), ce qui maximise la hausse du LDR.
+\begin{exemple}{Exemple : ROE de la vague 1 en année moyenne}
+$\sum\Pi_i = 147{,}1$ et $\sum\EL_i = 77{,}1$ MDH : l'expansion rapporte $+70$ MDH. Résultat
+$3\,813 + 70 = 3\,883$ MDH, et $\ROE = 3\,883 / 31\,800 = 12{,}2\,\%$.
+\end{exemple}
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{ROE} & LDR & TCS & Fonds propres restants \\
+\cmidrule(lr){2-4}
+Stratégie & central & crise sévère & crise + $\rho$ fort & & crise sévère & crise + $\rho$ fort \\
+\midrule
+\TableauSynthese
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{La solvabilité réglementaire}
+\begin{formule}{Ratio de solvabilité (Bâle, approche standard de Bank Al-Maghrib)}
+\[
+\text{ratio} = \frac{\text{fonds propres} + \sum_i(\Pi_i - L_i)}{\text{RWA} + \Delta\text{RWA}} \;\ge\; 12\,\%,
+\]
+\[
+\Delta\text{RWA} = w\sum_i \EAD_i + 12{,}5 \times 15\,\% \times \sum_i \EAD_i\, m_i .
+\]
+\end{formule}
+\begin{itemize}
+  \item \textbf{RWA} (actifs pondérés par les risques) : chaque actif compte selon son risque. Un crédit à une
+    entreprise non notée compte à $w = 100\,\%$ (test à 150\,\%).
+  \item Le second terme ajoute le \textbf{risque opérationnel} : 15\,\% des nouveaux revenus, multipliés par 12,5
+    pour être exprimés en actifs pondérés.
+  \item Le \textbf{numérateur} reçoit le résultat de l'expansion, positif ou négatif.
+\end{itemize}
+Avant l'expansion : fonds propres \FPtotal{} MDH, actifs pondérés \RWAavant{} MDH, ratio \TotalAvant{}. La marge
+au-dessus de 12\,\% n'est que de \MargeAvant{} MDH.
+\begin{exemple}{Exemple : les 22 pays, année moyenne}
+$\Delta\text{RWA} = 22\,000 + 2\,311 = 24\,311$ MDH, d'où $\text{RWA} = 354\,309$ MDH. L'expansion perd
+$565 - 1\,075 = -510$ MDH, d'où des fonds propres de $42\,449 - 510 = 41\,939$ MDH. Ratio :
+$41\,939 / 354\,309 = 11{,}84\,\% < 12\,\%$.
+\end{exemple}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\textbf{Ratio global de solvabilité (minimum 12\,\%)}\\[2pt]
+\begin{tabular}{lrrrrrr}
+\toprule
+Stratégie & \ScenarioHeads \\
+\midrule
+\TableauBaleTotal
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{La capacité d'expansion}
+Pour un même ensemble de pays, avec $k$ MDH prêtés par pays, le résultat ($k\,a$) et les actifs pondérés
+($k\,b$) sont proportionnels à $k$. Le volume qui amène le ratio exactement à 12\,\% est
+\[
+k_{\max} = \frac{\text{FP} - 12\,\%\ \text{RWA}}{12\,\%\ b - a}.
+\]
+Exemple, vague 1 en crise sévère : $a = -0{,}148$, $b = 3{,}51$, d'où
+$k_{\max} = 2\,849 / (0{,}12 \times 3{,}51 + 0{,}148) \approx 5\,006$ MDH par pays, soit environ 15\,000 MDH
+au total.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{pondération 100\,\%} & \multicolumn{3}{c}{pondération 150\,\%} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Pays visés & nombre & central & crise sévère & crise + $\rho$ fort & central & crise sévère & crise + $\rho$ fort \\
+\midrule
+\TableauCapacite
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Expansion totale maximale (MDH) qui maintient le ratio global à 12\,\%. Détail : \texttt{Bilan/bilan\_etape8.pdf}.}
+
+% ===========================================================================
+\section{Conclusion}
+\begin{conclusion}{Recommandation au comité}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{S'étendre par vagues, dans l'ordre du RAROC.} Vague 1 : \VagueA{} (l'expansion augmente la
+    rentabilité du groupe). Vague 2 : \VagueB{} (rentable, mais dilue le ROE). Vague 3 : \VagueC. Vague 4, en
+    dernier et avec de petits volumes : \VagueD.
+  \item \textbf{Ordre d'entrée dans les pays candidats :} \OrdreEntree.
+  \item \textbf{Jusqu'à la vague 3, la rentabilité moyenne du groupe est maintenue} (ROE de 12\,\%) et le ratio
+    de solvabilité reste au-dessus de 12\,\%, tout juste en crise sévère.
+  \item \textbf{La limite est le capital réglementaire} : sans nouveaux fonds propres, l'expansion ne peut pas
+    dépasser environ 11 à 15 milliards de dirhams pour rester au-dessus de 12\,\% en crise sévère. S'étendre
+    dans les 22 pays demande de lever environ 3 à 4,5 milliards de dirhams de fonds propres.
+\end{enumerate}
+\end{conclusion}
+
+% ===========================================================================
+\section{Limites}
+\begin{itemize}
+  \item \textbf{Pertes pessimistes} : la perte attendue du modèle (médiane \ELmed{} de l'encours) vaut environ
+    2,7 fois le coût du risque réel de BoA (1,4\,\% de ses crédits), parce que les PD viennent des CDS, qui
+    contiennent une prime de risque, et que la PD de l'État est appliquée à tous les emprunteurs. L'ordre des
+    pays reste informatif ; les niveaux de RAROC et les baisses de ROE en crise sont surestimés.
+  \item \textbf{Peu de pays pour estimer la régression} : trois, dont un généré ; neuf pays sont hors de
+    l'intervalle des données (extrapolation).
+  \item \textbf{Une seule conjoncture commune} : deux pays d'une même union monétaire ne sont pas plus liés
+    qu'avec le reste de l'Afrique.
+  \item \textbf{Moyennes du secteur bancaire} plutôt que chiffres de BoA ; données anciennes pour l'UEMOA et la
+    Tunisie.
+  \item \textbf{Encours provisoires} : 1\,000 MDH par pays ; les ratios du bilan évoluent à peu près en
+    proportion des volumes.
+  \item \textbf{Solvabilité} : pondération des nouveaux crédits supposée à 100\,\% ; pertes du portefeuille
+    existant en crise non comptées ; résultat ajouté avant impôt.
+  \item \textbf{Pas de canal de change} : la dépréciation des monnaies locales n'est pas modélisée.
+\end{itemize}
+
+% ===========================================================================
+\section{Glossaire}
+\begin{center}
+\small
+\begin{tabular}{lp{12.3cm}}
+\toprule
+ACP & analyse en composantes principales : résume des variables corrélées en quelques axes \\
+CDS & \emph{Credit Default Swap} : assurance contre le défaut d'un État ; sa prime révèle le risque \\
+CE & coefficient d'exploitation : frais de fonctionnement / revenus \\
+CET1, Tier 1 & fonds propres de base, et de catégorie 1 (la partie la plus solide des fonds propres) \\
+Copule & outil qui relie des risques individuels en un risque commun \\
+EAD & \emph{Exposure At Default} : encours de crédit exposé \\
+EC & capital économique : fonds propres réservés pour la perte inattendue \\
+EL & \emph{Expected Loss} : perte attendue, $\EAD \times \LGD \times \PD$ \\
+ES & \emph{Expected Shortfall} : perte moyenne des 1\,\% pires années \\
+LDR & \emph{Loan-to-Deposit Ratio} : crédits / dépôts (liquidité) \\
+LGD & \emph{Loss Given Default} : part perdue en cas de défaut (60\,\%) \\
+$\lambda$ & intensité de défaut : vitesse à laquelle les défauts surviennent \\
+MDH & millions de dirhams \\
+PD & probabilité de défaut à un an \\
+RAROC & \emph{Risk-Adjusted Return On Capital} : $(\Pi - \EL)/\EC$ \\
+ROA, ROE & résultat net / total du bilan ; résultat net / fonds propres \\
+RWA & \emph{Risk-Weighted Assets} : actifs pondérés par leur risque, base du ratio de solvabilité \\
+TCS & taux de créances en souffrance : crédits non remboursés depuis plus de 90 jours / crédits \\
+VaR & \emph{Value at Risk} : perte de la pire année sur 100 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ===========================================================================
+\section{Documents et fichiers}
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{8.6cm}}
+\toprule
+Document & Contenu \\
+\midrule
+\texttt{Docs/pipeline\_BoA\_3.pdf} & le plan du projet en huit étapes \\
+\texttt{Docs/selection\_pays\_BoA.pdf} & le choix des 22 pays \\
+\texttt{Docs/regression\_lambda\_\_CDS.pdf} & intensités de défaut, ACP, régression (étapes 2 à 4) \\
+\texttt{Docs/lambda\_eurobond\_accurate.pdf} & $\lambda$ à partir d'une obligation (conventions A et B) \\
+\texttt{Copule/copule\_etape5.pdf} & la copule (étape 5) \\
+\texttt{Raroc/raroc\_etape6\_7.pdf} & rendement, RAROC, ordre de l'expansion (étapes 6 et 7) \\
+\texttt{Bilan/bilan\_etape8.pdf} & impact sur le bilan et solvabilité (étape 8) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Sources des chiffres de BoA : Rapport de Gestion 2025, états financiers consolidés 2025 (note 8.12),
+présentation de presse 2025 (ir-bankofafrica.ma) ; détail dans \texttt{Raroc/data/boa\_group.csv}.
+
+\end{document}

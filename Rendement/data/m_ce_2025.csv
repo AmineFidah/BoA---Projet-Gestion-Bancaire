@@ -1,0 +1,23 @@
+iso3,Country,nim,nim_source,cost_income,cost_income_source
+AGO,Angola,7.123197543516503,combination IMF + last-3 mean,53.729763884359485,combination IMF + last-3 mean
+BEN,Benin,3.043174666666667,last-3 mean,70.60797000000001,last-3 mean
+BFA,Burkina Faso,3.1396296666666665,last-3 mean,51.31037333333333,last-3 mean
+CIV,Côte d'Ivoire,3.9168706666666666,last-3 mean,54.92628666666667,last-3 mean
+CMR,Cameroon,3.726014333333333,last-3 mean,53.830909999999996,last-3 mean
+COD,"Congo, Dem. Rep.",6.812876666666667,last-3 mean,81.26528333333333,last-3 mean
+COG,"Congo, Rep.",4.147558920910953,CEMAC peers mean,49.44455422821905,CEMAC peers mean
+DJI,Djibouti,3.0420262751347127,combination IMF + last-3 mean,58.72172961035459,combination IMF + last-3 mean
+ETH,Ethiopia,4.553541999999999,last-3 mean,53.70811,last-3 mean
+GAB,Gabon,4.569103508488572,combination IMF + last-3 mean,45.05819845643809,combination IMF + last-3 mean
+GHA,Ghana,9.197136598685551,combination IMF + last-3 mean,45.80806330412457,combination IMF + last-3 mean
+KEN,Kenya,6.251230977199784,combination IMF + last-3 mean,45.997014601936314,combination IMF + last-3 mean
+MDG,Madagascar,8.062520075040817,combination IMF + last-3 mean,51.78835639395703,combination IMF + last-3 mean
+MLI,Mali,4.175116,last-3 mean,66.23588333333333,last-3 mean
+NGA,Nigeria,5.796984056940779,combination IMF + last-3 mean,55.07102051576288,combination IMF + last-3 mean
+RWA,Rwanda,9.582444141488455,combination IMF + last-3 mean,42.09073095038349,combination IMF + last-3 mean
+SEN,Senegal,3.186589,last-3 mean,63.579499999999996,last-3 mean
+TUN,Tunisia,3.131213333333333,last-3 mean,45.04628666666667,last-3 mean
+TZA,Tanzania,8.415869835968719,combination IMF + last-3 mean,50.34153083676727,combination IMF + last-3 mean
+UGA,Uganda,9.798163100090802,combination IMF + last-3 mean,56.432920465017425,combination IMF + last-3 mean
+ZAF,South Africa,3.375969101790662,combination IMF + last-3 mean,57.61333130042166,combination IMF + last-3 mean
+ZMB,Zambia,8.102061282298825,combination IMF + last-3 mean,56.505898169352285,combination IMF + last-3 mean

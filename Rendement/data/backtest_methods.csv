@@ -1,0 +1,1009 @@
+variable,iso3,method,horizon,error,has_imf,imf_tracks
+nim,AGO,last value,1,1.5357629999999993,True,True
+nim,AGO,last value,2,1.988785,True,True
+nim,AGO,last value,3,0.46314999999999973,True,True
+nim,AGO,last value,4,-0.5995530000000002,True,True
+nim,AGO,last-3 mean,1,0.7934316666666668,True,True
+nim,AGO,last-3 mean,2,1.2464536666666675,True,True
+nim,AGO,last-3 mean,3,-0.27918133333333284,True,True
+nim,AGO,last-3 mean,4,-1.3418843333333328,True,True
+nim,AGO,last-5 mean,1,0.1800839999999999,True,True
+nim,AGO,last-5 mean,2,0.6331060000000006,True,True
+nim,AGO,last-5 mean,3,-0.8925289999999997,True,True
+nim,AGO,last-5 mean,4,-1.9552319999999996,True,True
+nim,AGO,linear trend (5 y),1,2.0651526000004345,True,True
+nim,AGO,linear trend (5 y),2,3.1465308000005336,True,True
+nim,AGO,linear trend (5 y),3,2.2492520000004044,True,True
+nim,AGO,linear trend (5 y),4,1.8149052000005028,True,True
+nim,AGO,IMF spliced (all),1,1.5449941301777352,True,True
+nim,AGO,IMF spliced (all),2,2.071821952392014,True,True
+nim,AGO,IMF spliced (all),3,0.46107083130558557,True,True
+nim,AGO,IMF spliced (all),4,-2.5821694252182716,True,True
+nim,AGO,combination (all),1,1.1692128984222006,True,True
+nim,AGO,combination (all),2,1.6591378095293408,True,True
+nim,AGO,combination (all),3,0.09094474898612592,True,True
+nim,AGO,combination (all),4,-1.9620268792758022,True,True
+nim,AGO,FINAL RULE,1,1.1692128984222006,True,True
+nim,AGO,FINAL RULE,2,1.6591378095293408,True,True
+nim,AGO,FINAL RULE,3,0.09094474898612592,True,True
+nim,AGO,FINAL RULE,4,-1.9620268792758022,True,True
+nim,BEN,last value,1,0.02488299999999999,False,False
+nim,BEN,last value,2,-1.57231,False,False
+nim,BEN,last value,3,-1.0599779999999999,False,False
+nim,BEN,last value,4,-1.4641180000000003,False,False
+nim,BEN,last-3 mean,1,0.6322970000000001,False,False
+nim,BEN,last-3 mean,2,-0.964896,False,False
+nim,BEN,last-3 mean,3,-0.45256399999999974,False,False
+nim,BEN,last-3 mean,4,-0.8567040000000001,False,False
+nim,BEN,last-5 mean,1,1.3085612000000004,False,False
+nim,BEN,last-5 mean,2,-0.28863179999999966,False,False
+nim,BEN,last-5 mean,3,0.22370020000000057,False,False
+nim,BEN,last-5 mean,4,-0.18043979999999982,False,False
+nim,BEN,linear trend (5 y),1,-0.5722606621616129,False,False
+nim,BEN,linear trend (5 y),2,-2.6644067837831193,False,False
+nim,BEN,linear trend (5 y),3,-2.6470279054046255,False,False
+nim,BEN,linear trend (5 y),4,-3.5461210270261323,False,False
+nim,BFA,last value,1,-0.9051280000000004,False,False
+nim,BFA,last value,2,-0.8866350000000001,False,False
+nim,BFA,last value,3,-1.032696,False,False
+nim,BFA,last value,4,-0.102881,False,False
+nim,BFA,last-3 mean,1,-0.47763400000000056,False,False
+nim,BFA,last-3 mean,2,-0.45914100000000024,False,False
+nim,BFA,last-3 mean,3,-0.6052020000000002,False,False
+nim,BFA,last-3 mean,4,0.3246129999999998,False,False
+nim,BFA,last-5 mean,1,-0.21085160000000025,False,False
+nim,BFA,last-5 mean,2,-0.19235859999999994,False,False
+nim,BFA,last-5 mean,3,-0.33841959999999993,False,False
+nim,BFA,last-5 mean,4,0.5913954000000001,False,False
+nim,BFA,linear trend (5 y),1,-1.0240382000004296,False,False
+nim,BFA,linear trend (5 y),2,-1.2766074000005032,False,False
+nim,BFA,linear trend (5 y),3,-1.6937306000006909,False,False
+nim,BFA,linear trend (5 y),4,-1.0349778000008785,False,False
+nim,CIV,last value,1,0.10265400000000025,False,False
+nim,CIV,last value,2,-0.06494199999999939,False,False
+nim,CIV,last value,3,-0.2043399999999993,False,False
+nim,CIV,last value,4,0.7845450000000005,False,False
+nim,CIV,last-3 mean,1,-0.5874609999999998,False,False
+nim,CIV,last-3 mean,2,-0.7550569999999994,False,False
+nim,CIV,last-3 mean,3,-0.8944549999999993,False,False
+nim,CIV,last-3 mean,4,0.09443000000000046,False,False
+nim,CIV,last-5 mean,1,-0.7156359999999999,False,False
+nim,CIV,last-5 mean,2,-0.8832319999999996,False,False
+nim,CIV,last-5 mean,3,-1.0226299999999995,False,False
+nim,CIV,last-5 mean,4,-0.03374499999999969,False,False
+nim,CIV,linear trend (5 y),1,-0.25302159999989104,False,False
+nim,CIV,linear trend (5 y),2,-0.2664127999998884,False,False
+nim,CIV,linear trend (5 y),3,-0.2516059999998861,False,False
+nim,CIV,linear trend (5 y),4,0.891483800000116,False,False
+nim,CMR,last value,1,-0.09843199999999985,True,False
+nim,CMR,last value,2,0.045719000000000065,True,False
+nim,CMR,last value,3,0.6256300000000001,True,False
+nim,CMR,last value,4,1.2152630000000002,True,False
+nim,CMR,last-3 mean,1,0.22392166666666657,True,False
+nim,CMR,last-3 mean,2,0.3680726666666665,True,False
+nim,CMR,last-3 mean,3,0.9479836666666666,True,False
+nim,CMR,last-3 mean,4,1.5376166666666666,True,False
+nim,CMR,last-5 mean,1,0.3085224000000002,True,False
+nim,CMR,last-5 mean,2,0.4526734000000001,True,False
+nim,CMR,last-5 mean,3,1.0325844000000002,True,False
+nim,CMR,last-5 mean,4,1.6222174000000003,True,False
+nim,CMR,linear trend (5 y),1,0.14063699999999635,True,False
+nim,CMR,linear trend (5 y),2,0.22882619999997633,True,False
+nim,CMR,linear trend (5 y),3,0.7527753999999707,True,False
+nim,CMR,linear trend (5 y),4,1.2864465999999508,True,False
+nim,CMR,IMF spliced (all),1,0.25312466378841414,True,False
+nim,CMR,IMF spliced (all),2,0.35122509862637585,True,False
+nim,CMR,IMF spliced (all),3,0.9367029798716144,True,False
+nim,CMR,IMF spliced (all),4,1.5739810503234093,True,False
+nim,CMR,combination (all),1,0.2385231652275408,True,False
+nim,CMR,combination (all),2,0.3596488826465212,True,False
+nim,CMR,combination (all),3,0.9423433232691405,True,False
+nim,CMR,combination (all),4,1.555798858495038,True,False
+nim,CMR,FINAL RULE,1,0.22392166666666657,True,False
+nim,CMR,FINAL RULE,2,0.3680726666666665,True,False
+nim,CMR,FINAL RULE,3,0.9479836666666666,True,False
+nim,CMR,FINAL RULE,4,1.5376166666666666,True,False
+nim,COD,last value,1,-0.12152800000000052,False,False
+nim,COD,last value,2,-1.5851959999999998,False,False
+nim,COD,last value,3,-1.3425840000000004,False,False
+nim,COD,last value,4,0.4735529999999999,False,False
+nim,COD,last-3 mean,1,1.1198173333333328,False,False
+nim,COD,last-3 mean,2,-0.3438506666666665,False,False
+nim,COD,last-3 mean,3,-0.10123866666666714,False,False
+nim,COD,last-3 mean,4,1.7148983333333332,False,False
+nim,COD,last-5 mean,1,1.6116873999999992,False,False
+nim,COD,last-5 mean,2,0.1480193999999999,False,False
+nim,COD,last-5 mean,3,0.3906313999999993,False,False
+nim,COD,last-5 mean,4,2.2067683999999996,False,False
+nim,COD,linear trend (5 y),1,0.10952649999928354,False,False
+nim,COD,linear trend (5 y),2,-1.854861800000955,False,False
+nim,COD,linear trend (5 y),3,-2.1129701000011947,False,False
+nim,COD,linear trend (5 y),4,-0.7975534000015472,False,False
+nim,DJI,last value,1,-0.10747799999999952,True,False
+nim,DJI,last value,2,1.0665060000000004,True,False
+nim,DJI,last value,5,1.2307770000000002,True,False
+nim,DJI,last value,6,1.9889080000000003,True,False
+nim,DJI,last-3 mean,1,-0.6975596666666664,True,False
+nim,DJI,last-3 mean,2,0.47642433333333356,True,False
+nim,DJI,last-3 mean,5,0.6406953333333334,True,False
+nim,DJI,last-3 mean,6,1.3988263333333335,True,False
+nim,DJI,last-5 mean,1,-0.7070064999999994,True,False
+nim,DJI,last-5 mean,2,0.4669775000000005,True,False
+nim,DJI,last-5 mean,5,0.6312485000000003,True,False
+nim,DJI,last-5 mean,6,1.3893795000000004,True,False
+nim,DJI,linear trend (5 y),1,0.4162229999998761,True,False
+nim,DJI,linear trend (5 y),2,2.039498799999845,True,False
+nim,DJI,linear trend (5 y),5,3.5516451999998657,True,False
+nim,DJI,linear trend (5 y),6,4.759067999999835,True,False
+nim,DJI,IMF spliced (all),1,-0.8255087763987303,True,False
+nim,DJI,IMF spliced (all),2,-0.16846788224321685,True,False
+nim,DJI,IMF spliced (all),5,0.08477660990178704,True,False
+nim,DJI,IMF spliced (all),6,0.987677655776114,True,False
+nim,DJI,combination (all),1,-0.7615342215326981,True,False
+nim,DJI,combination (all),2,0.15397822554505858,True,False
+nim,DJI,combination (all),5,0.36273597161756,True,False
+nim,DJI,combination (all),6,1.193251994554724,True,False
+nim,DJI,FINAL RULE,1,-0.6975596666666664,True,False
+nim,DJI,FINAL RULE,2,0.47642433333333356,True,False
+nim,DJI,FINAL RULE,5,0.6406953333333334,True,False
+nim,DJI,FINAL RULE,6,1.3988263333333335,True,False
+nim,ETH,last value,1,-0.2635810000000003,True,False
+nim,ETH,last value,2,-0.38641599999999965,True,False
+nim,ETH,last value,3,-0.20910100000000043,True,False
+nim,ETH,last value,4,1.107935,True,False
+nim,ETH,last-3 mean,1,0.6407999999999996,True,False
+nim,ETH,last-3 mean,2,0.5179650000000002,True,False
+nim,ETH,last-3 mean,3,0.6952799999999995,True,False
+nim,ETH,last-3 mean,4,2.0123159999999998,True,False
+nim,ETH,last-5 mean,1,0.6495765999999996,True,False
+nim,ETH,last-5 mean,2,0.5267416000000003,True,False
+nim,ETH,last-5 mean,3,0.7040565999999995,True,False
+nim,ETH,last-5 mean,4,2.0210926,True,False
+nim,ETH,linear trend (5 y),1,-0.5056082000003164,True,False
+nim,ETH,linear trend (5 y),2,-1.0135048000002875,True,False
+nim,ETH,linear trend (5 y),3,-1.2212514000003738,True,False
+nim,ETH,linear trend (5 y),4,-0.2892770000003453,True,False
+nim,ETH,IMF spliced (all),1,-0.9903953436309463,True,False
+nim,ETH,IMF spliced (all),2,-0.7654525061515622,True,False
+nim,ETH,IMF spliced (all),3,-1.1556262304883722,True,False
+nim,ETH,IMF spliced (all),4,0.8856616737302816,True,False
+nim,ETH,combination (all),1,-0.17479767181547334,True,False
+nim,ETH,combination (all),2,-0.12374375307578056,True,False
+nim,ETH,combination (all),3,-0.23017311524418638,True,False
+nim,ETH,combination (all),4,1.4489888368651402,True,False
+nim,ETH,FINAL RULE,1,0.6407999999999996,True,False
+nim,ETH,FINAL RULE,2,0.5179650000000002,True,False
+nim,ETH,FINAL RULE,3,0.6952799999999995,True,False
+nim,ETH,FINAL RULE,4,2.0123159999999998,True,False
+nim,GAB,last value,1,-6.714568,True,False
+nim,GAB,last value,2,-3.3059179999999997,True,False
+nim,GAB,last value,3,-2.600032,True,False
+nim,GAB,last value,4,-1.6184479999999994,True,False
+nim,GAB,last-3 mean,1,-4.011143666666666,True,False
+nim,GAB,last-3 mean,2,-0.6024936666666658,True,False
+nim,GAB,last-3 mean,3,0.10339233333333375,True,False
+nim,GAB,last-3 mean,4,1.0849763333333344,True,False
+nim,GAB,last-5 mean,1,-3.674194000000001,True,False
+nim,GAB,last-5 mean,2,-0.2655440000000002,True,False
+nim,GAB,last-5 mean,3,0.44034199999999935,True,False
+nim,GAB,last-5 mean,4,1.421926,True,False
+nim,GAB,linear trend (5 y),1,-7.08321200000127,True,False
+nim,GAB,linear trend (5 y),2,-5.038169200001657,True,False
+nim,GAB,linear trend (5 y),3,-5.695890400002045,True,False
+nim,GAB,linear trend (5 y),4,-6.077913600002432,True,False
+nim,GAB,IMF spliced (all),1,-3.341287152426279,True,False
+nim,GAB,IMF spliced (all),2,0.119307234083049,True,False
+nim,GAB,IMF spliced (all),3,0.4185998770935919,True,False
+nim,GAB,IMF spliced (all),4,1.7061144748531545,True,False
+nim,GAB,combination (all),1,-3.6762154095464723,True,False
+nim,GAB,combination (all),2,-0.2415932162918084,True,False
+nim,GAB,combination (all),3,0.2609961052134624,True,False
+nim,GAB,combination (all),4,1.3955454040932445,True,False
+nim,GAB,FINAL RULE,1,-4.011143666666666,True,False
+nim,GAB,FINAL RULE,2,-0.6024936666666658,True,False
+nim,GAB,FINAL RULE,3,0.10339233333333375,True,False
+nim,GAB,FINAL RULE,4,1.0849763333333344,True,False
+nim,GHA,last value,1,0.5780200000000004,True,True
+nim,GHA,last value,2,1.3241669999999992,True,True
+nim,GHA,last value,3,0.990715999999999,True,True
+nim,GHA,last value,4,1.382731999999999,True,True
+nim,GHA,last-3 mean,1,1.0632200000000012,True,True
+nim,GHA,last-3 mean,2,1.809367,True,True
+nim,GHA,last-3 mean,3,1.4759159999999998,True,True
+nim,GHA,last-3 mean,4,1.8679319999999997,True,True
+nim,GHA,last-5 mean,1,0.9599060000000001,True,True
+nim,GHA,last-5 mean,2,1.706052999999999,True,True
+nim,GHA,last-5 mean,3,1.3726019999999988,True,True
+nim,GHA,last-5 mean,4,1.7646179999999987,True,True
+nim,GHA,linear trend (5 y),1,0.7576999999999163,True,True
+nim,GHA,linear trend (5 y),2,1.436444999999928,True,True
+nim,GHA,linear trend (5 y),3,1.0355919999999124,True,True
+nim,GHA,linear trend (5 y),4,1.3602059999998968,True,True
+nim,GHA,IMF spliced (all),1,-0.9205379987163198,True,True
+nim,GHA,IMF spliced (all),2,0.36610196890654656,True,True
+nim,GHA,IMF spliced (all),3,0.0692347229490533,True,True
+nim,GHA,IMF spliced (all),4,0.2980343352257062,True,True
+nim,GHA,combination (all),1,0.07134100064184068,True,True
+nim,GHA,combination (all),2,1.0877344844532733,True,True
+nim,GHA,combination (all),3,0.7725753614745265,True,True
+nim,GHA,combination (all),4,1.0829831676128538,True,True
+nim,GHA,FINAL RULE,1,0.07134100064184068,True,True
+nim,GHA,FINAL RULE,2,1.0877344844532733,True,True
+nim,GHA,FINAL RULE,3,0.7725753614745265,True,True
+nim,GHA,FINAL RULE,4,1.0829831676128538,True,True
+nim,KEN,last value,1,0.8321170000000002,True,True
+nim,KEN,last value,2,1.2112319999999999,True,True
+nim,KEN,last value,3,1.4543980000000003,True,True
+nim,KEN,last value,4,1.4841619999999995,True,True
+nim,KEN,last-3 mean,1,1.4662563333333338,True,True
+nim,KEN,last-3 mean,2,1.8453713333333335,True,True
+nim,KEN,last-3 mean,3,2.088537333333334,True,True
+nim,KEN,last-3 mean,4,2.118301333333333,True,True
+nim,KEN,last-5 mean,1,1.7690654000000006,True,True
+nim,KEN,last-5 mean,2,2.1481804,True,True
+nim,KEN,last-5 mean,3,2.3913464000000006,True,True
+nim,KEN,last-5 mean,4,2.4211104,True,True
+nim,KEN,linear trend (5 y),1,0.6901825999997229,True,True
+nim,KEN,linear trend (5 y),2,0.7096699999996554,True,True
+nim,KEN,linear trend (5 y),3,0.5932083999997024,True,True
+nim,KEN,linear trend (5 y),4,0.26334479999963456,True,True
+nim,KEN,IMF spliced (all),1,0.6647759428272231,True,True
+nim,KEN,IMF spliced (all),2,0.8424756714970627,True,True
+nim,KEN,IMF spliced (all),3,1.0682624010572024,True,True
+nim,KEN,IMF spliced (all),4,1.2902070540406276,True,True
+nim,KEN,combination (all),1,1.0655161380802785,True,True
+nim,KEN,combination (all),2,1.3439235024151985,True,True
+nim,KEN,combination (all),3,1.5783998671952686,True,True
+nim,KEN,combination (all),4,1.70425419368698,True,True
+nim,KEN,FINAL RULE,1,1.0655161380802785,True,True
+nim,KEN,FINAL RULE,2,1.3439235024151985,True,True
+nim,KEN,FINAL RULE,3,1.5783998671952686,True,True
+nim,KEN,FINAL RULE,4,1.70425419368698,True,True
+nim,MDG,last value,1,-0.2293390000000004,True,True
+nim,MDG,last value,2,-0.5320609999999997,True,True
+nim,MDG,last value,3,-0.05661499999999986,True,True
+nim,MDG,last value,4,1.2827520000000003,True,True
+nim,MDG,last-3 mean,1,-0.8947543333333341,True,True
+nim,MDG,last-3 mean,2,-1.1974763333333334,True,True
+nim,MDG,last-3 mean,3,-0.7220303333333336,True,True
+nim,MDG,last-3 mean,4,0.6173366666666666,True,True
+nim,MDG,last-5 mean,1,-1.3211931999999997,True,True
+nim,MDG,last-5 mean,2,-1.623915199999999,True,True
+nim,MDG,last-5 mean,3,-1.1484691999999992,True,True
+nim,MDG,last-5 mean,4,0.190897800000001,True,True
+nim,MDG,linear trend (5 y),1,0.09358460000036573,True,True
+nim,MDG,linear trend (5 y),2,0.26245520000060196,True,True
+nim,MDG,linear trend (5 y),3,1.2094938000008373,True,True
+nim,MDG,linear trend (5 y),4,3.0204534000009593,True,True
+nim,MDG,IMF spliced (all),1,-0.49610376626473673,True,True
+nim,MDG,IMF spliced (all),2,-0.9515886431854357,True,True
+nim,MDG,IMF spliced (all),3,-0.634872358060603,True,True
+nim,MDG,IMF spliced (all),4,-0.07523824258368172,True,True
+nim,MDG,combination (all),1,-0.695429049799035,True,True
+nim,MDG,combination (all),2,-1.0745324882593845,True,True
+nim,MDG,combination (all),3,-0.6784513456969687,True,True
+nim,MDG,combination (all),4,0.27104921204149246,True,True
+nim,MDG,FINAL RULE,1,-0.695429049799035,True,True
+nim,MDG,FINAL RULE,2,-1.0745324882593845,True,True
+nim,MDG,FINAL RULE,3,-0.6784513456969687,True,True
+nim,MDG,FINAL RULE,4,0.27104921204149246,True,True
+nim,MLI,last value,1,-1.5716479999999997,False,False
+nim,MLI,last value,2,-1.3199899999999998,False,False
+nim,MLI,last value,3,-1.5439429999999996,False,False
+nim,MLI,last value,4,-1.223858,False,False
+nim,MLI,last-3 mean,1,-1.253562333333333,False,False
+nim,MLI,last-3 mean,2,-1.001904333333333,False,False
+nim,MLI,last-3 mean,3,-1.225857333333333,False,False
+nim,MLI,last-3 mean,4,-0.9057723333333332,False,False
+nim,MLI,last-5 mean,1,-0.5943911999999987,False,False
+nim,MLI,last-5 mean,2,-0.34273319999999874,False,False
+nim,MLI,last-5 mean,3,-0.5666861999999986,False,False
+nim,MLI,last-5 mean,4,-0.24660119999999885,False,False
+nim,MLI,linear trend (5 y),1,-2.2611585000004855,False,False
+nim,MLI,linear trend (5 y),2,-2.5650896000006194,False,False
+nim,MLI,linear trend (5 y),3,-3.3446317000009804,False,False
+nim,MLI,linear trend (5 y),4,-3.5801358000011145,False,False
+nim,NGA,last value,1,1.2285489999999992,True,False
+nim,NGA,last value,2,1.5297579999999993,True,False
+nim,NGA,last value,3,2.6764259999999993,True,False
+nim,NGA,last value,4,3.7943819999999997,True,False
+nim,NGA,last-3 mean,1,0.4137956666666671,True,False
+nim,NGA,last-3 mean,2,0.7150046666666672,True,False
+nim,NGA,last-3 mean,3,1.8616726666666672,True,False
+nim,NGA,last-3 mean,4,2.9796286666666676,True,False
+nim,NGA,last-5 mean,1,0.7487925999999998,True,False
+nim,NGA,last-5 mean,2,1.0500015999999999,True,False
+nim,NGA,last-5 mean,3,2.1966696,True,False
+nim,NGA,last-5 mean,4,3.3146256000000003,True,False
+nim,NGA,linear trend (5 y),1,0.11321889999980339,True,False
+nim,NGA,linear trend (5 y),2,0.20256999999976255,True,False
+nim,NGA,linear trend (5 y),3,1.1373800999997785,True,False
+nim,NGA,linear trend (5 y),4,2.043478199999738,True,False
+nim,NGA,IMF spliced (all),1,-0.4084406049229292,True,False
+nim,NGA,IMF spliced (all),2,-0.20272670157680395,True,False
+nim,NGA,IMF spliced (all),3,0.00802054465884705,True,False
+nim,NGA,IMF spliced (all),4,0.41512739049784386,True,False
+nim,NGA,combination (all),1,0.0026775308718685054,True,False
+nim,NGA,combination (all),2,0.2561389825449316,True,False
+nim,NGA,combination (all),3,0.9348466056627567,True,False
+nim,NGA,combination (all),4,1.6973780285822553,True,False
+nim,NGA,FINAL RULE,1,0.4137956666666671,True,False
+nim,NGA,FINAL RULE,2,0.7150046666666672,True,False
+nim,NGA,FINAL RULE,3,1.8616726666666672,True,False
+nim,NGA,FINAL RULE,4,2.9796286666666676,True,False
+nim,RWA,last value,1,0.4150519999999993,True,False
+nim,RWA,last value,2,-1.8623360000000009,True,False
+nim,RWA,last value,3,-0.271173000000001,True,False
+nim,RWA,last value,4,-0.32832800000000084,True,False
+nim,RWA,last-3 mean,1,0.2310423333333329,True,False
+nim,RWA,last-3 mean,2,-2.0463456666666673,True,False
+nim,RWA,last-3 mean,3,-0.4551826666666674,True,False
+nim,RWA,last-3 mean,4,-0.5123376666666672,True,False
+nim,RWA,last-5 mean,1,-0.03186800000000112,True,False
+nim,RWA,last-5 mean,2,-2.3092560000000013,True,False
+nim,RWA,last-5 mean,3,-0.7180930000000014,True,False
+nim,RWA,last-5 mean,4,-0.7752480000000013,True,False
+nim,RWA,linear trend (5 y),1,0.7916428000000799,True,False
+nim,RWA,linear trend (5 y),2,-1.2112415999999175,True,False
+nim,RWA,linear trend (5 y),3,0.6544250000000851,True,False
+nim,RWA,linear trend (5 y),4,0.871773600000088,True,False
+nim,RWA,IMF spliced (all),1,-0.07673922994124993,True,False
+nim,RWA,IMF spliced (all),2,-1.644859746514241,True,False
+nim,RWA,IMF spliced (all),3,-0.2287602807499205,True,False
+nim,RWA,IMF spliced (all),4,-0.20633610130946245,True,False
+nim,RWA,combination (all),1,0.0771515516960406,True,False
+nim,RWA,combination (all),2,-1.8456027065904532,True,False
+nim,RWA,combination (all),3,-0.34197147370829484,True,False
+nim,RWA,combination (all),4,-0.35933688398806574,True,False
+nim,RWA,FINAL RULE,1,0.2310423333333329,True,False
+nim,RWA,FINAL RULE,2,-2.0463456666666673,True,False
+nim,RWA,FINAL RULE,3,-0.4551826666666674,True,False
+nim,RWA,FINAL RULE,4,-0.5123376666666672,True,False
+nim,SEN,last value,1,-0.5652689999999998,False,False
+nim,SEN,last value,2,-0.31854799999999983,False,False
+nim,SEN,last value,3,-0.9611010000000002,False,False
+nim,SEN,last value,4,1.6895060000000002,False,False
+nim,SEN,last-3 mean,1,-0.26234400000000013,False,False
+nim,SEN,last-3 mean,2,-0.015623000000000165,False,False
+nim,SEN,last-3 mean,3,-0.6581760000000005,False,False
+nim,SEN,last-3 mean,4,1.9924309999999998,False,False
+nim,SEN,last-5 mean,1,0.2725396,False,False
+nim,SEN,last-5 mean,2,0.5192606,False,False
+nim,SEN,last-5 mean,3,-0.12329240000000041,False,False
+nim,SEN,last-5 mean,4,2.5273146,False,False
+nim,SEN,linear trend (5 y),1,-1.155669500000533,False,False
+nim,SEN,linear trend (5 y),2,-1.3850182000006859,False,False
+nim,SEN,linear trend (5 y),3,-2.5036409000009527,False,False
+nim,SEN,linear trend (5 y),4,-0.32910360000110517,False,False
+nim,TUN,last value,1,-0.1568229999999997,False,False
+nim,TUN,last value,2,-0.929732,False,False
+nim,TUN,last value,3,-0.6708299999999996,False,False
+nim,TUN,last value,4,-0.37560499999999974,False,False
+nim,TUN,last-3 mean,1,0.02299500000000032,False,False
+nim,TUN,last-3 mean,2,-0.749914,False,False
+nim,TUN,last-3 mean,3,-0.49101199999999956,False,False
+nim,TUN,last-3 mean,4,-0.1957869999999997,False,False
+nim,TUN,last-5 mean,1,0.17058740000000006,False,False
+nim,TUN,last-5 mean,2,-0.6023216000000002,False,False
+nim,TUN,last-5 mean,3,-0.3434195999999998,False,False
+nim,TUN,last-5 mean,4,-0.048194599999999976,False,False
+nim,TUN,linear trend (5 y),1,-0.34038430000001707,False,False
+nim,TUN,linear trend (5 y),2,-1.2836172000000454,False,False
+nim,TUN,linear trend (5 y),3,-1.195039100000073,False,False
+nim,TUN,linear trend (5 y),4,-1.0701380000000444,False,False
+nim,TZA,last value,1,0.1349020000000003,True,True
+nim,TZA,last value,2,-0.06384000000000079,True,True
+nim,TZA,last value,3,0.5247030000000006,True,True
+nim,TZA,last value,4,0.8899509999999999,True,True
+nim,TZA,last-3 mean,1,-0.17955633333333232,True,True
+nim,TZA,last-3 mean,2,-0.3782983333333334,True,True
+nim,TZA,last-3 mean,3,0.21024466666666797,True,True
+nim,TZA,last-3 mean,4,0.5754926666666673,True,True
+nim,TZA,last-5 mean,1,-0.4235199999999999,True,True
+nim,TZA,last-5 mean,2,-0.622262000000001,True,True
+nim,TZA,last-5 mean,3,-0.03371899999999961,True,True
+nim,TZA,last-5 mean,4,0.33152899999999974,True,True
+nim,TZA,linear trend (5 y),1,0.5968211000004295,True,True
+nim,TZA,linear trend (5 y),2,0.7381928000005029,True,True
+nim,TZA,linear trend (5 y),3,1.6668495000005787,True,True
+nim,TZA,linear trend (5 y),4,2.372211200000539,True,True
+nim,TZA,IMF spliced (all),1,-0.37948259965358666,True,True
+nim,TZA,IMF spliced (all),2,-0.9701686061738002,True,True
+nim,TZA,IMF spliced (all),3,-0.47286092880823016,True,True
+nim,TZA,IMF spliced (all),4,0.021852777866868678,True,True
+nim,TZA,combination (all),1,-0.2795194664934595,True,True
+nim,TZA,combination (all),2,-0.6742334697535668,True,True
+nim,TZA,combination (all),3,-0.13130813107078154,True,True
+nim,TZA,combination (all),4,0.2986727222667689,True,True
+nim,TZA,FINAL RULE,1,-0.2795194664934595,True,True
+nim,TZA,FINAL RULE,2,-0.6742334697535668,True,True
+nim,TZA,FINAL RULE,3,-0.13130813107078154,True,True
+nim,TZA,FINAL RULE,4,0.2986727222667689,True,True
+nim,UGA,last value,1,0.9433530000000001,True,True
+nim,UGA,last value,2,-0.2291900000000009,True,True
+nim,UGA,last value,3,2.0673619999999993,True,True
+nim,UGA,last value,4,1.0044810000000002,True,True
+nim,UGA,last-3 mean,1,0.03175099999999986,True,True
+nim,UGA,last-3 mean,2,-1.1407920000000011,True,True
+nim,UGA,last-3 mean,3,1.155759999999999,True,True
+nim,UGA,last-3 mean,4,0.09287899999999993,True,True
+nim,UGA,last-5 mean,1,-0.0479655999999995,True,True
+nim,UGA,last-5 mean,2,-1.2205086000000005,True,True
+nim,UGA,last-5 mean,3,1.0760433999999997,True,True
+nim,UGA,last-5 mean,4,0.013162400000000574,True,True
+nim,UGA,linear trend (5 y),1,0.5249855000000494,True,True
+nim,UGA,linear trend (5 y),2,-0.4565737999998909,True,True
+nim,UGA,linear trend (5 y),3,2.030961900000113,True,True
+nim,UGA,linear trend (5 y),4,1.159064600000118,True,True
+nim,UGA,IMF spliced (all),1,0.01874152644069582,True,True
+nim,UGA,IMF spliced (all),2,-0.9906083514093602,True,True
+nim,UGA,IMF spliced (all),3,0.8887006297688611,True,True
+nim,UGA,IMF spliced (all),4,-0.7583406688053955,True,True
+nim,UGA,combination (all),1,0.025246263220347842,True,True
+nim,UGA,combination (all),2,-1.0657001757046807,True,True
+nim,UGA,combination (all),3,1.02223031488443,True,True
+nim,UGA,combination (all),4,-0.3327308344026978,True,True
+nim,UGA,FINAL RULE,1,0.025246263220347842,True,True
+nim,UGA,FINAL RULE,2,-1.0657001757046807,True,True
+nim,UGA,FINAL RULE,3,1.02223031488443,True,True
+nim,UGA,FINAL RULE,4,-0.3327308344026978,True,True
+nim,ZAF,last value,1,0.4767260000000002,True,True
+nim,ZAF,last value,2,0.3488000000000002,True,True
+nim,ZAF,last value,3,0.7877070000000002,True,True
+nim,ZAF,last value,4,0.6086710000000002,True,True
+nim,ZAF,last-3 mean,1,0.15200566666666626,True,True
+nim,ZAF,last-3 mean,2,0.024079666666666277,True,True
+nim,ZAF,last-3 mean,3,0.4629866666666662,True,True
+nim,ZAF,last-3 mean,4,0.28395066666666624,True,True
+nim,ZAF,last-5 mean,1,0.09656999999999982,True,True
+nim,ZAF,last-5 mean,2,-0.03135600000000016,True,True
+nim,ZAF,last-5 mean,3,0.4075509999999998,True,True
+nim,ZAF,last-5 mean,4,0.2285149999999998,True,True
+nim,ZAF,linear trend (5 y),1,0.4912980000001461,True,True
+nim,ZAF,linear trend (5 y),2,0.4949480000001416,True,True
+nim,ZAF,linear trend (5 y),3,1.065431000000137,True,True
+nim,ZAF,linear trend (5 y),4,1.0179710000001325,True,True
+nim,ZAF,IMF spliced (all),1,0.15744097462436324,True,True
+nim,ZAF,IMF spliced (all),2,-0.08456475195222923,True,True
+nim,ZAF,IMF spliced (all),3,0.04619520997065196,True,True
+nim,ZAF,IMF spliced (all),4,-0.012221300375293342,True,True
+nim,ZAF,combination (all),1,0.15472332064551475,True,True
+nim,ZAF,combination (all),2,-0.030242542642781256,True,True
+nim,ZAF,combination (all),3,0.2545909383186591,True,True
+nim,ZAF,combination (all),4,0.13586468314568645,True,True
+nim,ZAF,FINAL RULE,1,0.15472332064551475,True,True
+nim,ZAF,FINAL RULE,2,-0.030242542642781256,True,True
+nim,ZAF,FINAL RULE,3,0.2545909383186591,True,True
+nim,ZAF,FINAL RULE,4,0.13586468314568645,True,True
+nim,ZMB,last value,1,6.32583,True,True
+nim,ZMB,last value,2,3.6416020000000007,True,True
+nim,ZMB,last value,3,5.424454,True,True
+nim,ZMB,last value,4,2.6294819999999994,True,True
+nim,ZMB,last-3 mean,1,3.828671999999999,True,True
+nim,ZMB,last-3 mean,2,1.144444,True,True
+nim,ZMB,last-3 mean,3,2.9272959999999992,True,True
+nim,ZMB,last-3 mean,4,0.13232399999999878,True,True
+nim,ZMB,last-5 mean,1,3.440714400000001,True,True
+nim,ZMB,last-5 mean,2,0.7564864000000018,True,True
+nim,ZMB,last-5 mean,3,2.539338400000001,True,True
+nim,ZMB,last-5 mean,4,-0.25563359999999946,True,True
+nim,ZMB,linear trend (5 y),1,5.7784632000006155,True,True
+nim,ZMB,linear trend (5 y),2,3.873484800000801,True,True
+nim,ZMB,linear trend (5 y),3,6.435586400000758,True,True
+nim,ZMB,linear trend (5 y),4,4.4198640000007146,True,True
+nim,ZMB,IMF spliced (all),1,4.608445069507855,True,True
+nim,ZMB,IMF spliced (all),2,2.3705755924821066,True,True
+nim,ZMB,IMF spliced (all),3,3.060970792351953,True,True
+nim,ZMB,IMF spliced (all),4,1.8040875829020866,True,True
+nim,ZMB,combination (all),1,4.218558534753928,True,True
+nim,ZMB,combination (all),2,1.7575097962410542,True,True
+nim,ZMB,combination (all),3,2.994133396175976,True,True
+nim,ZMB,combination (all),4,0.9682057914510427,True,True
+nim,ZMB,FINAL RULE,1,4.218558534753928,True,True
+nim,ZMB,FINAL RULE,2,1.7575097962410542,True,True
+nim,ZMB,FINAL RULE,3,2.994133396175976,True,True
+nim,ZMB,FINAL RULE,4,0.9682057914510427,True,True
+cost_income,AGO,last value,1,5.733650000000004,True,True
+cost_income,AGO,last value,2,0.5134100000000004,True,True
+cost_income,AGO,last value,3,-4.45861,True,True
+cost_income,AGO,last value,4,-3.5848299999999966,True,True
+cost_income,AGO,last-3 mean,1,6.519280000000009,True,True
+cost_income,AGO,last-3 mean,2,1.299040000000005,True,True
+cost_income,AGO,last-3 mean,3,-3.6729799999999955,True,True
+cost_income,AGO,last-3 mean,4,-2.799199999999992,True,True
+cost_income,AGO,last-5 mean,1,8.205264000000007,True,True
+cost_income,AGO,last-5 mean,2,2.985024000000003,True,True
+cost_income,AGO,last-5 mean,3,-1.9869959999999978,True,True
+cost_income,AGO,last-5 mean,4,-1.1132159999999942,True,True
+cost_income,AGO,linear trend (5 y),1,3.945764999998694,True,True
+cost_income,AGO,linear trend (5 y),2,-2.694308000001236,True,True
+cost_income,AGO,linear trend (5 y),3,-9.086161000001617,True,True
+cost_income,AGO,linear trend (5 y),4,-9.63221400000154,True,True
+cost_income,AGO,IMF spliced (all),1,6.935244611945997,True,True
+cost_income,AGO,IMF spliced (all),2,0.4820871440884389,True,True
+cost_income,AGO,IMF spliced (all),3,-4.489932855911562,True,True
+cost_income,AGO,IMF spliced (all),4,-12.17894699411476,True,True
+cost_income,AGO,combination (all),1,6.727262305973007,True,True
+cost_income,AGO,combination (all),2,0.890563572044222,True,True
+cost_income,AGO,combination (all),3,-4.081456427955779,True,True
+cost_income,AGO,combination (all),4,-7.489073497057376,True,True
+cost_income,AGO,FINAL RULE,1,6.727262305973007,True,True
+cost_income,AGO,FINAL RULE,2,0.890563572044222,True,True
+cost_income,AGO,FINAL RULE,3,-4.081456427955779,True,True
+cost_income,AGO,FINAL RULE,4,-7.489073497057376,True,True
+cost_income,BEN,last value,1,-5.368729999999992,False,False
+cost_income,BEN,last value,2,-10.918420000000005,False,False
+cost_income,BEN,last value,3,-12.419230000000006,False,False
+cost_income,BEN,last value,4,-9.631599999999999,False,False
+cost_income,BEN,last-3 mean,1,-4.2629566666666605,False,False
+cost_income,BEN,last-3 mean,2,-9.812646666666673,False,False
+cost_income,BEN,last-3 mean,3,-11.313456666666674,False,False
+cost_income,BEN,last-3 mean,4,-8.525826666666667,False,False
+cost_income,BEN,last-5 mean,1,-1.0386819999999943,False,False
+cost_income,BEN,last-5 mean,2,-6.588372000000007,False,False
+cost_income,BEN,last-5 mean,3,-8.089182000000008,False,False
+cost_income,BEN,last-5 mean,4,-5.301552000000001,False,False
+cost_income,BEN,linear trend (5 y),1,-12.093179324324879,False,False
+cost_income,BEN,linear trend (5 y),2,-20.55194756756893,False,False
+cost_income,BEN,linear trend (5 y),3,-24.96183581081206,False,False
+cost_income,BEN,linear trend (5 y),4,-25.083284054055184,False,False
+cost_income,BFA,last value,1,2.112499999999997,False,False
+cost_income,BFA,last value,2,-0.7201000000000022,False,False
+cost_income,BFA,last value,3,2.185310000000001,False,False
+cost_income,BFA,last value,4,12.832119999999996,False,False
+cost_income,BFA,last-3 mean,1,-0.2053899999999942,False,False
+cost_income,BFA,last-3 mean,2,-3.0379899999999935,False,False
+cost_income,BFA,last-3 mean,3,-0.13257999999999015,False,False
+cost_income,BFA,last-3 mean,4,10.514230000000005,False,False
+cost_income,BFA,last-5 mean,1,1.260629999999999,False,False
+cost_income,BFA,last-5 mean,2,-1.5719700000000003,False,False
+cost_income,BFA,last-5 mean,3,1.333440000000003,False,False
+cost_income,BFA,last-5 mean,4,11.980249999999998,False,False
+cost_income,BFA,linear trend (5 y),1,-0.7513770000005877,False,False
+cost_income,BFA,linear trend (5 y),2,-4.254646000000903,False,False
+cost_income,BFA,linear trend (5 y),3,-2.0199050000012164,False,False
+cost_income,BFA,linear trend (5 y),4,7.95623599999869,False,False
+cost_income,CIV,last value,1,0.9992299999999972,False,False
+cost_income,CIV,last value,2,2.1308099999999968,False,False
+cost_income,CIV,last value,3,6.411459999999998,False,False
+cost_income,CIV,last value,4,7.366589999999995,False,False
+cost_income,CIV,last-3 mean,1,2.49409,False,False
+cost_income,CIV,last-3 mean,2,3.6256699999999995,False,False
+cost_income,CIV,last-3 mean,3,7.906320000000001,False,False
+cost_income,CIV,last-3 mean,4,8.861449999999998,False,False
+cost_income,CIV,last-5 mean,1,6.659553999999993,False,False
+cost_income,CIV,last-5 mean,2,7.7911339999999925,False,False
+cost_income,CIV,last-5 mean,3,12.071783999999994,False,False
+cost_income,CIV,last-5 mean,4,13.02691399999999,False,False
+cost_income,CIV,linear trend (5 y),1,-5.443250000004589,False,False
+cost_income,CIV,linear trend (5 y),2,-8.345938000004928,False,False
+cost_income,CIV,linear trend (5 y),3,-8.099556000004355,False,False
+cost_income,CIV,linear trend (5 y),4,-11.178694000004697,False,False
+cost_income,CMR,last value,1,3.306289999999997,True,False
+cost_income,CMR,last value,2,2.708929999999995,True,False
+cost_income,CMR,last value,3,3.422229999999999,True,False
+cost_income,CMR,last value,4,9.306779999999996,True,False
+cost_income,CMR,last-3 mean,1,8.060299999999998,True,False
+cost_income,CMR,last-3 mean,2,7.462939999999996,True,False
+cost_income,CMR,last-3 mean,3,8.17624,True,False
+cost_income,CMR,last-3 mean,4,14.060789999999997,True,False
+cost_income,CMR,last-5 mean,1,9.881789999999988,True,False
+cost_income,CMR,last-5 mean,2,9.284429999999986,True,False
+cost_income,CMR,last-5 mean,3,9.99772999999999,True,False
+cost_income,CMR,last-5 mean,4,15.882279999999987,True,False
+cost_income,CMR,linear trend (5 y),1,3.0352229999965985,True,False
+cost_income,CMR,linear trend (5 y),2,0.1556739999961252,True,False
+cost_income,CMR,linear trend (5 y),3,-1.413215000005252,True,False
+cost_income,CMR,linear trend (5 y),4,2.1891459999933645,True,False
+cost_income,CMR,IMF spliced (all),1,7.4917060121226555,True,False
+cost_income,CMR,IMF spliced (all),2,6.928363596251813,True,False
+cost_income,CMR,IMF spliced (all),3,15.76937708967587,True,False
+cost_income,CMR,IMF spliced (all),4,14.319979226144149,True,False
+cost_income,CMR,combination (all),1,7.776003006061323,True,False
+cost_income,CMR,combination (all),2,7.195651798125908,True,False
+cost_income,CMR,combination (all),3,11.972808544837932,True,False
+cost_income,CMR,combination (all),4,14.190384613072077,True,False
+cost_income,CMR,FINAL RULE,1,8.060299999999998,True,False
+cost_income,CMR,FINAL RULE,2,7.462939999999996,True,False
+cost_income,CMR,FINAL RULE,3,8.17624,True,False
+cost_income,CMR,FINAL RULE,4,14.060789999999997,True,False
+cost_income,COD,last value,1,-4.511349999999993,False,False
+cost_income,COD,last value,2,5.438540000000003,False,False
+cost_income,COD,last value,3,5.995760000000004,False,False
+cost_income,COD,last value,4,4.766590000000008,False,False
+cost_income,COD,last-3 mean,1,-10.439999999999998,False,False
+cost_income,COD,last-3 mean,2,-0.4901100000000014,False,False
+cost_income,COD,last-3 mean,3,0.06710999999999956,False,False
+cost_income,COD,last-3 mean,4,-1.1620599999999968,False,False
+cost_income,COD,last-5 mean,1,-10.894003999999995,False,False
+cost_income,COD,last-5 mean,2,-0.944113999999999,False,False
+cost_income,COD,last-5 mean,3,-0.3868939999999981,False,False
+cost_income,COD,last-5 mean,4,-1.6160639999999944,False,False
+cost_income,COD,linear trend (5 y),1,-6.600367999997076,False,False
+cost_income,COD,linear trend (5 y),2,4.78073400000379,False,False
+cost_income,COD,linear trend (5 y),3,6.76916600000466,False,False
+cost_income,COD,linear trend (5 y),4,6.971208000005987,False,False
+cost_income,DJI,last value,1,-12.04318,True,False
+cost_income,DJI,last value,3,-7.580550000000002,True,False
+cost_income,DJI,last value,4,-8.90578,True,False
+cost_income,DJI,last value,5,-13.067720000000001,True,False
+cost_income,DJI,last-3 mean,1,-10.24110666666666,True,False
+cost_income,DJI,last-3 mean,3,-5.778476666666663,True,False
+cost_income,DJI,last-3 mean,4,-7.10370666666666,True,False
+cost_income,DJI,last-3 mean,5,-11.265646666666662,True,False
+cost_income,DJI,last-5 mean,1,-4.104578000000004,True,False
+cost_income,DJI,last-5 mean,3,0.3580519999999936,True,False
+cost_income,DJI,last-5 mean,4,-0.9671780000000041,True,False
+cost_income,DJI,last-5 mean,5,-5.129118000000005,True,False
+cost_income,DJI,linear trend (5 y),1,-15.773885000001641,True,False
+cost_income,DJI,linear trend (5 y),3,-19.09079300000233,True,False
+cost_income,DJI,linear trend (5 y),4,-24.30579200000176,True,False
+cost_income,DJI,linear trend (5 y),5,-32.3575010000021,True,False
+cost_income,DJI,IMF spliced (all),1,-3.2427101171511055,True,False
+cost_income,DJI,IMF spliced (all),3,4.5685941696572385,True,False
+cost_income,DJI,IMF spliced (all),4,-0.33162841258570097,True,False
+cost_income,DJI,IMF spliced (all),5,-9.351667483201396,True,False
+cost_income,DJI,combination (all),1,-6.741908391908879,True,False
+cost_income,DJI,combination (all),3,-0.6049412485047085,True,False
+cost_income,DJI,combination (all),4,-3.717667539626177,True,False
+cost_income,DJI,combination (all),5,-10.308657074934032,True,False
+cost_income,DJI,FINAL RULE,1,-10.24110666666666,True,False
+cost_income,DJI,FINAL RULE,3,-5.778476666666663,True,False
+cost_income,DJI,FINAL RULE,4,-7.10370666666666,True,False
+cost_income,DJI,FINAL RULE,5,-11.265646666666662,True,False
+cost_income,ETH,last value,1,-6.564329999999998,True,False
+cost_income,ETH,last value,2,-2.016549999999995,True,False
+cost_income,ETH,last value,3,-12.941649999999996,True,False
+cost_income,ETH,last value,4,-10.050639999999994,True,False
+cost_income,ETH,last-3 mean,1,-12.440356666666666,True,False
+cost_income,ETH,last-3 mean,2,-7.892576666666663,True,False
+cost_income,ETH,last-3 mean,3,-18.817676666666664,True,False
+cost_income,ETH,last-3 mean,4,-15.926666666666662,True,False
+cost_income,ETH,last-5 mean,1,-15.268692000000001,True,False
+cost_income,ETH,last-5 mean,2,-10.720911999999998,True,False
+cost_income,ETH,last-5 mean,3,-21.646012,True,False
+cost_income,ETH,last-5 mean,4,-18.755001999999998,True,False
+cost_income,ETH,linear trend (5 y),1,-4.900115999999599,True,False
+cost_income,ETH,linear trend (5 y),2,3.1038560000009596,True,False
+cost_income,ETH,linear trend (5 y),3,-4.365051999999395,True,False
+cost_income,ETH,linear trend (5 y),4,1.9821500000011625,True,False
+cost_income,ETH,IMF spliced (all),1,-11.413923390920367,True,False
+cost_income,ETH,IMF spliced (all),2,0.04246421349457563,True,False
+cost_income,ETH,IMF spliced (all),3,-0.8162990788684326,True,False
+cost_income,ETH,IMF spliced (all),4,-13.603556841165009,True,False
+cost_income,ETH,combination (all),1,-11.927140028793517,True,False
+cost_income,ETH,combination (all),2,-3.925056226586044,True,False
+cost_income,ETH,combination (all),3,-9.816987872767548,True,False
+cost_income,ETH,combination (all),4,-14.76511175391584,True,False
+cost_income,ETH,FINAL RULE,1,-12.440356666666666,True,False
+cost_income,ETH,FINAL RULE,2,-7.892576666666663,True,False
+cost_income,ETH,FINAL RULE,3,-18.817676666666664,True,False
+cost_income,ETH,FINAL RULE,4,-15.926666666666662,True,False
+cost_income,GAB,last value,1,6.716720000000002,True,True
+cost_income,GAB,last value,2,2.061080000000004,True,True
+cost_income,GAB,last value,3,6.698599999999999,True,True
+cost_income,GAB,last value,4,6.059260000000002,True,True
+cost_income,GAB,last-3 mean,1,1.0595333333333343,True,True
+cost_income,GAB,last-3 mean,2,-3.596106666666664,True,True
+cost_income,GAB,last-3 mean,3,1.041413333333331,True,True
+cost_income,GAB,last-3 mean,4,0.40207333333333395,True,True
+cost_income,GAB,last-5 mean,1,-0.507942000000007,True,True
+cost_income,GAB,last-5 mean,2,-5.163582000000005,True,True
+cost_income,GAB,last-5 mean,3,-0.5260620000000102,True,True
+cost_income,GAB,last-5 mean,4,-1.1654020000000074,True,True
+cost_income,GAB,linear trend (5 y),1,8.276733000000796,True,True
+cost_income,GAB,linear trend (5 y),2,6.549318000001364,True,True
+cost_income,GAB,linear trend (5 y),3,14.115063000001925,True,True
+cost_income,GAB,linear trend (5 y),4,16.403948000002494,True,True
+cost_income,GAB,IMF spliced (all),1,1.9412653693711661,True,True
+cost_income,GAB,IMF spliced (all),2,1.3115743954671402,True,True
+cost_income,GAB,IMF spliced (all),3,-5.1843685433556175,True,True
+cost_income,GAB,IMF spliced (all),4,-4.232379205549776,True,True
+cost_income,GAB,combination (all),1,1.5003993513522502,True,True
+cost_income,GAB,combination (all),2,-1.1422661355997619,True,True
+cost_income,GAB,combination (all),3,-2.0714776050111396,True,True
+cost_income,GAB,combination (all),4,-1.9151529361082211,True,True
+cost_income,GAB,FINAL RULE,1,1.5003993513522502,True,True
+cost_income,GAB,FINAL RULE,2,-1.1422661355997619,True,True
+cost_income,GAB,FINAL RULE,3,-2.0714776050111396,True,True
+cost_income,GAB,FINAL RULE,4,-1.9151529361082211,True,True
+cost_income,GHA,last value,1,-0.4785400000000024,True,True
+cost_income,GHA,last value,2,1.204340000000002,True,True
+cost_income,GHA,last value,3,4.15014,True,True
+cost_income,GHA,last value,4,6.7577599999999975,True,True
+cost_income,GHA,last-3 mean,1,-0.802976666666666,True,True
+cost_income,GHA,last-3 mean,2,0.8799033333333384,True,True
+cost_income,GHA,last-3 mean,3,3.825703333333337,True,True
+cost_income,GHA,last-3 mean,4,6.433323333333334,True,True
+cost_income,GHA,last-5 mean,1,-2.4736820000000037,True,True
+cost_income,GHA,last-5 mean,2,-0.7908019999999993,True,True
+cost_income,GHA,last-5 mean,3,2.154997999999999,True,True
+cost_income,GHA,last-5 mean,4,4.762617999999996,True,True
+cost_income,GHA,linear trend (5 y),1,1.6581580000011868,True,True
+cost_income,GHA,linear trend (5 y),2,4.7183180000013465,True,True
+cost_income,GHA,linear trend (5 y),3,9.0413980000015,True,True
+cost_income,GHA,linear trend (5 y),4,13.026298000001653,True,True
+cost_income,GHA,IMF spliced (all),1,0.34286861049562845,True,True
+cost_income,GHA,IMF spliced (all),2,-1.184806561765697,True,True
+cost_income,GHA,IMF spliced (all),3,-3.3450827394993254,True,True
+cost_income,GHA,IMF spliced (all),4,-0.8933411742187758,True,True
+cost_income,GHA,combination (all),1,-0.23005402808551878,True,True
+cost_income,GHA,combination (all),2,-0.1524516142161758,True,True
+cost_income,GHA,combination (all),3,0.24031029691700923,True,True
+cost_income,GHA,combination (all),4,2.769991079557279,True,True
+cost_income,GHA,FINAL RULE,1,-0.23005402808551878,True,True
+cost_income,GHA,FINAL RULE,2,-0.1524516142161758,True,True
+cost_income,GHA,FINAL RULE,3,0.24031029691700923,True,True
+cost_income,GHA,FINAL RULE,4,2.769991079557279,True,True
+cost_income,KEN,last value,1,0.44727000000000317,True,True
+cost_income,KEN,last value,2,-1.5997799999999955,True,True
+cost_income,KEN,last value,3,-0.20854999999999535,True,True
+cost_income,KEN,last value,4,5.091460000000005,True,True
+cost_income,KEN,last-3 mean,1,1.5053866666666664,True,True
+cost_income,KEN,last-3 mean,2,-0.5416633333333323,True,True
+cost_income,KEN,last-3 mean,3,0.8495666666666679,True,True
+cost_income,KEN,last-3 mean,4,6.149576666666668,True,True
+cost_income,KEN,last-5 mean,1,1.961748,True,True
+cost_income,KEN,last-5 mean,2,-0.08530199999999866,True,True
+cost_income,KEN,last-5 mean,3,1.3059280000000015,True,True
+cost_income,KEN,last-5 mean,4,6.605938000000002,True,True
+cost_income,KEN,linear trend (5 y),1,0.2925839999999269,True,True
+cost_income,KEN,linear trend (5 y),2,-2.3108540000000417,True,True
+cost_income,KEN,linear trend (5 y),3,-1.4760120000000114,True,True
+cost_income,KEN,linear trend (5 y),4,3.267610000000019,True,True
+cost_income,KEN,IMF spliced (all),1,3.1282420937551763,True,True
+cost_income,KEN,IMF spliced (all),2,0.3603027108062733,True,True
+cost_income,KEN,IMF spliced (all),3,0.44508391388991697,True,True
+cost_income,KEN,IMF spliced (all),4,2.37454988069657,True,True
+cost_income,KEN,combination (all),1,2.3168143802109213,True,True
+cost_income,KEN,combination (all),2,-0.09068031126353304,True,True
+cost_income,KEN,combination (all),3,0.6473252902782889,True,True
+cost_income,KEN,combination (all),4,4.262063273681619,True,True
+cost_income,KEN,FINAL RULE,1,2.3168143802109213,True,True
+cost_income,KEN,FINAL RULE,2,-0.09068031126353304,True,True
+cost_income,KEN,FINAL RULE,3,0.6473252902782889,True,True
+cost_income,KEN,FINAL RULE,4,4.262063273681619,True,True
+cost_income,MDG,last value,1,2.7653000000000034,True,True
+cost_income,MDG,last value,2,3.34319,True,True
+cost_income,MDG,last value,3,3.9062899999999985,True,True
+cost_income,MDG,last value,4,1.0213800000000006,True,True
+cost_income,MDG,last-3 mean,1,3.1374733333333396,True,True
+cost_income,MDG,last-3 mean,2,3.715363333333336,True,True
+cost_income,MDG,last-3 mean,3,4.278463333333335,True,True
+cost_income,MDG,last-3 mean,4,1.3935533333333368,True,True
+cost_income,MDG,last-5 mean,1,6.833452000000008,True,True
+cost_income,MDG,last-5 mean,2,7.411342000000005,True,True
+cost_income,MDG,last-5 mean,3,7.974442000000003,True,True
+cost_income,MDG,last-5 mean,4,5.0895320000000055,True,True
+cost_income,MDG,linear trend (5 y),1,-2.78936900000172,True,True
+cost_income,MDG,linear trend (5 y),2,-5.419086000002913,True,True
+cost_income,MDG,linear trend (5 y),3,-8.063593000004104,True,True
+cost_income,MDG,linear trend (5 y),4,-14.156110000005292,True,True
+cost_income,MDG,IMF spliced (all),1,2.9297020613724882,True,True
+cost_income,MDG,IMF spliced (all),2,1.8536935168623643,True,True
+cost_income,MDG,IMF spliced (all),3,2.597229600269735,True,True
+cost_income,MDG,IMF spliced (all),4,1.5002640376455219,True,True
+cost_income,MDG,combination (all),1,3.033587697352914,True,True
+cost_income,MDG,combination (all),2,2.7845284250978537,True,True
+cost_income,MDG,combination (all),3,3.437846466801531,True,True
+cost_income,MDG,combination (all),4,1.4469086854894257,True,True
+cost_income,MDG,FINAL RULE,1,3.033587697352914,True,True
+cost_income,MDG,FINAL RULE,2,2.7845284250978537,True,True
+cost_income,MDG,FINAL RULE,3,3.437846466801531,True,True
+cost_income,MDG,FINAL RULE,4,1.4469086854894257,True,True
+cost_income,MLI,last value,1,-1.6251800000000003,False,False
+cost_income,MLI,last value,2,-8.433959999999999,False,False
+cost_income,MLI,last value,3,-3.9087200000000024,False,False
+cost_income,MLI,last value,4,5.650089999999999,False,False
+cost_income,MLI,last-3 mean,1,-0.7590066666666644,False,False
+cost_income,MLI,last-3 mean,2,-7.567786666666663,False,False
+cost_income,MLI,last-3 mean,3,-3.0425466666666665,False,False
+cost_income,MLI,last-3 mean,4,6.516263333333335,False,False
+cost_income,MLI,last-5 mean,1,0.4713480000000061,False,False
+cost_income,MLI,last-5 mean,2,-6.337431999999993,False,False
+cost_income,MLI,last-5 mean,3,-1.812191999999996,False,False
+cost_income,MLI,last-5 mean,4,7.746618000000005,False,False
+cost_income,MLI,linear trend (5 y),1,-3.1502580000023386,False,False
+cost_income,MLI,linear trend (5 y),2,-11.166240000002844,False,False
+cost_income,MLI,linear trend (5 y),3,-7.848202000003354,False,False
+cost_income,MLI,linear trend (5 y),4,0.5034059999956852,False,False
+cost_income,NGA,last value,1,-7.48471,True,True
+cost_income,NGA,last value,2,-9.055699999999995,True,True
+cost_income,NGA,last value,3,-9.360279999999996,True,True
+cost_income,NGA,last value,4,-13.129649999999998,True,True
+cost_income,NGA,last-3 mean,1,-5.189496666666663,True,True
+cost_income,NGA,last-3 mean,2,-6.760486666666658,True,True
+cost_income,NGA,last-3 mean,3,-7.0650666666666595,True,True
+cost_income,NGA,last-3 mean,4,-10.834436666666662,True,True
+cost_income,NGA,last-5 mean,1,-1.6984140000000068,True,True
+cost_income,NGA,last-5 mean,2,-3.2694040000000015,True,True
+cost_income,NGA,last-5 mean,3,-3.573984000000003,True,True
+cost_income,NGA,last-5 mean,4,-7.343354000000005,True,True
+cost_income,NGA,linear trend (5 y),1,-12.098550000002412,True,True
+cost_income,NGA,linear trend (5 y),2,-17.136252000002777,True,True
+cost_income,NGA,linear trend (5 y),3,-20.90754400000315,True,True
+cost_income,NGA,linear trend (5 y),4,-28.143626000002612,True,True
+cost_income,NGA,IMF spliced (all),1,-1.4104590570256548,True,True
+cost_income,NGA,IMF spliced (all),2,-4.751334965731694,True,True
+cost_income,NGA,IMF spliced (all),3,-7.763867165155318,True,True
+cost_income,NGA,IMF spliced (all),4,-3.610791118540547,True,True
+cost_income,NGA,combination (all),1,-3.299977861846159,True,True
+cost_income,NGA,combination (all),2,-5.755910816199176,True,True
+cost_income,NGA,combination (all),3,-7.414466915910985,True,True
+cost_income,NGA,combination (all),4,-7.222613892603604,True,True
+cost_income,NGA,FINAL RULE,1,-3.299977861846159,True,True
+cost_income,NGA,FINAL RULE,2,-5.755910816199176,True,True
+cost_income,NGA,FINAL RULE,3,-7.414466915910985,True,True
+cost_income,NGA,FINAL RULE,4,-7.222613892603604,True,True
+cost_income,RWA,last value,1,2.04692,True,True
+cost_income,RWA,last value,2,9.780929999999998,True,True
+cost_income,RWA,last value,3,17.216549999999998,True,True
+cost_income,RWA,last value,4,17.487340000000003,True,True
+cost_income,RWA,last-3 mean,1,3.7467399999999955,True,True
+cost_income,RWA,last-3 mean,2,11.480749999999993,True,True
+cost_income,RWA,last-3 mean,3,18.916369999999993,True,True
+cost_income,RWA,last-3 mean,4,19.18716,True,True
+cost_income,RWA,last-5 mean,1,10.053467999999988,True,True
+cost_income,RWA,last-5 mean,2,17.787477999999986,True,True
+cost_income,RWA,last-5 mean,3,25.223097999999986,True,True
+cost_income,RWA,last-5 mean,4,25.49388799999999,True,True
+cost_income,RWA,linear trend (5 y),1,-6.425940000003514,True,True
+cost_income,RWA,linear trend (5 y),2,-4.1850660000026565,True,True
+cost_income,RWA,linear trend (5 y),3,-2.2425820000036154,True,True
+cost_income,RWA,linear trend (5 y),4,-7.46492800000275,True,True
+cost_income,RWA,IMF spliced (all),1,0.014693428899981598,True,True
+cost_income,RWA,IMF spliced (all),2,3.78404471232934,True,True
+cost_income,RWA,IMF spliced (all),3,8.045060207234357,True,True
+cost_income,RWA,IMF spliced (all),4,2.6116816433589705,True,True
+cost_income,RWA,combination (all),1,1.8807167144499886,True,True
+cost_income,RWA,combination (all),2,7.632397356164667,True,True
+cost_income,RWA,combination (all),3,13.480715103617179,True,True
+cost_income,RWA,combination (all),4,10.899420821679485,True,True
+cost_income,RWA,FINAL RULE,1,1.8807167144499886,True,True
+cost_income,RWA,FINAL RULE,2,7.632397356164667,True,True
+cost_income,RWA,FINAL RULE,3,13.480715103617179,True,True
+cost_income,RWA,FINAL RULE,4,10.899420821679485,True,True
+cost_income,SEN,last value,1,1.536200000000001,False,False
+cost_income,SEN,last value,2,0.22637000000000285,False,False
+cost_income,SEN,last value,3,2.1142400000000023,False,False
+cost_income,SEN,last value,4,1.3938500000000005,False,False
+cost_income,SEN,last-3 mean,1,5.070309999999999,False,False
+cost_income,SEN,last-3 mean,2,3.760480000000001,False,False
+cost_income,SEN,last-3 mean,3,5.648350000000001,False,False
+cost_income,SEN,last-3 mean,4,4.927959999999999,False,False
+cost_income,SEN,last-5 mean,1,4.689432000000004,False,False
+cost_income,SEN,last-5 mean,2,3.3796020000000055,False,False
+cost_income,SEN,last-5 mean,3,5.267472000000005,False,False
+cost_income,SEN,last-5 mean,4,4.547082000000003,False,False
+cost_income,SEN,linear trend (5 y),1,2.3679179999991717,False,False
+cost_income,SEN,linear trend (5 y),2,0.28424999999887746,False,False
+cost_income,SEN,linear trend (5 y),3,1.3982819999985807,False,False
+cost_income,SEN,linear trend (5 y),4,-0.09594600000171738,False,False
+cost_income,TUN,last value,1,1.1935099999999963,False,False
+cost_income,TUN,last value,2,3.5426199999999994,False,False
+cost_income,TUN,last value,3,3.034019999999998,False,False
+cost_income,TUN,last value,4,0.46232999999999436,False,False
+cost_income,TUN,last-3 mean,1,2.5045466666666627,False,False
+cost_income,TUN,last-3 mean,2,4.853656666666666,False,False
+cost_income,TUN,last-3 mean,3,4.345056666666665,False,False
+cost_income,TUN,last-3 mean,4,1.7733666666666608,False,False
+cost_income,TUN,last-5 mean,1,2.9641519999999986,False,False
+cost_income,TUN,last-5 mean,2,5.313262000000002,False,False
+cost_income,TUN,last-5 mean,3,4.804662,False,False
+cost_income,TUN,last-5 mean,4,2.2329719999999966,False,False
+cost_income,TUN,linear trend (5 y),1,0.9369349999995364,False,False
+cost_income,TUN,linear trend (5 y),2,2.610305999999518,False,False
+cost_income,TUN,linear trend (5 y),3,1.4259669999994955,False,False
+cost_income,TUN,linear trend (5 y),4,-1.8214620000005297,False,False
+cost_income,TZA,last value,1,-1.2128000000000014,True,True
+cost_income,TZA,last value,2,-0.9654299999999978,True,True
+cost_income,TZA,last value,3,4.289440000000006,True,True
+cost_income,TZA,last value,4,11.739570000000008,True,True
+cost_income,TZA,last-3 mean,1,-2.4882366666666798,True,True
+cost_income,TZA,last-3 mean,2,-2.240866666666676,True,True
+cost_income,TZA,last-3 mean,3,3.014003333333328,True,True
+cost_income,TZA,last-3 mean,4,10.46413333333333,True,True
+cost_income,TZA,last-5 mean,1,-3.132942,True,True
+cost_income,TZA,last-5 mean,2,-2.8855719999999963,True,True
+cost_income,TZA,last-5 mean,3,2.3692980000000077,True,True
+cost_income,TZA,last-5 mean,4,9.81942800000001,True,True
+cost_income,TZA,linear trend (5 y),1,-0.993017999999438,True,True
+cost_income,TZA,linear trend (5 y),2,-0.03233999999933701,True,True
+cost_income,TZA,linear trend (5 y),3,5.935838000000537,True,True
+cost_income,TZA,linear trend (5 y),4,14.099276000000636,True,True
+cost_income,TZA,IMF spliced (all),1,-0.017491272664813096,True,True
+cost_income,TZA,IMF spliced (all),2,1.8762629274043974,True,True
+cost_income,TZA,IMF spliced (all),3,3.7093985754592254,True,True
+cost_income,TZA,IMF spliced (all),4,5.542506351192628,True,True
+cost_income,TZA,combination (all),1,-1.2528639696657535,True,True
+cost_income,TZA,combination (all),2,-0.18230186963113226,True,True
+cost_income,TZA,combination (all),3,3.3617009543962766,True,True
+cost_income,TZA,combination (all),4,8.003319842262975,True,True
+cost_income,TZA,FINAL RULE,1,-1.2528639696657535,True,True
+cost_income,TZA,FINAL RULE,2,-0.18230186963113226,True,True
+cost_income,TZA,FINAL RULE,3,3.3617009543962766,True,True
+cost_income,TZA,FINAL RULE,4,8.003319842262975,True,True
+cost_income,UGA,last value,1,-4.774639999999998,True,True
+cost_income,UGA,last value,2,0.2614799999999988,True,True
+cost_income,UGA,last value,3,-2.683390000000003,True,True
+cost_income,UGA,last value,4,2.889249999999997,True,True
+cost_income,UGA,last-3 mean,1,-2.278436666666657,True,True
+cost_income,UGA,last-3 mean,2,2.7576833333333397,True,True
+cost_income,UGA,last-3 mean,3,-0.18718666666666195,True,True
+cost_income,UGA,last-3 mean,4,5.385453333333338,True,True
+cost_income,UGA,last-5 mean,1,-3.6946120000000064,True,True
+cost_income,UGA,last-5 mean,2,1.3415079999999904,True,True
+cost_income,UGA,last-5 mean,3,-1.6033620000000113,True,True
+cost_income,UGA,last-5 mean,4,3.9692779999999885,True,True
+cost_income,UGA,linear trend (5 y),1,-2.2169289999998085,True,True
+cost_income,UGA,linear trend (5 y),2,3.3117520000002116,True,True
+cost_income,UGA,linear trend (5 y),3,0.8594430000001196,True,True
+cost_income,UGA,linear trend (5 y),4,6.924644000000143,True,True
+cost_income,UGA,IMF spliced (all),1,1.941520952131313,True,True
+cost_income,UGA,IMF spliced (all),2,5.873622481963594,True,True
+cost_income,UGA,IMF spliced (all),3,1.8041945677027513,True,True
+cost_income,UGA,IMF spliced (all),4,2.7508834212472024,True,True
+cost_income,UGA,combination (all),1,-0.1684578572676685,True,True
+cost_income,UGA,combination (all),2,4.31565290764847,True,True
+cost_income,UGA,combination (all),3,0.8085039505180447,True,True
+cost_income,UGA,combination (all),4,4.06816837729027,True,True
+cost_income,UGA,FINAL RULE,1,-0.1684578572676685,True,True
+cost_income,UGA,FINAL RULE,2,4.31565290764847,True,True
+cost_income,UGA,FINAL RULE,3,0.8085039505180447,True,True
+cost_income,UGA,FINAL RULE,4,4.06816837729027,True,True
+cost_income,ZAF,last value,1,-1.6026900000000026,True,True
+cost_income,ZAF,last value,2,-1.1233300000000028,True,True
+cost_income,ZAF,last value,3,-2.8083600000000004,True,True
+cost_income,ZAF,last value,4,-0.7597999999999985,True,True
+cost_income,ZAF,last-3 mean,1,-2.3825666666666763,True,True
+cost_income,ZAF,last-3 mean,2,-1.9032066666666765,True,True
+cost_income,ZAF,last-3 mean,3,-3.588236666666674,True,True
+cost_income,ZAF,last-3 mean,4,-1.5396766666666721,True,True
+cost_income,ZAF,last-5 mean,1,-3.650047999999998,True,True
+cost_income,ZAF,last-5 mean,2,-3.1706879999999984,True,True
+cost_income,ZAF,last-5 mean,3,-4.855717999999996,True,True
+cost_income,ZAF,last-5 mean,4,-2.807157999999994,True,True
+cost_income,ZAF,linear trend (5 y),1,-0.4022449999991906,True,True
+cost_income,ZAF,linear trend (5 y),2,1.159716000000877,True,True
+cost_income,ZAF,linear trend (5 y),3,0.5572870000009473,True,True
+cost_income,ZAF,linear trend (5 y),4,3.688448000001017,True,True
+cost_income,ZAF,IMF spliced (all),1,-0.8750311252354805,True,True
+cost_income,ZAF,IMF spliced (all),2,1.078303253804215,True,True
+cost_income,ZAF,IMF spliced (all),3,-0.013634847228644276,True,True
+cost_income,ZAF,IMF spliced (all),4,1.3572347349124598,True,True
+cost_income,ZAF,combination (all),1,-1.6287988959510784,True,True
+cost_income,ZAF,combination (all),2,-0.4124517064312343,True,True
+cost_income,ZAF,combination (all),3,-1.8009357569476592,True,True
+cost_income,ZAF,combination (all),4,-0.09122096587710615,True,True
+cost_income,ZAF,FINAL RULE,1,-1.6287988959510784,True,True
+cost_income,ZAF,FINAL RULE,2,-0.4124517064312343,True,True
+cost_income,ZAF,FINAL RULE,3,-1.8009357569476592,True,True
+cost_income,ZAF,FINAL RULE,4,-0.09122096587710615,True,True
+cost_income,ZMB,last value,1,-2.0947300000000055,True,True
+cost_income,ZMB,last value,2,-1.130749999999999,True,True
+cost_income,ZMB,last value,3,-1.4465700000000012,True,True
+cost_income,ZMB,last value,4,5.294940000000004,True,True
+cost_income,ZMB,last-3 mean,1,-0.39483333333333803,True,True
+cost_income,ZMB,last-3 mean,2,0.5691466666666685,True,True
+cost_income,ZMB,last-3 mean,3,0.25332666666666626,True,True
+cost_income,ZMB,last-3 mean,4,6.9948366666666715,True,True
+cost_income,ZMB,last-5 mean,1,-1.5593779999999953,True,True
+cost_income,ZMB,last-5 mean,2,-0.5953979999999888,True,True
+cost_income,ZMB,last-5 mean,3,-0.911217999999991,True,True
+cost_income,ZMB,last-5 mean,4,5.830292000000014,True,True
+cost_income,ZMB,linear trend (5 y),1,0.14655700000058403,True,True
+cost_income,ZMB,linear trend (5 y),2,1.679182000000651,True,True
+cost_income,ZMB,linear trend (5 y),3,1.9320070000007092,True,True
+cost_income,ZMB,linear trend (5 y),4,9.242162000000548,True,True
+cost_income,ZMB,IMF spliced (all),1,-2.0619655006744466,True,True
+cost_income,ZMB,IMF spliced (all),2,-2.563499505801275,True,True
+cost_income,ZMB,IMF spliced (all),3,3.6770519262500443,True,True
+cost_income,ZMB,IMF spliced (all),4,-7.605704300375081,True,True
+cost_income,ZMB,combination (all),1,-1.2283994170038923,True,True
+cost_income,ZMB,combination (all),2,-0.9971764195673032,True,True
+cost_income,ZMB,combination (all),3,1.9651892964583624,True,True
+cost_income,ZMB,combination (all),4,-0.30543381685420457,True,True
+cost_income,ZMB,FINAL RULE,1,-1.2283994170038923,True,True
+cost_income,ZMB,FINAL RULE,2,-0.9971764195673032,True,True
+cost_income,ZMB,FINAL RULE,3,1.9651892964583624,True,True
+cost_income,ZMB,FINAL RULE,4,-0.30543381685420457,True,True

@@ -1,0 +1,367 @@
+% Étapes 6 et 7 du pipeline BoA : rendement, RAROC et stratégie d'expansion.
+% Compiler depuis le dossier Docs :  pdflatex raroc_etape6_7.tex  (deux fois, pour la table des matières)
+% Les tableaux viennent de ../Raroc/raroc_tables.tex, écrit par Raroc/01_raroc.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{RGB}{0,0,128}
+\newtcolorbox{formule}[1]{colback=navy!4,colframe=navy,coltitle=white,title={#1},
+  fonttitle=\normalsize,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt}
+\newtcolorbox{donnees}[1][Données]{colback=gray!8,colframe=gray!65,coltitle=white,title={#1},
+  fonttitle=\bfseries\normalsize,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{attention}[1]{colback=orange!6,colframe=orange!75!black,coltitle=white,title={#1},
+  fonttitle=\normalsize,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{conclusion}[1]{colback=green!4,colframe=green!40!black,coltitle=white,title={#1},
+  fonttitle=\bfseries\normalsize,boxrule=0.8pt,arc=2pt}
+
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\EAD}{\mathrm{EAD}}
+\newcommand{\LGD}{\mathrm{LGD}}
+\newcommand{\EL}{\mathrm{EL}}
+\newcommand{\EC}{\mathrm{EC}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\ROE}{\mathrm{ROE}}
+\newcommand{\RAROC}{\mathrm{RAROC}}
+
+\input{../Raroc/raroc_tables.tex}
+
+\title{\textbf{Expansion de Bank of Africa en Afrique}\\[2pt]
+  \large Étapes 6 et 7 : rendement, RAROC et stratégie d'expansion}
+\author{Projet « Gestion bancaire »}
+\date{1\textsuperscript{er} novembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+L'objectif retenu est l'\textbf{expansion} de Bank of Africa. Pour chacun des 22 pays, on calcule ce que
+rapporte le crédit avant pertes, $\Pi_i = \EAD_i\, m_i (1-\CE_i)$, avec la marge nette d'intérêt $m_i$ et le
+coefficient d'exploitation $\CE_i$ du secteur bancaire local en 2025. La Banque mondiale ne les publie que
+jusqu'en 2019--2021 : on les complète jusqu'en 2025 avec les comptes bancaires agrégés du FMI, par une
+méthode choisie en prédisant des années connues. On rapporte ensuite le bénéfice après pertes attendues au
+capital alloué par la copule : c'est le RAROC, comparé au ROE de BoA en 2025 (\ROEboa). Le RAROC ne sert pas
+à refuser un pays mais à fixer \textbf{l'ordre de l'expansion}, en quatre vagues. Vague~1 (l'expansion
+augmente la rentabilité du groupe) : \VagueA. Vague~2 (rentable, mais dilue le ROE) : \VagueB. Ordre
+d'entrée dans les pays candidats : \OrdreEntree. Limite principale : la perte attendue du modèle est environ
+2,7 fois le coût du risque réel de BoA, si bien que les niveaux de RAROC sont pessimistes ; l'ordre reste
+l'information utile.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------------------
+\section{Place dans le pipeline}
+
+\begin{itemize}
+  \item \textbf{Étape 6 (rendement) :} ce que rapporte le crédit dans chaque pays, avant les pertes.
+  \item \textbf{Étape 7 (RAROC) :} ce rendement, net des pertes, rapporté aux fonds propres alloués, puis
+    l'ordre de l'expansion.
+  \item \textbf{Entrées venant des étapes précédentes :} les PD (étape 4) ; la perte attendue $\EL_i$, le
+    capital économique $\EC_i$ et les pertes par scénario $L_i(m_s)$ (étape 5, la copule).
+  \item \textbf{Hors champ :} le canal de change. Le rendement $\Pi_i$ est donc le même dans tous les scénarios.
+\end{itemize}
+
+\paragraph{Notations.}
+\begin{center}
+\begin{tabular}{>{$}l<{$}p{12cm}}
+\toprule
+\text{Symbole} & Signification \\
+\midrule
+\EAD_i & encours de crédit de BoA dans le pays $i$ (1\,000 MDH par pays en attendant les vrais encours) \\
+m_i & marge nette d'intérêt du secteur bancaire du pays : intérêts reçus moins intérêts payés, rapportés aux actifs \\
+\CE_i & coefficient d'exploitation : charges d'exploitation (salaires, agences, informatique) / revenus \\
+\Pi_i & rendement du crédit avant pertes, en MDH par an \\
+\EL_i & perte attendue : ce que l'on perd en moyenne chaque année (copule) \\
+\EC_i & capital économique : fonds propres réservés au pays pour les mauvaises années (copule) \\
+L_i(m_s) & perte du pays si l'année du scénario $s$ arrive (copule) \\
+\ROE & \emph{Return On Equity} : résultat net / fonds propres \\
+\RAROC & \emph{Risk-Adjusted Return On Capital} : rendement ajusté du risque, rapporté au capital \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\section{L'objectif : l'expansion}
+
+Le pipeline prévoyait une règle d'acceptation : développer un pays seulement si son RAROC dépasse le ROE
+de BoA et si sa perte de crise reste couverte. Appliquée telle quelle, elle aurait refusé 19 pays sur 22.
+
+\textbf{L'objectif retenu est l'expansion de BoA.} La question n'est plus « faut-il aller dans ce pays ? »
+mais « dans quel ordre s'étendre, et où l'expansion coûte-t-elle le moins ? ». Le RAROC devient un outil
+de \textbf{classement} :
+\begin{itemize}
+  \item le \textbf{ROE de BoA} sépare les pays qui augmentent la rentabilité du groupe de ceux qui la diluent ;
+  \item la \textbf{couverture de crise} signale où l'expansion est la plus dangereuse.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Étape 6, données : marge et coefficient d'exploitation jusqu'en 2025}
+
+\subsection{Pourquoi 2025}
+Les PD de la copule sont celles de 2025. Pour que le RAROC compare des grandeurs de la même année, il faut
+$m_i$ et $\CE_i$ de 2025.
+
+\subsection{Deux sources}
+\begin{donnees}
+\begin{tabular}{p{4cm}p{10cm}}
+Source & Contenu \\
+\midrule
+Banque mondiale, \emph{Global Financial Development Database} & marge nette d'intérêt (\texttt{GFDD.EI.01}) et coefficient d'exploitation (\texttt{GFDD.EI.07}) des banques de chaque pays ; données jusqu'en 2019--2021 (base non mise à jour depuis septembre 2022) \\
+FMI, \emph{Financial Soundness Indicators}, comptes des banques (FSIBSIS) & revenu net d'intérêt, actif total moyen, charges hors intérêts, produit brut, d'où $m = $ revenu net d'intérêt / actif moyen et $\CE = $ charges / produit brut ; données jusqu'en 2024--2025 pour 16 des 22 pays (pas pour le Bénin, le Burkina Faso, la Côte d'Ivoire, le Mali, le Sénégal, la Tunisie) \\
+\end{tabular}
+\end{donnees}
+Les deux sources sont des \textbf{moyennes du secteur bancaire} de chaque pays, pas les chiffres de BoA :
+c'est l'approximation prévue par le pipeline (section 6). Les chiffres trimestriels du FMI sont cumulés
+depuis le début de l'année : le 4\textsuperscript{e} trimestre est égal à l'année entière et complète une
+année quand l'annuel manque.
+
+\subsection{Raccorder les deux sources}
+Les deux sources ne mesurent pas tout à fait la même chose (échantillon de banques, postes comptables) : sur
+les années communes, leurs niveaux diffèrent. Pour rester sur la définition de la Banque mondiale, on
+n'utilise que les \emph{évolutions} du FMI :
+\[
+\text{FMI raccordé}_t = \text{FMI}_t + \text{écart}, \qquad
+\text{écart} = \text{moyenne}\big(\text{Banque mondiale} - \text{FMI}\big),
+\]
+la moyenne étant prise sur les 3 dernières années communes aux deux sources.
+Exemple, Kenya : la Banque mondiale donne une marge moyenne de 6,24\,\% sur 2019--2021, le FMI 5,37\,\% ;
+l'écart vaut $+0{,}87$ point.
+
+\subsection{Nettoyage}
+\begin{itemize}
+  \item \textbf{Valeurs isolées aberrantes retirées :} Nigeria, coefficient d'exploitation 2010 (202\,\%,
+    Banque mondiale) ; Éthiopie, marge 2012 (2,2\,\%) ; Angola, coefficient d'exploitation 2018 (31\,\%)
+    et 2020 (118\,\%) au FMI.
+  \item \textbf{Ruptures neutralisées dans les séries du FMI} (le saut est retiré des années suivantes) :
+    Tanzanie, marge 2016 et 2022, sans équivalent à la Banque mondiale ; Cameroun, Gabon et Congo en 2024,
+    marge en baisse de 40\,\% et coefficient d'exploitation en hausse de 35 points la même année dans les
+    trois pays, ce qui évoque un changement comptable commun à la zone CEMAC.
+  \item \textbf{Sauts conservés :} Nigeria, coefficient d'exploitation 2023 (gains de change après la
+    dévaluation du naira) ; Zambie, coefficient d'exploitation 2021 (même baisse à la Banque mondiale).
+\end{itemize}
+
+\subsection{Choix de la méthode par un test rétrospectif}
+Pour chaque pays, on cache les 4 dernières années connues de la Banque mondiale, on les prédit avec chaque
+méthode à partir des années précédentes, et l'on compare aux vraies valeurs. L'erreur est mesurée par la
+racine de l'erreur quadratique moyenne, en points de pourcentage.
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6cm}rrrr}
+\toprule
+& \multicolumn{2}{c}{Pays avec données FMI} & \multicolumn{2}{c}{Pays sans données FMI} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Méthode & marge & coef. d'expl. & marge & coef. d'expl. \\
+\midrule
+\TableauBacktest
+\bottomrule
+\end{tabular}
+\end{center}
+La tendance linéaire est la pire méthode : prolonger une pente fait diverger les valeurs. Le mélange de la
+série du FMI raccordée et de la moyenne des trois dernières années est le meilleur quand le FMI existe.
+
+\begin{formule}{Règles de complétion jusqu'en 2025}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Données FMI cohérentes avec la Banque mondiale :}
+    $x_t = \tfrac12\big(\text{FMI}_t + \text{écart}\big) + \tfrac12\,\text{moyenne des 3 dernières années}$ ;
+    la dernière année du FMI est prolongée d'un an si 2025 n'est pas publié.
+  \item \textbf{FMI qui évolue en sens inverse} de la Banque mondiale (corrélation négative sur au moins
+    5 années communes : Cameroun) \textbf{ou absent :} moyenne des 3 dernières années connues.
+  \item \textbf{Congo :} presque aucune donnée à la Banque mondiale, d'où la moyenne du Cameroun et du Gabon.
+  \item \textbf{Trous à l'intérieur d'une série :} interpolation linéaire.
+\end{itemize}
+\end{formule}
+
+\subsection{Valeurs 2025}
+\begin{center}
+\small
+\begin{tabular}{lrlrl}
+\toprule
+Pays & $m$ (\%) & source & $\CE$ (\%) & source \\
+\midrule
+\TableauMCE
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\section{Étape 6 : le rendement}
+\begin{formule}{Rendement avant pertes}
+\[
+\Pi_i = \EAD_i \times m_i \times (1 - \CE_i)
+\]
+\end{formule}
+$\EAD_i\, m_i$ est ce que rapportent les intérêts ; le facteur $(1-\CE_i)$ retire les frais de
+fonctionnement. Exemple, Rwanda : $1\,000 \times 9{,}6\,\% \times (1 - 42{,}1\,\%) = 55{,}5$ MDH par an.
+RDC : $1\,000 \times 6{,}8\,\% \times (1 - 81{,}3\,\%) = 12{,}8$ MDH, car les frais absorbent l'essentiel
+des revenus.
+
+% ---------------------------------------------------------------------------
+\section{Étape 7 : le RAROC}
+
+\subsection{Définition}
+\begin{formule}{RAROC attendu et RAROC réalisé en scénario}
+\[
+\RAROC_i = \frac{\Pi_i - \EL_i}{\EC_i}, \qquad
+\RAROC_i^{(s)} = \frac{\Pi_i - L_i(m_s)}{\EC_i}.
+\]
+\end{formule}
+Le premier mesure ce que rapporte chaque dirham de fonds propres alloué au pays, une année moyenne. Le second
+mesure ce qu'il rapporterait si l'année $s$ arrivait. On divise par le capital et non par l'encours parce que
+les fonds propres sont la ressource rare de la banque : un pays risqué en exige davantage, ce qui pénalise
+son RAROC.
+
+\textbf{Lecture d'un RAROC de crise :} $\RAROC_i^{(s)} \ge -100\,\%$ signifie que la perte de crise reste
+couverte par le capital alloué au pays ; en dessous, le pays consomme les fonds propres du reste de la banque.
+
+\subsection{Le repère : le ROE de BoA}
+Un pays augmente la rentabilité du groupe si son RAROC dépasse le ROE actuel de la banque.
+\begin{donnees}[Données : Bank of Africa, Rapport de Gestion 2025]
+\begin{tabular}{p{8cm}r}
+Résultat net part du groupe 2025 & \RNPG{} MDH \\
+Capitaux propres part du groupe fin 2025 & \CPpg{} MDH \\
+\midrule
+$\ROE_{\text{BoA}} = $ résultat net / capitaux propres & \textbf{\ROEboa} \\
+\end{tabular}
+\end{donnees}
+
+\subsection{Les scénarios}
+Les pertes $L_i(m_s)$ viennent de la copule : ralentissement ($M = 1{,}28$, une année sur 10), crise
+sévère ($M = 2{,}33$, une année sur 100), crise avec une corrélation doublée ($\rho = 0{,}24$), PD
+prudentes (borne haute de la régression pour les pays sans $\lambda$ observé). Le capital $\EC_i$ reste
+celui calculé une fois, avec $\rho = 0{,}12$.
+
+% ---------------------------------------------------------------------------
+\section{La stratégie d'expansion}
+
+\subsection{Quatre vagues}
+\begin{center}
+\begin{tabular}{lp{5.6cm}p{6.4cm}}
+\toprule
+Vague & Condition & Lecture \\
+\midrule
+1 & $\RAROC_i > \ROE_{\text{BoA}}$, crise couverte & l'expansion augmente la rentabilité du groupe \\
+2 & $0 < \RAROC_i \le \ROE_{\text{BoA}}$, crise couverte & rentable, mais dilue le ROE du groupe \\
+3 & $\RAROC_i \le 0$, crise couverte & perte attendue, supportable même en crise \\
+4 & perte de crise sévère non couverte ($\RAROC_i^{(\text{crise})} < -100\,\%$) & une crise entamerait les fonds propres du reste de la banque \\
+\bottomrule
+\end{tabular}
+\end{center}
+L'ordre d'expansion suit les vagues, puis le RAROC central à l'intérieur de chaque vague.
+
+\subsection{Résultats}
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rlcrrrrrrrr}
+\toprule
+& & & & & & & \multicolumn{4}{c}{RAROC} \\
+\cmidrule(lr){8-11}
+Ordre & Pays & Vague & $\Pi_i$ & $\EL_i$ & $\EC_i$ & $\Pi_i - \EL_i$ & central & crise sévère & crise + $\rho$ fort & PD prudentes \\
+\midrule
+\TableauExpansion
+\bottomrule
+\end{tabular}
+\end{center}
+Montants en MDH par an pour 1\,000 MDH d'encours. (c) : pays candidat à l'entrée.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{../Raroc/raroc_expansion.png}
+\caption{RAROC central par pays, coloré par vague. Tirets : ROE de BoA en 2025.}
+\end{figure}
+
+\paragraph{Ce qui fait le classement.} En tête, des pays à marge élevée et risque modéré : le Rwanda
+combine une marge de 9,6\,\%, le coefficient d'exploitation le plus bas (42\,\%) et la PD la plus faible
+(2,6\,\%). En bas, des frais très élevés (RDC : 81\,\%) ou des PD élevées (Mali 17\,\%, RDC 20\,\%). Les
+pays de la zone franc CFA ont des marges trop faibles (3 à 4\,\%) pour compenser leur risque.
+
+\subsection{Conclusion}
+\begin{conclusion}{Conclusion pour le comité : une expansion par vagues}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Accélérer d'abord dans la vague 1 : \VagueA.} L'expansion y augmente la rentabilité du groupe.
+  \item \textbf{Poursuivre avec la vague 2 : \VagueB.} Ces pays restent rentables, mais diluent le ROE.
+  \item \textbf{Vague 3 : \VagueC.} Le modèle y prévoit une perte moyenne, mais la perte de crise reste
+    couverte. Avec des pertes réalistes (section~\ref{sec:limites}), plusieurs de ces pays seraient rentables.
+  \item \textbf{Vague 4, en dernier et avec de petits volumes : \VagueD.} Une crise sévère y coûterait
+    plus que le capital alloué ; une expansion y demande des protections (garanties, assurance-crédit,
+    partenaires locaux, clients les plus sûrs).
+\end{enumerate}
+\textbf{Ordre d'entrée dans les pays candidats :} \OrdreEntree.
+\end{conclusion}
+
+Même lorsque l'expansion prime, le comité doit en voir le coût. Pour 1\,000 MDH prêtés, le Rwanda rapporte
+environ 40 MDH par an après pertes attendues, la RDC en coûte environ 106 selon le modèle. L'étape 8
+(impact sur le bilan) mesurera ce que chaque vague fait au ROE, à la liquidité, à la qualité du portefeuille
+et aux fonds propres restants en crise.
+
+% ---------------------------------------------------------------------------
+\section{Robustesse}
+Le pipeline (section 9) demande que les trois premiers pays restent les mêmes dans les scénarios de stress.
+\begin{center}
+\begin{tabular}{llc}
+\toprule
+Scénario & Trois premiers pays & Identique au central \\
+\midrule
+\TableauRobustesse
+\bottomrule
+\end{tabular}
+\end{center}
+Avec une corrélation doublée, la tête du classement ne bouge pas. Le scénario « PD prudentes » ne majore que
+les PD prédites par la régression : le Kenya et l'Afrique du Sud, dont le $\lambda$ est observé, gardent leur
+PD et remontent, alors que le Ghana et la Tanzanie sont majorés. Le Rwanda reste premier dans tous les cas.
+
+% ---------------------------------------------------------------------------
+\section{Limites}\label{sec:limites}
+\begin{attention}{Les pertes du modèle sont pessimistes}
+La perte attendue du modèle vaut en médiane \ELmed{} de l'encours par an, alors que le coût du risque du
+groupe BoA est d'environ 1,4\,\% de ses crédits (3,2 MMDH pour 223 MMDH en 2024) : un facteur d'environ
+2,7. Deux hypothèses du pipeline l'expliquent : les PD viennent des CDS, qui contiennent une prime de
+risque ; la PD de l'État est appliquée à tous les emprunteurs du pays. Seuls \PiSupEL{} pays sur 22 ont un
+rendement supérieur à leur perte attendue. Le classement reste informatif, car tous les pays sont pénalisés
+de la même façon ; les niveaux de RAROC, eux, sont trop bas.
+\end{attention}
+\begin{itemize}
+  \item \textbf{Moyennes du secteur, pas chiffres de BoA :} pour un pays où BoA entrerait, la moyenne du
+    secteur est sans doute optimiste (un nouvel entrant gagne moins et dépense plus au début).
+  \item \textbf{UEMOA et Tunisie :} aucune donnée récente ; les valeurs 2025 sont des moyennes de 2017--2019
+    ou 2019--2021.
+  \item \textbf{Ruptures CEMAC de 2024 :} l'hypothèse d'un changement comptable n'est pas vérifiée.
+  \item \textbf{Incertitude de la complétion :} environ 1,4 point sur la marge et 6,5 points sur le
+    coefficient d'exploitation (test rétrospectif).
+  \item \textbf{Encours fictifs :} 1\,000 MDH par pays ; le RAROC n'en dépend pas, mais l'étape 8 a besoin
+    des vrais encours.
+  \item \textbf{Pas de canal de change :} le rendement converti en dirhams n'est pas réduit par la
+    dépréciation des monnaies locales.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Fichiers}
+\begin{center}
+\small
+\begin{tabular}{l>{\raggedright\arraybackslash}p{8.4cm}}
+\toprule
+Fichier & Contenu \\
+\midrule
+\texttt{Rendement/01\_fetch\_worldbank.py} & téléchargement Banque mondiale et FMI \\
+\texttt{Rendement/02\_complete\_2025.py} & nettoyage, test rétrospectif, complétion jusqu'en 2025 \\
+\texttt{Rendement/data/m\_ce\_2010\_2025.csv} & $m$ et $\CE$, 22 pays, 2010--2025, avec la source de chaque valeur \\
+\texttt{Raroc/01\_raroc.py} & rendement, RAROC, vagues, ordre d'expansion, tableaux et figure de ce document \\
+\texttt{Raroc/raroc\_resultats.xlsx} & feuilles Notes, Expansion, RAROC by scenario, Robustness, BoA \\
+\texttt{Raroc/data/boa\_group.csv} & chiffres consolidés de BoA 2024--2025 et leurs sources \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

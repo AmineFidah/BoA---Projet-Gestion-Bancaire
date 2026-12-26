@@ -1,0 +1,445 @@
+% Étape 5.1 du pipeline BoA : copule gaussienne à un facteur, défauts et capital économique.
+% Compiler depuis le dossier Docs :  pdflatex copule_etape5.tex  (deux fois, pour la table des matières)
+% Les tableaux de résultats viennent de ../Copule/copule_tables.tex, écrit par Copule/copule_etape5.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{RGB}{0,0,128}
+\newtcolorbox{formule}[1]{colback=navy!4,colframe=navy,coltitle=white,title={#1},
+  fonttitle=\normalsize,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt}
+\newtcolorbox{donnees}[1][Données]{colback=gray!8,colframe=gray!65,coltitle=white,title={#1},
+  fonttitle=\bfseries\normalsize,boxrule=0.6pt,arc=2pt}
+\newtcolorbox{attention}[1]{colback=orange!6,colframe=orange!75!black,coltitle=white,title={#1},
+  fonttitle=\normalsize,boxrule=0.6pt,arc=2pt}
+
+\newcommand{\PD}{\mathrm{PD}}
+\newcommand{\DR}{\mathrm{DR}}
+\newcommand{\EAD}{\mathrm{EAD}}
+\newcommand{\LGD}{\mathrm{LGD}}
+\newcommand{\EL}{\mathrm{EL}}
+\newcommand{\EC}{\mathrm{EC}}
+\newcommand{\VaR}{\mathrm{VaR}}
+\newcommand{\ES}{\mathrm{ES}}
+\newcommand{\E}{\mathbb{E}}
+
+\input{../Copule/copule_tables.tex}
+
+\title{\textbf{Expansion de Bank of Africa en Afrique}\\[2pt]
+  \large Étape 5.1 : copule gaussienne à un facteur, défauts et capital économique}
+\author{Projet « Gestion bancaire »}
+\date{1\textsuperscript{er} novembre 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On relie les défauts des 22 pays de l'univers par un facteur commun $M$, la « conjoncture
+africaine » de l'année : c'est la copule gaussienne à un facteur, dont on tire le taux de défaut de
+chaque pays sachant $M$ par la formule de Vasicek (celle de Bâle). La perte du portefeuille ne dépend
+alors que de $M$ et croît avec lui : la VaR se lit en un point, l'ES et le capital économique de
+chaque pays sont des intégrales à une dimension, calculées sur une grille, sans simulation. Avec 1\,000 MDH par pays, la perte attendue vaut
+\ELtot{} MDH, la VaR à 99\,\% \VaRtot{} MDH, l'ES \EStot{} MDH et le capital économique total
+\ECtot{} MDH. Le canal de change (section 5.2 du pipeline) n'est pas traité ici : la LGD est fixe.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ---------------------------------------------------------------------------
+\section{Place dans le pipeline}
+
+\begin{itemize}
+  \item \textbf{Entrée :} la probabilité de défaut à un an $\PD_i$ de chaque pays, issue de l'étape 4
+    (modèle final, fichier \texttt{Regression/results/05\_predictions\_2025.csv}).
+  \item \textbf{Sortie :} pour chaque pays, la perte attendue $\EL_i$ et le capital économique
+    $\EC_i$, qui entrent dans le RAROC de l'étape 7, et la perte $L_i(m_s)$ de chaque scénario.
+  \item \textbf{Hors champ :} le canal de change (dépréciation $d_i(M)$, LGD qui augmente avec le
+    change). La LGD reste fixe à 60\,\%.
+\end{itemize}
+
+\paragraph{Notations.}
+\begin{center}
+\begin{tabular}{>{$}l<{$}p{11.5cm}}
+\toprule
+\text{Symbole} & Signification \\
+\midrule
+i,\ j & pays $i = 1,\dots,22$ ; emprunteur $j$ du pays $i$ \\
+M & facteur commun « conjoncture africaine », $M\sim\mathcal N(0,1)$, $M$ élevé = mauvaise année \\
+m,\ m_s & une valeur de $M$ ; la valeur retenue dans le scénario $s$ \\
+\varepsilon_{ij} & choc propre à l'emprunteur, $\mathcal N(0,1)$, indépendant de $M$ \\
+X_{ij} & santé latente de l'emprunteur (rendement standardisé de ses actifs chez Merton) \\
+\rho & corrélation des défauts : part de la variance de $X_{ij}$ due à $M$ \\
+\PD_i,\ \PD_i^{\text{haut}} & probabilité de défaut à un an ; sa version prudente (borne haute de l'étape 4) \\
+\DR_i(M) & taux de défaut du pays $i$ sachant $M$ : part des crédits qui font défaut dans l'année \\
+\EAD_i,\ \LGD & encours exposé (MDH) ; perte en cas de défaut, en fraction de l'encours \\
+L_i(M),\ L(M) & perte du pays $i$ et perte totale sachant $M$ \\
+\EL_i & perte attendue \\
+\VaR_\alpha,\ \ES_\alpha & Value at Risk et Expected Shortfall au niveau $\alpha = 99\,\%$ \\
+C_i,\ \EC_i & contribution du pays $i$ à l'ES ; capital économique $\EC_i = C_i - \EL_i$ \\
+\Phi,\ \Phi^{-1},\ \varphi & fonction de répartition, quantile et densité de la loi $\mathcal N(0,1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\section{Choix de la démarche}
+
+\subsection{La question}
+L'étape 4 donne le risque de chaque pays pris seul. Le capital, lui, dépend de ce qui arrive
+\emph{ensemble} : une crise régionale (matières premières, dollar fort, taux mondiaux) fait monter les
+défauts partout la même année. Il faut donc un modèle de \textbf{dépendance} entre pays qui laisse
+les $\PD_i$ inchangées : c'est le rôle d'une copule.
+
+\subsection{Modèles envisagés}
+\begin{center}
+\begin{tabular}{p{3.3cm}p{4.6cm}p{6.2cm}}
+\toprule
+Modèle & Idée & Pour et contre \\
+\midrule
+A. Indépendance & aucun lien entre pays & simple ; les pertes se compensent, le capital est très sous-estimé \\
+\textbf{B. Gaussienne à un facteur} & un seul facteur $M$, un seul paramètre $\rho$ & forme fermée (Vasicek), standard de Bâle, explicable au comité ; tous les pays sont liés de la même façon \\
+C. Un facteur + facteur régional & $M$ plus un facteur par zone (UEMOA, CEMAC, Est, Australe) & plus réaliste ; paramètres en plus, plus de forme fermée pour la VaR \\
+D. Copule de Student & comme B, avec des queues épaisses & meilleure pour les crises extrêmes ; plus de forme fermée, un paramètre $\nu$ en plus \\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Choix :} le modèle B, celui du pipeline ; le modèle C est une extension (section~\ref{sec:extension}).
+
+\subsection{Méthode de calcul}
+Avec le modèle B, la perte ne dépend que de $M$ et croît avec lui : les intégrales sont à une dimension
+et se calculent exactement sur une \textbf{grille}, sans simulation.
+
+\subsection{Paramètres}
+\begin{center}
+\begin{tabular}{lp{3.4cm}p{9cm}}
+\toprule
+Paramètre & Valeur & Justification \\
+\midrule
+$\rho$ & 0,12 (0,24 en stress) & valeur du pipeline ; bas de la fourchette de Bâle pour les entreprises (12--24\,\%) \\
+$\LGD$ & 60\,\% & hypothèse de travail du pipeline (étape 3) \\
+$\alpha$ & 99\,\% & une année sur 100 \\
+$\EAD_i$ & 1\,000 MDH par pays & en attendant les encours ; $\EL_i$, $\EC_i$ et $L_i$ lui sont proportionnels \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\rho$ n'est pas estimé : le panel de $\lambda$ ne compte que quatre pays, trop peu pour une
+estimation fiable.
+
+% ---------------------------------------------------------------------------
+\section{Le modèle}
+
+\subsection{Du temps de défaut à un seuil gaussien}
+Comme dans le cours, le temps de défaut d'un emprunteur s'écrit $\tau = \Lambda^{-1}(\xi)$ avec
+$\xi\sim\mathrm{Exp}(1)$ et $\Lambda(t) = \lambda t$. Il fait défaut dans l'année si
+\[
+\tau \le 1 \iff \xi \le \lambda \iff U := 1 - e^{-\xi} \le 1 - e^{-\lambda} = \PD ,
+\]
+où $U$ suit une loi uniforme sur $[0,1]$. On écrit $U = \Phi(X)$ avec $X\sim\mathcal N(0,1)$ ; comme
+$\Phi$ est croissante,
+\[
+\text{défaut} \iff X \le \Phi^{-1}(\PD).
+\]
+$\Phi^{-1}(\PD)$ est le \textbf{seuil de défaut} : $X$ est la santé de l'emprunteur, il fait défaut
+si elle passe sous ce seuil. Exemple : $\PD = 7{,}2\,\%$ donne un seuil de $-1{,}46$.
+
+\subsection{Un facteur commun}
+On corrèle les emprunteurs en écrivant leur santé comme la somme d'un choc commun et d'un choc propre :
+\begin{formule}{Copule gaussienne à un facteur}
+\[
+X_{ij} = -\sqrt{\rho}\,M + \sqrt{1-\rho}\;\varepsilon_{ij},
+\qquad M,\ \varepsilon_{ij}\sim\mathcal N(0,1)\ \text{indépendants}.
+\]
+\end{formule}
+Les deux poids sont choisis pour que
+\[
+\mathrm{Var}(X_{ij}) = \rho + (1-\rho) = 1
+\qquad\text{et}\qquad
+\mathrm{Cov}(X_{ij},X_{kl}) = \rho \quad (\text{emprunteurs différents}).
+\]
+La première égalité garde la bonne PD (le seuil de la section précédente reste valable) ; la seconde
+fait de $\rho$ la corrélation entre deux emprunteurs, quel que soit leur pays. Le signe moins traduit
+la convention « $M$ élevé = mauvaise année ». Les variables uniformes $U_{ij} = \Phi(X_{ij})$ ont une
+loi jointe donnée par une copule gaussienne, d'où le nom.
+
+\subsection{Taux de défaut sachant la conjoncture}
+À $M$ fixé, il ne reste que le choc propre :
+\[
+P(\text{défaut}\mid M)
+= P\!\left(\varepsilon_{ij} \le \frac{\Phi^{-1}(\PD_i)+\sqrt\rho\,M}{\sqrt{1-\rho}}\right)
+= \Phi\!\left(\frac{\Phi^{-1}(\PD_i)+\sqrt\rho\,M}{\sqrt{1-\rho}}\right).
+\]
+Sachant $M$, les défauts sont indépendants. Le portefeuille d'un pays compte beaucoup de petits
+prêts : par la loi des grands nombres, la part des crédits en défaut est égale à cette probabilité.
+\begin{formule}{Taux de défaut du pays $i$ sachant $M$ (Vasicek)}
+\[
+\DR_i(M) = \Phi\!\left(\frac{\Phi^{-1}(\PD_i)+\sqrt{\rho}\,M}{\sqrt{1-\rho}}\right),
+\qquad \E\big[\DR_i(M)\big] = \PD_i .
+\]
+\end{formule}
+La seconde égalité est l'espérance totale : la moyenne des probabilités conditionnelles redonne la
+probabilité de départ. Le modèle ne change donc pas le risque moyen de chaque pays ; il le répartit
+entre bonnes et mauvaises années. La formule est \textbf{fermée} : elle se calcule directement, sans
+simuler les emprunteurs.
+
+\subsection{Lecture des termes et exemple}
+\begin{center}
+\begin{tabular}{lp{11cm}}
+\toprule
+Terme & Rôle \\
+\midrule
+$\PD_i$ & risque moyen du pays (étape 4) \\
+$\Phi^{-1}(\PD_i)$ & seuil de défaut sur l'échelle normale \\
+$\sqrt\rho\,M$ & déplacement du seuil causé par la conjoncture \\
+$\sqrt{1-\rho}$ & écart-type du choc propre : on divise pour se ramener à une $\mathcal N(0,1)$ \\
+$\Phi(\cdot)$ & retour à une probabilité, donc à une part de crédits en défaut \\
+\bottomrule
+\end{tabular}
+\end{center}
+Exemple du pipeline, $\PD = 7{,}2\,\%$ et $\rho = 0{,}12$ :
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Année & $M$ & $\DR(M)$ \\
+\midrule
+médiane & 0 & 6,0\,\% \\
+une sur 10 & 1,28 & 13,9\,\% \\
+une sur 100 & 2,33 & 24,3\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+$\DR(0)$ est inférieur à la PD : la plupart des années sont un peu meilleures que la moyenne, et
+quelques très mauvaises années la tirent vers le haut.
+
+% ---------------------------------------------------------------------------
+\section{Pertes, VaR, ES et capital}
+
+\begin{formule}{Perte sachant $M$}
+\[
+L_i(M) = \EAD_i \cdot \LGD \cdot \DR_i(M), \qquad L(M) = \sum_{i=1}^{22} L_i(M).
+\]
+\end{formule}
+Toute l'incertitude du portefeuille tient dans une seule variable aléatoire, $M$.
+
+\paragraph{Perte attendue.}
+\[
+\EL_i = \int_{-\infty}^{+\infty} L_i(m)\,\varphi(m)\,dm = \EAD_i\cdot\LGD\cdot\PD_i .
+\]
+La seconde égalité vient de $\E[\DR_i(M)] = \PD_i$ ; elle sert de test au calcul sur la grille.
+
+\paragraph{VaR.} $L$ est strictement croissante en $M$ ($\Phi$ est croissante et $\sqrt\rho > 0$).
+Avec $q = \Phi^{-1}(\alpha)\approx 2{,}326$,
+\[
+P\big(L(M)\le L(q)\big) = P(M\le q) = \alpha
+\qquad\Longrightarrow\qquad
+\VaR_\alpha = L\big(\Phi^{-1}(\alpha)\big).
+\]
+
+\paragraph{ES, contributions et capital.} Comme $L$ est croissante, «~$L \ge \VaR$~» équivaut à
+«~$M\ge q$~» :
+\begin{formule}{Expected Shortfall, contributions et capital économique}
+\[
+\ES_\alpha = \frac{1}{1-\alpha}\int_{q}^{+\infty} L(m)\,\varphi(m)\,dm,
+\qquad
+C_i = \frac{1}{1-\alpha}\int_{q}^{+\infty} L_i(m)\,\varphi(m)\,dm,
+\]
+\[
+\EC_i = C_i - \EL_i .
+\]
+\end{formule}
+Par linéarité de l'intégrale, $\sum_i C_i = \ES_\alpha$. $C_i$ est la perte moyenne du pays $i$ pendant
+les 1\,\% pires années du portefeuille ; $\EC_i$ en retire la part attendue, déjà couverte par la
+marge et les provisions.
+
+On répartit le capital avec l'ES plutôt qu'avec la VaR pour deux raisons : l'ES se découpe exactement
+en contributions qui se somment, et elle est sous-additive (elle récompense la diversification), ce
+que la VaR ne garantit pas.
+
+$\EC_i$ est calculé \textbf{une seule fois}, avec $\rho = 0{,}12$ : c'est le capital que BoA alloue au
+pays avant de savoir quelle année arrivera.
+
+% ---------------------------------------------------------------------------
+\section{Scénarios}
+Un scénario est une valeur $m_s$ du facteur, éventuellement avec un paramètre modifié. On lit
+$L_i(m_s)$ dans la formule.
+\begin{center}
+\begin{tabular}{lcp{8.2cm}}
+\toprule
+Scénario & $m_s$ & Ce qui change \\
+\midrule
+Central & --- & pertes attendues $\EL_i$ \\
+Ralentissement & 1,28 & rien d'autre (une année sur 10) \\
+Crise sévère & 2,33 & rien d'autre (une année sur 100) \\
+Crise + $\rho$ fort & 2,33 & $\rho = 0{,}24$ : crise plus synchronisée \\
+PD prudentes & 2,33 & $\PD_i^{\text{haut}}$ pour les pays sans $\lambda$ observé (erreur de la régression) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Le scénario « crise + dévaluation » du pipeline devient « crise + $\rho$ fort » : sans canal de
+change, il ne garde que la corrélation doublée.
+
+% ---------------------------------------------------------------------------
+\section{Mise en œuvre numérique}
+
+\subsection{Grille}
+Les intégrales sont remplacées par la méthode des trapèzes sur des points $m_0,\dots,m_K$ espacés de $h$ :
+\[
+\int_a^b f(m)\,\varphi(m)\,dm \approx h\sum_{k=0}^{K} c_k\,f(m_k)\,\varphi(m_k),
+\qquad c_0 = c_K = \tfrac12,\ c_k = 1 \text{ sinon}.
+\]
+\begin{itemize}
+  \item $\EL_i$ : $[a,b] = [-8,8]$, $h = 0{,}001$. La probabilité que $M$ sorte de cet intervalle est
+    de l'ordre de $10^{-15}$ ; l'erreur des trapèzes est en $h^2$.
+  \item $\ES$ et $C_i$ : $[a,b] = [q, 8]$, pour intégrer exactement à partir du seuil.
+\end{itemize}
+Aucune simulation n'est nécessaire : il n'y a qu'une source d'aléa, et la perte croît avec elle.
+
+% ---------------------------------------------------------------------------
+\section{Données d'entrée}
+La PD de chaque pays est $\PD_i = 1 - e^{-\lambda_i}$. On prend le $\lambda$ observé en 2025 pour
+les pays de l'échantillon d'estimation de l'étape 4 (Afrique du Sud : CDS ; Kenya : généré à partir des
+rendements locaux, convention B), et sinon le $\lambda$ prédit par le modèle final de l'étape 4 :
+deux composantes principales et le VIX, données de l'Égypte corrigées, Ouganda exclu de l'estimation.
+L'Ouganda reçoit donc sa PD prédite et non son $\lambda$ généré, jugé trop peu fiable à l'étape 4.
+La PD prudente utilise la borne haute
+$\lambda^{\text{haut}} = \exp\big(x_0^\top\hat b + 1{,}645\,\hat\sigma\sqrt{1+h_0}\big)$ pour les pays
+sans $\lambda$ observé.
+\begin{donnees}
+\begin{tabular}{p{5.2cm}p{8.6cm}}
+Besoin & Source \\
+\midrule
+$\lambda_i$, $\lambda_i^{\text{haut}}$ et $\lambda$ observé, 2025 & \texttt{Regression/results/ 05\_predictions\_2025.csv} (étape 4, modèle final) \\
+Encours par pays & à collecter (rapports BOA) ; 1\,000 MDH par pays en attendant \\
+\end{tabular}
+\end{donnees}
+
+% ---------------------------------------------------------------------------
+\section{Résultats}
+
+\subsection{Portefeuille}
+Avec 1\,000 MDH par pays (22\,000 MDH au total) :
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Mesure & MDH \\
+\midrule
+Perte attendue $\EL$ & \ELtot \\
+$\VaR_{99\%}$ & \VaRtot \\
+$\ES_{99\%}$ & \EStot \\
+Capital économique $\EC = \ES - \EL$ & \ECtot \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Par pays}
+Pays triés par capital rapporté à l'encours. $^{*}$ : $\lambda$ observé en 2025.
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Pays & $\PD$ (\%) & $\PD^{\text{haut}}$ (\%) & $\EL_i$ & $L_i(q)$ & $C_i$ & $\EC_i$ & $\EC_i/\EAD_i$ (\%) \\
+\midrule
+\TableauPays
+\bottomrule
+\end{tabular}
+\end{center}
+Montants en MDH. $L_i(q)$ est la part du pays dans la VaR ; $C_i$ sa part dans l'ES.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../Copule/copule_pertes.png}
+\caption{À gauche : perte totale selon la conjoncture, avec la VaR et l'ES à 99\,\%. À droite :
+capital économique rapporté à l'encours.}
+\end{figure}
+
+\paragraph{Lecture.} Le capital va de 6,9\,\% de l'encours (Rwanda) à 20,0\,\% (RDC). Il croît avec
+la PD mais moins vite qu'elle : la RDC a une PD plus de sept fois plus élevée que le Rwanda pour un
+capital moins de trois fois plus élevé. Pour les pays très risqués, une grande partie de la perte est déjà
+attendue ($\EL_i$) et ne consomme pas de capital ; elle doit être couverte par la marge.
+
+\subsection{Scénarios}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Scénario & $m_s$ & $\rho$ & $L(m_s)$ & $L(m_s) - \EL$ & $(L(m_s) - \EL)/\EC$ \\
+\midrule
+\TableauScenarios
+\bottomrule
+\end{tabular}
+\end{center}
+La dernière colonne compare la perte \emph{inattendue} du scénario au capital alloué. En crise sévère,
+elle reste couverte ; avec une corrélation doublée ou des PD prudentes, elle dépasse le capital
+de 23 à 33\,\% : le capital calibré à $\rho = 0{,}12$ est sensible à ces deux hypothèses. Le test
+définitif de l'étape 7 compare $\Pi_i(m_s) - L_i(m_s)$ à $\EC_i$, une fois le rendement connu.
+
+% ---------------------------------------------------------------------------
+\section{Validation}
+\begin{center}
+\begin{tabular}{p{6.5cm}p{4cm}p{3.5cm}}
+\toprule
+Contrôle & Critère & Résultat \\
+\midrule
+Moyenne de $\DR_i(M)$ sur la grille & retrouve $\PD_i$ & écart $< 10^{-12}$ \\
+$\sum_i C_i$ & égale l'$\ES$ & écart nul \\
+Exemple du pipeline ($\PD = 7{,}2\,\%$, $M = 2{,}33$) & $\DR\approx 24\,\%$ & 24,3\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------------
+\section{Hypothèses et limites}
+\begin{itemize}
+  \item \textbf{Un seul facteur :} deux pays de l'UEMOA ne sont pas plus liés entre eux qu'avec
+    l'Afrique du Sud.
+  \item \textbf{$\rho$ fixé, identique pour tous :} il n'est pas estimé. Les scénarios montrent que
+    le capital y est sensible.
+  \item \textbf{Loi normale :} pas de dépendance de queue, donc les crises extrêmes simultanées sont
+    sous-estimées ; le stress à $\rho = 0{,}24$ le compense en partie.
+  \item \textbf{Granularité :} on suppose beaucoup de petits prêts par pays. Avec quelques gros
+    clients, le risque réel serait plus élevé.
+  \item \textbf{LGD fixe :} le canal de change, qui l'augmente en crise, n'est pas inclus.
+  \item \textbf{Les PD héritent des limites de l'étape 4 :} deux pays avec CDS seulement, un seul pays
+    généré (Kenya) depuis l'exclusion de l'Ouganda, prédictions tirées vers le milieu de l'échantillon,
+    et 9 pays de l'univers hors de l'intervalle de PC1 de l'échantillon d'estimation (extrapolation).
+  \item \textbf{Encours fictifs :} 1\,000 MDH par pays ; les montants changent avec les vrais encours,
+    pas les ratios $\EC_i/\EAD_i$.
+\end{itemize}
+
+% ---------------------------------------------------------------------------
+\section{Extension : facteur régional}\label{sec:extension}
+Le modèle C ajoute un facteur $R_r$ par zone $r$ (UEMOA, CEMAC, Afrique de l'Est, Afrique australe,
+Afrique du Nord) :
+\[
+X_{ij} = -\sqrt{\rho_G}\,M - \sqrt{\rho_R}\,R_{r(i)} + \sqrt{1-\rho_G-\rho_R}\;\varepsilon_{ij}.
+\]
+Deux emprunteurs de la même zone ont alors une corrélation $\rho_G + \rho_R$, ceux de zones
+différentes $\rho_G$. Le taux de défaut sachant $(M, R_r)$ garde une forme fermée, mais la perte
+dépend de plusieurs facteurs : la VaR n'est plus $L(q)$ et il faut simuler les facteurs $(M, R_1,\dots,R_5)$.
+C'est la prochaine étape.
+
+% ---------------------------------------------------------------------------
+\section{Fichiers}
+\begin{center}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{8.2cm}}
+\toprule
+Fichier & Contenu \\
+\midrule
+\texttt{Copule/copule\_etape5.py} & le calcul complet, à lancer depuis la racine du dépôt \\
+\texttt{Copule/copule\_resultats.xlsx} & entrées, capital, portefeuille, scénarios, grille, validation \\
+\texttt{Copule/copule\_pertes.png} & la figure de ce document \\
+\texttt{Copule/copule\_tables.tex} & les tableaux de ce document, écrits par le script \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
