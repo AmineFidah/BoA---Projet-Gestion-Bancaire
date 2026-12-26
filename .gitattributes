@@ -1,0 +1,4 @@
+Docs/** linguist-documentation
+Docs_v2/** linguist-documentation
+*.html linguist-documentation
+*.tex linguist-documentation

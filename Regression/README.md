@@ -1,6 +1,7 @@
 # Regression — main regression folder (BoA project)
 
-**This is the regression folder to use.** It estimates the sovereign default intensity λ for the
+**This is the regression folder to use.** It covers steps 2 to 4 of the project (see `../README.md`
+for the whole repository). It estimates the sovereign default intensity λ for the
 Bank of Africa pipeline and produces the final model. It replaces `../Regression_Deprecated/`
 (the original R workflow), which is kept for reference only and should no longer be edited or run.
 
@@ -10,7 +11,9 @@ Bank of Africa pipeline and produces the final model. It replaces `../Regression
 |---|---|
 | `model_summary_final.xlsx` | **Final model summary** (Model summary, Training fit, Predictions 2025, PCA axes, Robustness, Notes). Same layout as the deprecated `Docs/model_summary.xlsx`; coefficients computed in the sheet with LINEST. |
 | `pca_var_dim12_final.png` | **PCA, Dim 1 vs Dim 2** of the final model (correlation circle, arrows coloured by contribution). |
+| `results/05_predictions_2025.csv` | **λ and PD by country in 2025.** Read by step 5 (`../Copule/copule_etape5.py`): rerun steps 5 to 8 if it changes. |
 | `../Docs/regression_lambda__CDS.pdf` | Document explaining every step, formula and number of this folder. |
+| `../Docs_v2/` | The same method in seven short documents; start with `00_vue_ensemble.pdf`. |
 
 ## Final model
 
@@ -27,7 +30,7 @@ $\log\lambda = a + b_1\,\mathrm{PC1} + b_2\,\mathrm{PC2} + c\,\mathrm{VIX} + \va
 Estimates: b₁ = −0.391 (PC1, institutions, p < 0.001), b₂ = +0.081 (PC2, fiscal stress, n.s.),
 c = +0.0073 (VIX, n.s.); R² = 0.71; leave-one-country-out error 44 % below a no-variable benchmark.
 Uganda is excluded because its generated λ contradicts its fundamentals and alone reversed the sign
-of PC2 (`results/04_uganda_diagnostics.csv`, section 7.4 of the document).
+of PC2 (`results/04_uganda_diagnostics.csv`, section 7.4 of `../Docs/regression_lambda__CDS.pdf`).
 
 ## Run it
 
